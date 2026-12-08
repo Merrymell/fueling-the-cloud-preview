@@ -13,7 +13,7 @@
 #grace .g-stage.ph2 .veil{opacity:.5}
 #grace .g-stage.ph3 .veil{opacity:.75}
 #grace .g-stage.lit .veil{opacity:1;transition-duration:.6s}
-#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=53) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
+#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=54) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
 #grace .g-stage.lit .bleed{opacity:1}
 #grace .capbox{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;z-index:3;pointer-events:none}
 #grace .frame{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max(100vw,160vh);aspect-ratio:1920/1200;container-type:inline-size}
