@@ -25,7 +25,7 @@ export const timing = {
   houses: { duration: 0.3, stagger: { from: "random", amount: 0.8 } },
 };
 
-import { beats } from "./beats.js?v=66";
+import { beats } from "./beats.js?v=68";
 
 // ── Text slides ─────────────────────────────────────────────────────────────
 // Text scrolls up: the outgoing paragraph rises up and out, the incoming one rises in from below.

@@ -6,7 +6,7 @@
 // It only animates while its layer ("title-pixels") is on screen. Tune it with the numbers below.
 // ─────────────────────────────────────────────────────────────────────────────
 /* global gsap */
-import { squareGrid as G } from "./data.js?v=66";
+import { squareGrid as G } from "./data.js?v=68";
 
 const SRC = "darcy/assets/img/smoke-cloud.webp";
 const PLACE = { left: 0, top: -33, width: 1920, height: 1146 }; // where the photo sits on the stage: must match the bg-smoke <img> in index.html

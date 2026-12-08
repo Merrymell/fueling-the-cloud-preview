@@ -121,5 +121,12 @@
 #darcy #viewport.dz-off{visibility:hidden}
 /* her stage is centred on the window without the scrollbar, Jayna's artboard on the window with it: same centre here, so the shared chart does not jump sideways (half a scrollbar) at the join */
 #darcy #viewport{right:auto;width:100vw}
+/* no empty bars beside or above her 1920x1080 stage: the stage no longer clips and the photo backgrounds (wrapped in .dz-bg) grow just enough to cover the window (--cz, set by the glue script, at most 1.35) */
+#darcy #dz-stage{overflow:visible}
+#darcy .dz-bg{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%;transform:scale(var(--cz,1));pointer-events:none}
+/* one credit style for all three parts: her image-credit pill, bottom right of the window (--cx/--cy = distance from stage edge to window edge, in stage px) */
+#darcy .layer.credit-img{left:auto!important;top:auto!important;width:auto!important;right:calc(40px - var(--cx,0px));bottom:calc(33px - var(--cy,0px));line-height:normal;text-align:left}
+#darcy .textslide .credit-img{position:absolute;margin:0!important;line-height:normal;color:var(--credit-img);transform:translate(-100%,-100%)}
+#emissions .stage:not(.mob) .source{left:auto!important;right:calc(40px - var(--cx,0px));bottom:calc(33px - var(--cy,0px));background:rgba(0,0,0,.6);padding:6px 10px;border-radius:2px;font:400 12px/normal 'meursault-variable','Newsreader',Georgia,serif;letter-spacing:0;color:#d9d9d9;white-space:nowrap}
 #emissions .stage{transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
 #emissions .stage.dz-wait{opacity:0;pointer-events:none}

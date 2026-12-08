@@ -7,7 +7,7 @@
 // It only animates while its layer ("title-ripple") is on screen. Tune it with the numbers below.
 // ─────────────────────────────────────────────────────────────────────────────
 /* global gsap */
-import { squareGrid as G } from "./data.js?v=66";
+import { squareGrid as G } from "./data.js?v=68";
 
 const PATH = [[420, 1200], [800, 700], [1600, 750], [1650, -160]]; // cubic Bézier: start (off the bottom edge), two handles, exit (stage px)
 const PUFFS = 22;              // how many puffs are on the path at once

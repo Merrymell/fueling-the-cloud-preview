@@ -9,7 +9,7 @@
 // Each square has its own delay, so "stagger" controls ripples, rain, scatter and so on.
 // ─────────────────────────────────────────────────────────────────────────────
 import { squareGrid as G, madisonPhotoRect as P, ownersLayout as OL, ownersPairedLayout as OPL, ownerTiles, ownersBySites, ownersByPower, ownerTilesFor, unitTileCount, usersLayout as UL, usersBySites, userPowerShift,
-         owners, users, cloudSquares, cloudFraming as CF, cloudPixelCoverage } from "./data.js?v=66";
+         owners, users, cloudSquares, cloudFraming as CF, cloudPixelCoverage } from "./data.js?v=68";
 
 const N = G.cols * G.rows; // 3000
 const HIGHLIGHT = "#b0d9f2"; // outline for sites at 0 MW (not yet operational): light blue

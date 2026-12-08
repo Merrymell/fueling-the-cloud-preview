@@ -1,14 +1,14 @@
 /* global gsap, ScrollTrigger, ScrollToPlugin, DrawSVGPlugin */
-import { beats } from "./beats.js?v=66";
-import { transitions, timing } from "./transitions.js?v=66";
-import { createEngine } from "./engine.js?v=66";
-import { createSquares } from "./squares.js?v=66";
-import { createHouses } from "./houses.js?v=66";
-import { buildCharts } from "./charts.js?v=66";
-import { loadJSON } from "./data.js?v=66";
-import { createDevPanel } from "./devtools.js?v=66";
-import { createCloudPixels } from "./cloudpixels.js?v=66";
-import { createRipple } from "./ripple.js?v=66";
+import { beats } from "./beats.js?v=68";
+import { transitions, timing } from "./transitions.js?v=68";
+import { createEngine } from "./engine.js?v=68";
+import { createSquares } from "./squares.js?v=68";
+import { createHouses } from "./houses.js?v=68";
+import { buildCharts } from "./charts.js?v=68";
+import { loadJSON } from "./data.js?v=68";
+import { createDevPanel } from "./devtools.js?v=68";
+import { createCloudPixels } from "./cloudpixels.js?v=68";
+import { createRipple } from "./ripple.js?v=68";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, DrawSVGPlugin);
 history.scrollRestoration = "manual"; // a reload stays on the #beat-N in the URL

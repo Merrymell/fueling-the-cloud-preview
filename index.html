@@ -200,9 +200,9 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 </style>
 <!-- GRACE:head -->
 <link rel="stylesheet" href="https://use.typekit.net/tqr2xwr.css">
-<link rel="stylesheet" href="css/grace.css?v=66">
+<link rel="stylesheet" href="css/grace.css?v=68">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Public+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/darcy.css?v=66">
+<link rel="stylesheet" href="css/darcy.css?v=68">
 <!-- /GRACE:head -->
 </head>
 <body>
@@ -212,12 +212,12 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
   <div id="dz-stage">
 
     <!-- ───────────── Backgrounds ───────────── -->
-    <img data-layer="grid" class="layer" src="darcy/assets/img/grid.svg" alt="" style="left:0;top:0;width:1920px;height:1080px" />
+    <div class="dz-bg"><img data-layer="grid" class="layer" src="darcy/assets/img/grid.svg" alt="" style="left:0;top:0;width:1920px;height:1080px" /></div>
 
     <!-- Cloud photo. Beat 3 is its home position; beat 2 zooms it out (see beats.js). -->
     <img data-layer="cloud" data-origin="0 0" class="layer cover" src="darcy/assets/img/cloud.jpg" alt="Black-and-white photograph of cumulus clouds" style="left:0;top:0;width:1953px;height:1098.6px" />
 
-    <div data-layer="bg-abilene-a" class="layer bg-dim" style="left:-197px;top:-514px;width:2314.5px;height:1637.6px">
+    <div class="dz-bg"><div data-layer="bg-abilene-a" class="layer bg-dim" style="left:-197px;top:-514px;width:2314.5px;height:1637.6px">
       <img class="cover" src="darcy/assets/img/satellite-abilene.jpg" alt="" style="left:4.3px;top:6.1px;width:2305.9px;height:1625.4px;transform:rotate(0.3deg)" />
     </div>
     <img data-layer="bg-indiana-a" class="layer bg-dim cover" src="darcy/assets/img/satellite-indiana-wide.jpg" alt="" style="left:-88px;top:0;width:2051px;height:1306px" />
@@ -231,7 +231,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
     <!-- Beat 15: the Indiana site again, zoomed into its right half (the construction pads), an area beat 7 doesn't show -->
     <img data-layer="bg-indiana-c" class="layer bg-dim" src="darcy/assets/img/satellite-indiana-site.webp" alt="" style="left:-1680px;top:-846px;width:3600px;height:2291px" />
     <img data-layer="bg-dc-oblique" class="layer bg-dim dark cover" src="darcy/assets/img/datacenter-oblique.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-position:50% 55%" />
-    <img data-layer="bg-dc-overhead" class="layer bg-dim dark cover" src="darcy/assets/img/datacenter-overhead.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-position:50% 45%" />
+    <img data-layer="bg-dc-overhead" class="layer bg-dim dark cover" src="darcy/assets/img/datacenter-overhead.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-position:50% 45%" /></div>
     <!-- Beat 17: the full-strength Madison County photo. The beat-18 squares sample their tiles from this exact placement. -->
     <img data-layer="photo-madison" class="layer" src="darcy/assets/img/satellite-madison.jpg" alt="Satellite image of newly established Amazon data centers in Madison County, Mississippi" style="left:-31px;top:-75px;width:1983px;height:1229.8px" />
 
@@ -246,11 +246,11 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 
     <!-- ───────────── Beat 1 · Title ───────────── -->
     <!-- Smoke photo behind the title, darkened like the other photos (position must match PLACE in js/cloudpixels.js) -->
-    <img data-layer="bg-smoke" class="layer bg-dim" src="darcy/assets/img/smoke-cloud.webp" alt="" style="left:0;top:-33px;width:1920px;height:1146px" />
+    <div class="dz-bg"><img data-layer="bg-smoke" class="layer bg-dim" src="darcy/assets/img/smoke-cloud.webp" alt="" style="left:0;top:-33px;width:1920px;height:1146px" />
     <!-- White pixels in the shape of the smoke (drawn by js/cloudpixels.js) -->
     <canvas data-layer="title-pixels" id="title-pixels" class="layer" width="1920" height="1080" aria-hidden="true"></canvas>
     <!-- Grey pixels rising behind the title (js/ripple.js); not on any beat right now, kept so it can come back -->
-    <canvas data-layer="title-ripple" id="title-ripple" class="layer" width="1920" height="1080" aria-hidden="true"></canvas>
+    <canvas data-layer="title-ripple" id="title-ripple" class="layer" width="1920" height="1080" aria-hidden="true"></canvas></div>
     <div data-layer="t-title" class="layer">
       <p class="abs title-main" style="left:78px;top:256px">Fueling the Cloud</p>
       <p class="abs title-sub" style="left:80px;top:440px;width:1190px">Tracing the energy demands and environmental footprint<br>of America’s growing AI infrastructure.</p>
@@ -348,7 +348,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
       <p class="abs" style="left:3px;top:0;font-size:29.6px">can continuously power</p>
       <p class="abs" style="left:0;top:36px">834 homes</p>
     </div>
-    <p data-layer="eq-credit" class="layer credit-src" style="left:410px;top:1050px;width:1100px;text-align:center">Based on EIA average U.S. household use of ~10,500 kWh/year (1 MW × 8,760 hours ÷ 10,500 kWh ≈ 834 homes).</p>
+    <p data-layer="eq-credit" class="layer credit-src credit-img" style="left:410px;top:1050px;width:1100px;text-align:center">Based on EIA average U.S. household use of ~10,500 kWh/year (1 MW × 8,760 hours ÷ 10,500 kWh ≈ 834 homes).</p>
 
     <!-- ───────────── Beats 15a–15c · 77 sites → 12,009 MW → ~10 million homes (built like the watt rows) ───────────── -->
     <div data-layer="mw1" class="layer eq">
@@ -372,7 +372,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
       <p class="abs" style="left:1141px;top:776px;font-size:72px;font-weight:700">~10 million homes</p>
       <p class="abs" style="left:1144px;top:892px;font-size:22px;color:var(--credit)">12,009 MW × 834 homes per MW = 10,015,506 homes</p>
     </div>
-    <p data-layer="mw-credit" class="layer credit-src" style="left:410px;top:1040px;width:1100px;text-align:center">Sources: Epoch AI (accessed Oct. 2026); EIA average U.S. household use of ~10,500 kWh/year (1 MW ≈ 834 homes).</p>
+    <p data-layer="mw-credit" class="layer credit-src credit-img" style="left:410px;top:1040px;width:1100px;text-align:center">Sources: Epoch AI (accessed Oct. 2026); EIA average U.S. household use of ~10,500 kWh/year (1 MW ≈ 834 homes).</p>
 
     <!-- ───────────── Beats 15–17 ───────────── -->
     <div data-layer="t-12009" class="layer textslide vcenter" style="left:595px;width:730px">
@@ -542,43 +542,6 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
   </ol>
 </template>
 <!-- /GRACE:section -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 </main>
@@ -943,7 +906,7 @@ addEventListener('wheel',e=>{
   if(fresh){freeRide=false;armed=!locked;acc=0}
   if(locked)armed=false;
   const z=zone();
-  if(z==='out'||(z==='hold'&&dir>0)){window.__fromOut=z==='out';return}if(window.__fromOut&&!fresh){e.preventDefault();return}window.__fromOut=false;                        // normal page scroll
+  if(z==='out'||(z==='hold'&&dir>0)){window.__fromOut=z==='out';return}if(window.__fromOut&&!fresh){e.preventDefault();if(Math.abs(posNow()-cur)>.0005)scrollTo(0,storyTop()+cur*innerHeight);return}window.__fromOut=false;                        // normal page scroll
   if(freeRide)return;                                               // this gesture already left the story
   if(z==='in'&&leaves(dir)&&armed){freeRide=true;return}           // a fresh gesture past either end scrolls the page
   e.preventDefault();
@@ -993,18 +956,32 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
 })();
 </script>
 <!-- GRACE:js -->
-<script src="js/grace/tiles.js?v=66"></script>
-<script src="js/grace/seq.js?v=66"></script>
-<script src="js/grace/grace.js?v=66"></script>
-<script src="js/grace/scrolly.js?v=66"></script>
+<script src="js/grace/tiles.js?v=68"></script>
+<script src="js/grace/seq.js?v=68"></script>
+<script src="js/grace/grace.js?v=68"></script>
+<script src="js/grace/scrolly.js?v=68"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-<script type="module" src="darcy/js/main.js?v=66"></script>
+<script type="module" src="darcy/js/main.js?v=68"></script>
 <script>(()=>{const em=document.getElementById('emissions'),st=em.querySelector('.stage'),vp=document.querySelector('#darcy #viewport');
-const f=()=>{const t=em.getBoundingClientRect().top;st.classList.toggle('dz-wait',t>1);vp.classList.toggle('dz-off',t<-innerHeight*.9);};
+const f=()=>{const t=em.getBoundingClientRect().top;st.classList.toggle('dz-wait',t>innerHeight*.011);vp.classList.toggle('dz-off',t<-innerHeight*.9);};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);new ResizeObserver(f).observe(document.getElementById('darcy'));f();})();</script>
+<script>(()=>{ // window edge in stage px (--cx/--cy) and background cover scale (--cz); credits of part 1 moved to the shared place
+const R=document.documentElement,D=document.getElementById('darcy');
+const put=()=>{const vw=innerWidth,vh=innerHeight,s=Math.min(vw/1920,vh/1080),cx=Math.max(0,(vw/s-1920)/2),cy=Math.max(0,(vh/s-1080)/2);
+  R.style.setProperty('--cx',cx+'px');R.style.setProperty('--cy',cy+'px');R.style.setProperty('--cz',Math.min(1.35,Math.max(vw/(1920*s),vh/(1080*s))));
+  // source lines that sat under a text block: same pill; one row up where the beat also has an image credit
+  D.querySelectorAll('.textslide > .credit-src').forEach(p=>{const l=p.closest('[data-layer]'),up=/^t-(boom-3|energy-3)$/.test(l.dataset.layer)?30:0;
+    p.classList.add('credit-img');p.style.left=(1880+cx-l.offsetLeft)+'px';p.style.top=(1047+cy-up-l.offsetTop)+'px';});
+  // chart source (svg text): right-aligned at the same place, on the same dark pill
+  D.querySelectorAll('#charts text').forEach(t=>{if(!/^Sources?:/.test(t.textContent)){if(t.classList.contains('c-source')&&!t.dataset.mv){t.dataset.mv=1;t.setAttribute('y',1004.8);}return;}
+    t.setAttribute('text-anchor','end');t.setAttribute('x',1870+cx);t.setAttribute('y',1037+cy);t.style.cssText="font-family:'meursault-variable','Newsreader',Georgia,serif;font-size:12px;fill:#d9d9d9";
+    let r=t.previousElementSibling;if(!r||!r.classList.contains('dz-pill')){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','dz-pill');r.setAttribute('rx',2);r.setAttribute('fill','rgba(0,0,0,.6)');t.before(r);}
+    const b=t.getBBox();r.setAttribute('x',b.x-10);r.setAttribute('y',b.y-6);r.setAttribute('width',b.width+20);r.setAttribute('height',b.height+12);});
+};
+put();addEventListener('resize',put);addEventListener('load',put);document.fonts&&document.fonts.ready.then(put);setTimeout(put,1500);})();</script>
 <!-- /GRACE:js -->
 </body>
 </html>

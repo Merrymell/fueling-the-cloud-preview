@@ -6,7 +6,7 @@
    keep:true = do not swap the frame after the op (the next op, usually a fade, does it).
    window.END[i] = frame shown at rest on step i (default step-XX). */
 // Map cells measured on the frames (1920 px wide): cell (c,r) starts at x=-59.24+c*109.04, y=34.84+r*109.04. Values below are in cqw.
-const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=66'; // V: bump when images change so browsers do not show cached ones
+const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=68'; // V: bump when images change so browsers do not show cached ones
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const sec of document.querySelectorAll('.scrolly')){
   const story=(window.STORY||{})[sec.id]||[], pre=sec.dataset.src, dir=pre.slice(0,pre.lastIndexOf('/')+1);
@@ -18,9 +18,11 @@ for(const sec of document.querySelectorAll('.scrolly')){
   // dark cloud photo 'behind' the grid: see .bgc in the css
   const bgc=document.createElement('div');bgc.className='bgc';stage.appendChild(bgc);
   const capbox=document.createElement('div');capbox.className='capbox';stage.appendChild(capbox);
+  const cite=document.createElement('p');cite.className='cite';capbox.appendChild(cite); // credit, bottom right of the window (story item 'c')
   const fit=()=>{const vw=document.documentElement.clientWidth, vh=window.innerHeight, W=Math.max(8,Math.floor(Math.min(vw,vh*1.6)/8)*8), H=W*.625;
     const l=Math.round((vw-W)/2), t=Math.round((vh-H)/2), f=Math.min(vw/1920,vh/1080);
     frame.style.cssText=`left:${l}px;top:${t}px;width:${W}px;height:${H}px;transform:none;--mx:${l>2?7:0}%;--my:${t>2?7:0}%`;
+    capbox.style.setProperty('--cx',Math.max(0,(window.innerWidth-Math.round((vw-1920*f)/2))/f-1920)+'px');capbox.style.setProperty('--cy',Math.max(0,(vh/f-1080)/2)+'px'); // window edge, in stage px
     capbox.style.transform=`translate3d(${Math.round((vw-1920*f)/2)}px,${Math.round((vh-1080*f)/2)}px,0) scale(${f})`; // own layer at a whole-pixel offset: the text is drawn the same way whether or not something animates under it
 };
   fit();addEventListener('resize',fit);
@@ -145,6 +147,7 @@ for(const sec of document.querySelectorAll('.scrolly')){
   const show=i=>{
     if(i===cur)return;cur=i;
     caps.forEach(c=>c.classList.toggle('on',c===caps[i]));sec.dataset.step=i;
+    {const c=(story[i]||{}).c;if(c)cite.textContent=c;cite.classList.toggle('on',!!c);}
     stage.classList.toggle('resv',!!(story[i]||{}).res); // resources: the whole picture (frame, tiles, canvases) just fades out fast, the plain grid behind stays
     stage.classList.toggle('nobg',/step-1[56]|bg15/.test(frameOf(i))); // light scenes: no cloud backdrop
     clearTimeout(deb);if(drawn<0)draw(i);else deb=setTimeout(()=>draw(i),170);
