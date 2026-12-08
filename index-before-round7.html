@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fueling the Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet">
+<!-- Meursault comes from Adobe Fonts. Paste the web project link here when it exists, for example
+<link rel="stylesheet" href="https://use.typekit.net/xxxxxxx.css">
+Until then every text falls back to Crimson Text. -->
+<style>
+/* Emissions section. Built on a 1920 by 1080 artboard that is scaled to the screen.
+   Colours from the Figma file: background #1E1E1E, cream #FFFDF3, muted #A9A8A0, dim #7C7C7C. */
+:root{--bg:#1E1E1E;--cream:#FFFDF3;--muted:#A9A8A0;--dim:#7C7C7C;--key:#B6B6B6;
+  --serif:"meursault-variable","Crimson Text",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--cream)}
+/* Meursault for every story and chart text, weights as in Figma (Regular 400, Bold 700) */
+body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate;background:var(--bg)}
+.steps{margin-top:-100vh;position:relative;pointer-events:none}
+.steps>div{height:100vh}
+
+/* cover layers follow the photo, so they fill the screen like a full bleed image */
+.cv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transition:transform 1.8s cubic-bezier(.45,0,.2,1)}
+#photo{position:absolute;left:0;top:0;width:1920px;height:auto;max-width:none;transform-origin:0 0;opacity:0;
+  transition:transform 1.8s cubic-bezier(.45,0,.2,1),opacity 1.2s ease}
+#cloudbg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0;transition:opacity 1.2s ease;
+  filter:brightness(.57) contrast(9.7)} /* matches the image adjustments in the Figma CO2 frames, only the cloud tops show */
+.ov{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+#bk{position:absolute;inset:0;background:#000;opacity:0} /* black behind Darcy's chart, driven by the scroll-linked camera */
+/* grid from frames 978:2678 and 978:3021, drawn line by line */
+#grid{position:absolute;left:-241px;top:0;width:2655.95px;height:1080px;overflow:visible;opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+#grid line{stroke:#fff;stroke-width:.252;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.25,.1,.25,1)}
+#grid line.on{stroke-dashoffset:0}
+#dk{background:#1E1E1E}
+#yM{background:#F3E982;mix-blend-mode:multiply}
+#grain{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+
+/* squares, frame 857:1236 */
+/* squares are knocked out of the photo: half invert it, half show the plain background */
+.q.inv{background:#fff;mix-blend-mode:difference}
+.q.cut{background:#1E1E1E}
+.q{position:absolute;height:100px;opacity:0;transform:scale(1.15);transform-origin:50% 50%;
+  transition:opacity .5s ease,transform 1.1s cubic-bezier(.55,0,.85,.45)}
+
+/* pollutant labels */
+.pg{position:absolute;width:476px;height:470px;text-align:center;color:var(--cream)}
+.pg .cl{position:absolute;inset:0;opacity:0;transform:scale(.6);filter:blur(20px);transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform .6s cubic-bezier(.25,.1,.25,1),filter .6s cubic-bezier(.25,.1,.25,1)}
+.pg.on .cl{opacity:1;transform:none;filter:blur(0);transition:opacity .8s ease-out,transform 1.2s cubic-bezier(.34,1.56,.64,1),filter 1.2s ease-out}
+.pg b,.pg em,.pg span{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+.pg.on b,.pg.on em,.pg.on span{opacity:1;transition:opacity 1s cubic-bezier(.25,.1,.25,1) .2s}
+.pg i{position:absolute;border-radius:50%;background:#F8F8F8;opacity:.16;filter:blur(30px)}
+.pg i:first-child{left:0;top:0;width:476px;height:470px}
+.pg i+i{left:58px;top:57px;width:360px;height:356px}
+.pg b,.pg em,.pg span{position:absolute;left:0;right:0;font-weight:400;font-style:normal;line-height:normal}
+.pg b{top:140px;font-size:78px}
+.pg b small{font-size:.55em}
+.pg em{top:222px;font-size:26px}
+.pg span{top:279px;left:88px;right:88px;font-size:22px}
+
+/* content artboard */
+.bd{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+/* text blocks: the outgoing one drifts up 20 px and fades over 600 ms, the incoming one rises 20 px into place over 700 ms, starting 200 ms later */
+.t{position:absolute;margin:0;font-size:40px;line-height:55px;opacity:0;transform:translateY(20px);pointer-events:none;
+  transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform .6s cubic-bezier(.25,.1,.25,1)}
+.t.out{transform:translateY(-20px)}
+.t.on{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .2s,transform .7s cubic-bezier(.25,.1,.25,1) .2s}
+/* highlight: solar yellow, fades in 300 ms after its sentence has appeared */
+.hl{font-weight:500;transition:color .6s cubic-bezier(.25,.1,.25,1)}
+.hl.lit{color:#F3E494}
+.t .s.d .hl.lit{color:var(--dim)}
+/* on the light smokestack photo yellow text cannot be read, so the same yellow sits behind dark text instead */
+#tI .hl{transition:background-color .6s cubic-bezier(.25,.1,.25,1)}
+#tI .hl.lit{color:inherit;background:#F3E494}
+.t p{margin:0}
+.t p+p{margin-top:55px}
+.t .s{transition:opacity .9s cubic-bezier(.25,.1,.25,1),color .9s cubic-bezier(.25,.1,.25,1)}
+.t .s.h{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1),color .9s cubic-bezier(.25,.1,.25,1)}
+.t .s.d{color:var(--dim)}
+.t.sm{font-size:36px;line-height:1.08}
+.t.sm p+p{margin-top:1.08em}
+.L{left:100px;top:157px;width:735px;color:var(--cream)}
+.R{left:1010px;width:756px;color:#000}
+#tB{width:775px}
+#tI{left:961px;top:722px;width:893px;line-height:1.12;color:#1E1E1E}
+#tJ{left:960px;top:816px;width:760px;line-height:48.6px;color:var(--cream)}
+#tK,#tL{left:1005px;top:739px;width:826px;line-height:64px;color:var(--cream)}
+#tL{white-space:nowrap}
+/* Grace's first map slide, frame 978:3021 */
+#tM{left:104px;top:104px;width:992px;font-weight:300}
+#tM.on{opacity:.35}
+#map{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.tile{position:absolute;width:109.091px;height:109.091px;background:#919191;border:.909px solid rgba(255,255,255,.35);opacity:0;transition:opacity .25s ease}
+.tile.on{opacity:.35}
+.k.w{color:#fff}
+.k .sw{display:grid}
+.k .sw span{grid-area:1/1;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+.k .sw span.h{opacity:0}
+/* Darcy's chart for the handoff in, frame 978:2485 */
+#ch #gD text{font-family:'Public Sans',Helvetica,Arial,sans-serif}
+#gD{opacity:0;transition:none} /* opacity set by the scroll-linked camera */
+.dzf{font:400 12px/1.2 'Public Sans',Helvetica,Arial,sans-serif;color:#c7c7c7;margin:0}
+.dzf.s{font-size:10px}
+
+.k{position:absolute;left:100px;bottom:100px;font-size:25px;line-height:1.25;color:var(--key);white-space:nowrap;opacity:0;transition:opacity .6s ease-out}
+.k p{margin:0}
+.k.on,.src.on{opacity:1}
+.src{position:absolute;bottom:100px;font:400 20px/1.2 Inter,Helvetica,Arial,sans-serif;color:#636363;white-space:nowrap;opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+.src.on{transition-duration:.9s}
+.src a{color:inherit;text-decoration-thickness:1px;pointer-events:auto}
+#srcD{left:954px}
+#srcL{left:1010px;color:#454545}
+
+/* charts */
+#ch{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+#ch text{font-family:var(--serif)}
+.ax{fill:var(--muted);font-size:20px;transition:fill .9s ease}
+.ttl{fill:#C3C2BB;font-size:20px}
+#gS.lit .ax{fill:#C3C2BB}
+#gC .ax,#gC .ttl{font-size:20.728px;fill:var(--muted)}
+.cg{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1),filter 1.2s ease}
+.cg.on{opacity:1;transition-duration:.9s,1.2s}
+#gS{filter:blur(6px)}
+#gS.on{filter:blur(0)}
+.ln{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease-in-out}
+.ln.on{stroke-dashoffset:0}
+.fd{opacity:0;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+.fd.on{opacity:1;transition-duration:.9s}
+.lb{font-weight:700;font-size:35px}
+.lb.s30{font-size:30px}
+.lg{fill:var(--muted);font-size:18px}
+.ann{font-size:24px;fill:#7FC7F8}
+.gl{opacity:0;transition:opacity 1s ease;mix-blend-mode:screen}
+.gl.on{opacity:1}
+.bar{opacity:0;clip-path:inset(100% 0 0 0);transition:opacity .7s ease,clip-path .7s cubic-bezier(.22,1,.36,1)}
+.bar.g{clip-path:inset(0 0 0 0)}
+.red{opacity:0;transition:opacity .7s ease}
+#coalLbl{font-weight:700;font-size:24px;fill:#FF5A4F}
+
+/* after the story */
+.after{position:relative;background:var(--bg);color:var(--muted);padding:120px 100px 140px}
+.after .in{max-width:820px}
+.after h2{font-weight:400;font-size:36px;color:var(--cream);margin:0 0 24px}
+.after ul{margin:0;padding-left:20px;font-size:20px;line-height:1.5}
+.after a{color:var(--cream)}
+
+/* phones */
+.mob .bd{width:100%;height:100%;transform:none!important}
+.mob .t{font-size:19px;line-height:1.38}
+.mob .t p+p{margin-top:1.38em}
+.mob .t.sm{font-size:17px;line-height:1.3}
+.mob .t.sm p+p{margin-top:1.3em}
+.mob .L{left:20px;right:20px;width:auto;top:56px}
+.mob #tM{left:20px;right:20px;width:auto;top:56px}
+.mob #tL{white-space:normal}
+.mob .R,.mob #tI,.mob #tJ,.mob #tK,.mob #tL{left:20px;right:20px;width:auto;top:auto;bottom:64px;line-height:1.3}
+.mob .dzf{font-size:20px}.mob .dzf.s{font-size:17px}
+.mob .k{left:20px;right:20px;bottom:54px;font-size:12.5px;white-space:normal}
+.mob .src{left:20px!important;right:20px;bottom:18px;font-size:10px;white-space:normal}
+.mob #ch{left:12px;top:44%;width:calc(100% - 24px);height:38%}
+.mob .ax,.mob .ttl{font-size:34px}
+.mob .lb{font-size:46px}
+.mob .lb.s30{font-size:40px}
+.mob .lg{font-size:22px}
+.mob #tB br{display:none}
+.mob .ann{font-size:32px}
+.mob #coalLbl{font-size:36px}
+.mob #pl{transform:none!important;width:100%;height:100%}
+.mob .pg{left:50%!important;margin-left:-100px;transform:scale(.42);transform-origin:0 0}
+.mob .pg b{font-size:88px}
+.mob .pg em{font-size:38px;top:236px}
+.mob .pg span{font-size:34px;top:292px;left:30px;right:30px}
+.mob #pg1{top:2%!important}.mob #pg2{top:25%!important}.mob #pg3{top:48%!important}
+.mob .after{padding:72px 20px 96px}
+.mob .after ul{font-size:17px}
+
+.rm *{transition:none!important}
+</style>
+</head>
+<body>
+<main>
+<section class="story" id="emissions" aria-labelledby="emH">
+ <div class="sr">
+  <h1 id="emH">Fueling the Cloud. Emissions</h1>
+  <p>Chart, US commercial electricity use, 2010 to 2025, in terawatt-hours per year. Use stays near the 2010 level of 1,330 TWh until 2021, dips to 1,287 TWh in 2020, then rises every year to 1,503 TWh in 2025, 13% above 2010. The chart fades out as a smokestack appears behind it.</p>
+  <p>Most electricity still comes from burning fossil fuels, and that has a cost.</p>
+  <p>After nearly two decades of falling emissions, as coal gave way to gas and renewables, power sector emissions rose again in 2025, driven by coal, as electricity demand grew.</p>
+  <p>So why coal? In 2025 natural gas got more expensive, which made coal the cheaper fuel to burn. Demand was also growing faster than new solar and wind could keep up with, and coal filled the gap.</p>
+  <p>The sources for the US power sector tell an interesting story.</p>
+  <p>Coal fell from about half of all electricity generation in the early 2000s, and gas passed it around 2016.</p>
+  <p>In 2025, gas made 40% of the power sector's electricity, nuclear 18%, coal 17%, wind 11% and solar 7%.</p>
+  <p>Chart, share of US electricity generation by source, with a time axis from 2000 to 2025 and data from 2001 to 2025, on a scale of 0 to 60%. Coal falls from 51.0% in 2001 to 16.6% in 2025. Natural gas rises from 17.1% to 40.8% and passes coal in 2016. Nuclear stays close to 20%, ending at 17.7%. Wind rises from 0.2% to 10.5%, and solar from 0% to 6.7%.</p>
+  <p>In 2025 total power generation rose about 3% to a new high of 4,275 TWh (TeraWatt hours). Coal went up by 85 TWh and gas went down by 64 TWh.</p>
+  <p>Electricity demand hit a record, and in 2025 part of the new demand was met by burning more coal, so emissions went up.</p>
+  <p>Chart, monthly US electricity generation from coal and natural gas in TWh, 2025 compared with 2024. Coal generation in 2025 is above 2024 in every month. Gas in 2025 is at or below 2024 in most months.</p>
+  <p>1 kWh = a 100 watt light bulb on for 10 hours. 1 TWh = a year of electricity for 95,000 homes. 85 TWh = a year of electricity for 8 million homes.</p>
+  <p>In 2025, carbon dioxide emissions from the US power sector rose by 4%, or 58 million metric tons. The main causes were more electricity being generated overall and more coal being burned.</p>
+  <p>Emissions rose by 58 million tonnes, but not every fuel grew equally. One stands out above the rest.</p>
+  <p>Chart, US power sector CO₂ emissions in million metric tons, one bar per year from 2001 to 2025. Emissions peak at 2,422.0 in 2007, fall to 1,421.7 in 2023, and rise to 1,485.4 in 2025. Each bar is split into CO₂ from coal and from all other fossil fuels. Coal's part rises from 672.0 in 2024 to 750.1 in 2025.</p>
+  <p>Each bar = one year of CO₂ from US power plants. 1 million metric tons = 217,000 cars driving for about a year. The 2025 rise of 58 million tons = about 12.6 million cars on the road for a year.</p>
+  <p>Coal alone added 78 million tonnes of CO₂. That is like putting 17 million more cars on the road for a year.</p>
+  <p>Red = CO₂ from burning coal. Remaining = CO₂ from all other fossil fuels.</p>
+  <p>This reversed a long trend: as recently as a few years ago, emissions were falling even as the economy grew.</p>
+  <p>This data does not include plants owned by businesses for their own use so there may be more emissions and power demand increases that are not being documented.</p>
+  <p>So how much are we not seeing?</p>
+  <p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p>
+  <p>CO₂, carbon dioxide. The main greenhouse gas driving climate change. NOₓ, nitrogen oxides. Contributes to smog and breathing problems. SO₂, sulfur dioxide. Causes acid rain and lung irritation.</p>
+  <p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p>
+  <p>So where is all of this happening?</p>
+  <p>Map of the US with one square per state. So where are the largest AI data centers located in the US? The US has 77 large AI data centers across 29 states.</p>
+ </div>
+
+ <div class="stage" id="stage" aria-hidden="true">
+  <div class="cv" id="cvA">
+   <div id="bk"></div>
+   <img id="cloudbg" src="assets/co2-cloud-bg.jpg" alt="">
+   <img id="photo" src="assets/smokestack.jpg" alt="">
+   <div id="sq"></div>
+  </div>
+  <div class="ov" id="dk"></div>
+  <div class="ov" id="yM"></div>
+  <div class="cv" id="cvG"><svg id="grid" viewBox="0 0 2655.95 1080" aria-hidden="true"></svg></div>
+  <svg id="grain" aria-hidden="true"><filter id="gf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gf)"/></svg>
+  <div class="cv" id="pl">
+   <div class="pg" id="pg1" style="left:331px;top:150px"><div class="cl"><i></i><i></i></div><b>CO₂</b><em>carbon dioxide</em><span>The main greenhouse gas<br>driving climate change</span></div>
+   <div class="pg" id="pg2" style="left:872px;top:56px"><div class="cl"><i></i><i></i></div><b>NO<small>x</small></b><em>nitrogen oxides</em><span>Contributes to smog and breathing problems</span></div>
+   <div class="pg" id="pg3" style="left:1413px;top:17px"><div class="cl"><i></i><i></i></div><b>SO₂</b><em>sulfur dioxide</em><span>Causes acid rain<br>and lung irritation</span></div>
+  </div>
+
+  <div class="bd" id="bd">
+   <svg id="ch" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"></svg>
+
+   <div class="t L" id="tA"><p>Most electricity still comes from burning fossil fuels, and that has a cost.</p></div>
+   <div class="t L" id="tB"><p>After nearly two decades of falling emissions,<br>as coal gave way to gas and renewables,<br>power sector emissions <span class="hl">rose again in 2025</span>,<br>driven by coal, as electricity demand grew.</p></div>
+   <div class="t L" id="tW"><p>So why coal? In 2025 natural gas got more expensive, which made coal the cheaper fuel to burn. Demand was also growing faster than new solar and wind could keep up with, and coal filled the gap.</p></div>
+   <div class="t L" id="tC"><p>The sources for the US power sector tell an interesting story.</p></div>
+   <div class="t L" id="tD"><p><span class="s" data-k="d1">Coal fell from about half of all electricity generation in the early 2000s,</span><span class="s h" data-k="d2"> and gas passed it around 2016.</span></p><p><span class="s h" data-k="e2">In 2025, gas made 40% of the power sector's electricity,</span><span class="s h" data-k="e3"> nuclear 18%, coal 17%, wind 11% and solar 7%.</span></p></div>
+   <div class="t L" id="tF"><p><span class="s" data-k="f1">In 2025 total power generation rose about 3% to a new high of 4,275 TWh (TeraWatt hours). Coal went up by 85 TWh and gas went down by 64 TWh.</span></p><p><span class="s" data-k="f2">Electricity demand hit a record, and in 2025 part of the new demand was met by burning more coal, so</span><span class="s" data-k="f3"> emissions went up.</span></p></div>
+   <div class="t L sm" id="tG"><p>In 2025, carbon dioxide emissions from the US power sector rose by 4%, or 58 million metric tons. The main causes were more electricity being generated overall and more coal being burned.</p></div>
+   <div class="t L sm" id="tN"><p>Emissions rose by 58 million tonnes, but not every fuel grew equally. <span class="hl">One stands out above the rest.</span></p></div>
+   <div class="t L sm" id="tH"><p><span class="s" data-k="h1">Coal alone added 78 million tonnes of CO₂. That is like putting <span class="hl">17 million more cars</span> on the road for a year.</span></p><p><span class="s" data-k="h2">This reversed a long trend: as recently as a few years ago, emissions were falling even as the economy grew.</span></p></div>
+   <div class="t R sm" id="tI"><p>This data does not include plants owned by businesses for their own use so there may be more emissions and power demand increases that are <span class="hl">not being documented</span>.</p><p><span class="s h" data-k="i2"><span class="hl">So how much are we not seeing?</span></span></p></div>
+   <div class="t R sm" id="tJ"><p>Burning fossil fuels releases more than carbon dioxide. The EPA continuously monitors three pollutants from power plants.</p></div>
+   <div class="t R sm" id="tK"><p>CO₂ warms the planet as a whole, but NOx, SO₂ and mercury stay closer to home. Their health effects fall hardest on the people who live near the plant.</p></div>
+   <div class="t R sm" id="tL"><p>So where is all of this happening?</p></div>
+   <div id="map"></div>
+   <div class="t L" id="tM"><p>So where are the largest AI data centers located in the US?<br>The US has 77 large AI data centers across 29 states.</p></div>
+
+   <div class="k" id="k9"><p>1 kWh = a 100 watt light bulb on for 10 hours</p><p>1 TWh = a year of electricity for 95,000 homes</p><p>85 TWh = a year of electricity for 8 million homes</p></div>
+   <div class="k" id="k14"><p>Each bar = one year of CO₂ from US power plants</p><p>1 million metric tons = 217,000 cars driving for about a year</p><p>The 2025 rise of 58 million tons = about 12.6 million cars on the road for a year</p></div>
+   <div class="k" id="k15"><p>Red = CO₂ from burning coal</p><p class="sw"><span data-v="a">Remaining = CO₂ from all other fossil fuels</span><span data-v="b">Cloud = CO₂ from all other fossil fuels</span></p></div>
+
+   <div class="src" id="srcD">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+   <div class="src" id="srcL">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
+  </div>
+ </div>
+
+ <div class="steps" id="steps" aria-hidden="true"></div>
+</section>
+
+<section class="after" id="sources">
+ <div class="in">
+  <h2>Sources</h2>
+  <ul>
+   <li>US electricity generation and power sector CO₂, US Energy Information Administration, Monthly Energy Review, Tables 7.2a and 11.6, <a href="https://www.eia.gov/totalenergy/data/monthly/">eia.gov/totalenergy/data/monthly</a></li>
+   <li>Smokestack photograph, Adobe Stock</li>
+   <li>Cloud texture photograph by abdullahoguk, Pexels</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const N=26;                                   // scroll stops 0 to 25
+const stage=document.getElementById('stage'),steps=document.getElementById('steps');
+for(let i=0;i<=N;i++)steps.appendChild(document.createElement('div'));   // one extra so the last step holds a full scroll before Grace's map
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const setRM=()=>document.documentElement.classList.toggle('rm',RM.matches);setRM();RM.addEventListener?.('change',setRM);
+
+/* ---------- data, EIA Monthly Energy Review ---------- */
+const SH={coal:[51.0,50.1,50.8,49.8,49.6,49.0,48.5,48.2,44.4,44.8,42.3,37.4,38.9,38.6,33.2,30.4,29.9,27.5,23.4,19.3,21.9,19.7,16.1,15.1,16.6],
+ gas:[17.1,17.9,16.7,17.9,18.8,20.1,21.6,21.4,23.3,23.9,24.7,30.3,27.7,27.5,32.7,33.8,32.2,35.2,38.5,40.6,38.4,39.9,43.2,43.4,40.8],
+ nuclear:[20.6,20.2,19.7,19.9,19.3,19.4,19.4,19.6,20.2,19.6,19.3,19.0,19.4,19.5,19.5,19.8,19.9,19.3,19.6,19.7,19.0,18.2,18.5,18.1,17.7],
+ wind:[0.2,0.3,0.3,0.4,0.4,0.7,0.8,1.3,1.9,2.3,2.9,3.5,4.1,4.4,4.7,5.6,6.3,6.5,7.2,8.4,9.2,10.3,10.1,10.5,10.5],
+ solar:[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.2,0.4,0.6,0.9,1.3,1.5,1.7,2.2,2.8,3.4,4.0,5.1,6.7]};
+const MO={coal24:[75.6,44.1,38.5,37.2,45.8,61.3,71.6,68.8,54.6,46.9,44.9,62.8],
+ coal25:[83.2,62.3,49.2,45.5,48.8,64.5,80.3,69.7,58.3,54.0,54.5,66.9],
+ gas24:[161.7,131.8,131.1,121.5,144.0,169.2,206.0,202.9,169.7,146.7,137.7,147.6],
+ gas25:[157.0,131.4,118.1,114.6,135.1,164.8,202.0,192.9,167.9,144.0,131.6,148.0]};
+const CO={total:[2268.3,2284.8,2315.3,2345.9,2411.5,2356.1,2422.0,2371.0,2156.6,2270.1,2169.7,2034.7,2049.3,2048.4,1911.8,1820.0,1742.6,1764.5,1617.6,1450.2,1552.6,1538.5,1421.7,1427.4,1485.4],
+ coal:[1869.1,1888.9,1930.2,1941.7,1983.0,1953.0,1986.0,1958.6,1740.2,1827.6,1722.7,1511.8,1571.3,1568.5,1351.5,1241.8,1207.0,1153.0,973.6,788.1,910.0,851.3,694.4,672.0,750.1]};
+// Darcy's chart (frame 978:2485): EIA Electric Power Monthly Table 5.1, commercial retail sales, TWh, 2010 to 2025, values as labelled in Figma
+const DZ=[1330.2,1328.1,1327.1,1337.1,1352.2,1360.8,1367.2,1352.9,1381.8,1360.9,1287.4,1328.4,1390.9,1408.1,1450.9,1503.3];
+const COL={coal:'#C56B6D',gas:'#9CC8E6',nuclear:'#EAEAEA',wind:'#62B66F',solar:'#F3E494'};          // lines
+const LCOL={coal:'#CD575A',gas:'#7FC7F8',nuclear:'#EAEAEA',wind:'#6BDA7C',solar:'#FFE871'};         // labels, frames 967:1533 to 967:1738
+
+/* ---------- chart, drawn in artboard units ---------- */
+const NS='http://www.w3.org/2000/svg',svg=$('ch');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const txt=(s,a,p)=>{const e=el('text',a,p);e.textContent=s;return e};
+const X0=1010,X1=1640,base=(top,size)=>top+size*.95;   // Figma text tops to baselines
+const C0=1053.6,C1=1768.7,CB=927,CT=170.04;            // CO2 plot area, frame 967:2086
+
+const defs=el('defs',{});
+defs.innerHTML=`
+<filter id="gn" x="-200%" y="-200%" width="500%" height="500%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceGraphic" stdDeviation="36.6" result="b"/>
+ <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" seed="8772" result="noise"/>
+ <feColorMatrix in="noise" type="luminanceToAlpha" result="an"/>
+ <feComponentTransfer in="an" result="n1"><feFuncA type="discrete" tableValues="${'1 '.repeat(51)}${'0 '.repeat(49)}"/></feComponentTransfer>
+ <feComposite operator="in" in="n1" in2="b" result="c1"/>
+ <feComponentTransfer in="an" result="n2"><feFuncA type="discrete" tableValues="${'0 '.repeat(49)}${'1 '.repeat(51)}"/></feComponentTransfer>
+ <feComposite operator="in" in="n2" in2="b" result="c2"/>
+ <feFlood flood-color="#000"/><feComposite operator="in" in2="c1" result="k1"/>
+ <feFlood flood-color="rgba(255,255,255,.48)"/><feComposite operator="in" in2="c2" result="k2"/>
+ <feMerge><feMergeNode in="b"/><feMergeNode in="k1"/><feMergeNode in="k2"/></feMerge>
+</filter>
+<filter id="rb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="cs" x="-200%" y="-100%" width="500%" height="300%"><feDropShadow dx="0" dy="-10" stdDeviation="11" flood-color="#FF5A4F" flood-opacity=".6"/></filter>
+<pattern id="cp" patternUnits="userSpaceOnUse" x="${C0}" y="${CT}" width="${C1-C0}" height="${CB-CT}"><image href="assets/cloud-texture.jpg" width="${C1-C0}" height="${CB-CT}" preserveAspectRatio="xMidYMid slice"/></pattern>`;
+
+const glow=(cx,cy,c,p)=>{const g=el('g',{class:'gl'},p);el('ellipse',{cx,cy,rx:45,ry:39,fill:c,opacity:.55,filter:'url(#gn)'},g);return g};
+const grid=(p,vals,yOf,fmt,lx=954,a=X0,b=X1,st)=>vals.forEach((v,i)=>{const y=yOf(v);
+  el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#fff','stroke-opacity':i?0.1:0.35,'stroke-width':1,...st},p);
+  txt(fmt(v),{x:lx,y:y+6,class:'ax'},p)});
+const title=(s,p,x=954,top=100)=>txt(s,{x,y:base(top,20),class:'ttl'},p);
+const path=(arr,xOf,yOf)=>arr.map((v,i)=>(i?'L':'M')+xOf(i).toFixed(1)+' '+yOf(v).toFixed(1)).join('');
+
+/* Darcy's commercial electricity chart, frame 978:2485, shown at 50% as in Figma */
+const gD=el('g',{id:'gD',class:'cg'});
+{const dy=v=>912-(v-1200)*776/350,dx=i=>1040+48*i;
+ txt('US Commercial Electricity Use, 2010–2025',{x:951,y:base(27,26),fill:'#fff','font-size':26,'font-weight':700},gD);
+ txt('TERAWATT-HOURS PER YEAR',{x:951,y:base(99,13.09),fill:'#C7C7C7','font-size':13.09,'font-weight':700},gD);
+ for(let v=1200;v<=1550;v+=50){el('line',{x1:1010,x2:1790,y1:dy(v),y2:dy(v),stroke:'#fff','stroke-opacity':.2,'stroke-width':.84},gD);
+   txt(String(v),{x:1000,y:dy(v)+5,'text-anchor':'end',fill:'#C7C7C7','font-size':13.98,'font-weight':700},gD)}
+ el('line',{x1:1010,x2:1790,y1:623.33,y2:623.33,stroke:'#E6E6E6','stroke-width':1,'stroke-dasharray':'4 4'},gD);
+ txt('2010 level',{x:1040,y:base(585.33,11.27),fill:'#E6E6E6','font-size':11.27},gD);
+ DZ.forEach((v,i)=>{const k=i===0||i===11||i===15;txt(String(2010+i),{x:dx(i),y:base(928,13),'text-anchor':'middle',fill:k?'#fff':'#C7C7C7','font-size':13,'font-weight':k?700:400},gD)});
+ el('path',{d:path(DZ.slice(0,12),dx,dy),fill:'none',stroke:'#C7C7C7','stroke-width':1.5,'stroke-linejoin':'round'},gD);
+ el('path',{d:path(DZ.slice(11),i=>dx(i+11),dy),fill:'none',stroke:'#D4CB93','stroke-width':3,'stroke-linejoin':'round'},gD);
+ DZ.forEach((v,i)=>el('circle',{cx:dx(i),cy:dy(v),r:i<11?3.5:5,fill:i<11?'#C7C7C7':'#D4CB93'},gD));
+ txt('1,503 TWh',{x:1750,y:base(177.54,16),'text-anchor':'end',fill:'#fff','font-size':16,'font-weight':700},gD);
+ txt('+13% vs. 2010',{x:1750,y:base(199.54,13),'text-anchor':'end',fill:'#D4CB93','font-size':13},gD);
+ txt('Rising every year',{x:1571,y:base(647,14),fill:'#E6E6E6','font-size':14},gD);
+ txt('since 2021',{x:1571,y:base(647+16.8,14),fill:'#E6E6E6','font-size':14},gD);
+ txt('2020: pandemic dip',{x:1468.5,y:base(732.72,14),fill:'#E6E6E6','font-size':14},gD);
+ const fo=el('foreignObject',{x:979,y:976,width:848,height:80},gD);
+ fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml"><p class="dzf" style="margin-left:3px">Commercial sector: retail sales to businesses, offices, stores, schools, hospitals and data centers billed as commercial customers. Annual totals are the sum of monthly sales. Y-axis does not start at zero.</p><p class="dzf s" style="margin-top:19px">Source: U.S. Energy Information Administration, Electric Power Monthly, Table 5.1 (retail sales to commercial customers), accessed Oct. 2026. Since 2023, part of the change reflects improved reporting of data center and crypto-mining sales.</p></div>`;
+}
+
+/* share chart, frames 967:1518 to 967:1738 */
+const gS=el('g',{id:'gS',class:'cg'});
+// x axis runs 2000 to 2025. The data starts in 2001 (index 0), so each point sits at its own year
+const yx=y=>X0+(y-2000)*(X1-X0)/25,sx=i=>yx(2001+i),sy=v=>900-v/60*730;
+const AXS={'stroke-opacity':.45,'stroke-width':1.5};
+grid(gS,[0,20,40,60],sy,v=>v+'%',954,X0,X1,AXS);
+[2000,2005,2010,2015,2020,2025].forEach(y=>{el('line',{x1:yx(y),x2:yx(y),y1:900,y2:910,stroke:'#fff',...AXS},gS);
+  txt(String(y),{x:yx(y),y:base(918,20),class:'ax','text-anchor':'middle'},gS)});
+const sTtl=el('g',{class:'fd'},gS);title('Share of US electricity generation (%)',sTtl,954,101);
+const S={};
+// label tops from Figma. Coal keeps one position and colour across 967:1533 to 967:1738 so it does not jump
+const LB={gas:['Natural gas',373.4,35],nuclear:['Nuclear',636.4,35],coal:['Coal',694,35],wind:['Wind',751,30],solar:['Solar',799,30]};
+['solar','wind','nuclear','gas','coal'].forEach(k=>{
+  S[k]=el('path',{d:path(SH[k],sx,sy),class:'ln',stroke:LCOL[k],pathLength:1},gS);   // 5 px in the label colours, as in Figma
+  const [s,top,size]=LB[k];
+  S[k+'L']=txt(s,{x:1661,y:base(top,size),class:'lb fd'+(size<35?' s30':''),fill:LCOL[k]},gS);
+});
+S.glow={gas:glow(1640,406,'#9CC8E6',gS),nuclear:glow(1640,644,'#EAEAEA',gS),coal:glow(1637,696,'#C56B6D',gS),wind:glow(1640,771,'#62B66F',gS),solar:glow(1640,824,'#F3E982',gS)};
+
+/* monthly chart, frames 967:1909 and 967:1970 */
+const gM=el('g',{id:'gM',class:'cg'});
+const mx=i=>X0+i*(X1-X0)/11,my=v=>870-v*(870-221.11)/200;
+grid(gM,[0,50,100,150,200],my,v=>String(v),966);
+[[0,'Jan'],[5,'Jun'],[11,'Dec']].forEach(([i,s])=>txt(s,{x:mx(i),y:base(884,20),class:'ax','text-anchor':'middle'},gM));
+title('Monthly US electricity generation (TWh)',gM,966,101);
+const prev={stroke:'#8A8A85','stroke-opacity':.8,'stroke-width':2,'stroke-dasharray':'6 6',fill:'none','stroke-linecap':'round'};
+el('path',{d:path(MO.gas24,mx,my),...prev},gM);
+el('path',{d:path(MO.coal24,mx,my),...prev},gM);
+el('path',{d:path(MO.gas25,mx,my),stroke:LCOL.gas,'stroke-width':5,'stroke-linecap':'round',fill:'none','stroke-linejoin':'round'},gM);
+el('path',{d:path(MO.coal25,mx,my),stroke:LCOL.coal,'stroke-width':5,'stroke-linecap':'round',fill:'none','stroke-linejoin':'round'},gM);
+[['Natural gas',LCOL.gas,COL.gas,359.82],['Coal',LCOL.coal,COL.coal,622.95]].forEach(([s,c,lc,top])=>{
+  txt(s,{x:1660,y:base(top,35),class:'lb',fill:c},gM);
+  const ly=top+42;
+  txt('2025',{x:1660,y:base(ly,18),class:'lg'},gM);txt('2024',{x:1660,y:base(ly+22,18),class:'lg'},gM);
+  el('line',{x1:1707,x2:1753,y1:ly+12,y2:ly+12,stroke:c,'stroke-width':5,'stroke-linecap':'round'},gM);
+  el('line',{x1:1707,x2:1753,y1:ly+34,y2:ly+34,...prev},gM);
+});
+const feb=el('g',{class:'gl'},gM);
+el('ellipse',{cx:1630,cy:667,rx:50,ry:44,fill:'#FF5A4F',opacity:.5,filter:'url(#rb)'},feb);
+
+/* CO2 bars, frames 967:2036 to 967:2218 */
+const gC=el('g',{id:'gC',class:'cg'});
+const cy=v=>CB-v/2500*(CB-CT),slot=28.605,bw=20.314,bx=i=>1057.74+i*slot;
+grid(gC,[0,500,1000,1500,2000,2500],cy,v=>String(v),989.34,C0,C1);
+[[0,'2001',1048.72],[6,'2007',1218.8],[15,'2016',1477.8],[24,'2025',1734.21]].forEach(([i,s,x])=>txt(s,{x,y:base(941.13,20.728),class:'ax'},gC));
+title('US power sector CO₂ emissions (million metric tons)',gC,989.34,112);
+const bars=[],reds=[];
+CO.total.forEach((t,i)=>{
+  const b=el('rect',{x:bx(i),y:cy(t),width:bw,height:CB-cy(t),fill:'url(#cp)',class:'bar'},gC);
+  bars.push(b);
+});
+CO.coal.forEach((c,i)=>{
+  const r=el('rect',{x:bx(i),y:cy(c),width:bw,height:CB-cy(c),fill:'#FF5A4F',class:'red'},gC);
+  r.style.transitionDelay=(i*.035)+'s';reds.push(r);
+});
+const hot=el('g',{class:'gl',filter:'url(#cs)'},gC);
+el('rect',{x:bx(24),y:cy(CO.coal[24]),width:bw,height:CB-cy(CO.coal[24]),fill:'#FF5A4F',opacity:.6},hot);
+const coalLbl=txt('Coal',{id:'coalLbl',x:bx(24)+bw/2,y:cy(CO.coal[24])-38+base(0,24),'text-anchor':'middle',class:'fd'},gC);
+
+/* ---------- squares, frame 967:1436 ---------- */
+const SQ=[[778,372],[1181,172],[1484,272,389],[678,272],[1081,72],[1281,72,279],[1081,472],[578,372],[981,172],[1284,272],[301,472,274],[878,272],[1181,372],[578,172],[981,-28],[981,372],[212,272,363],[878,72],[878,472],[678,472],[1081,272],[1384,372]];
+const sqEls=SQ.map(([x,y,w=100],i)=>{const d=document.createElement('div');d.className='q';
+  Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px'});d.dataset.wide=w>100?1:0;d.dataset.i=i;$('sq').appendChild(d);return d});
+const rnd=i=>{const s=Math.sin(i*91.7)*1e4;return s-Math.floor(s)};
+const sqOrder=sqEls.map((d,i)=>i).sort((a,b)=>rnd(a+40)-rnd(b+40));   // the order the squares stamp in
+sqOrder.forEach((i,k)=>sqEls[i].classList.add(k%2?'cut':'inv'));        // every other one in that order is a cutout
+
+/* ---------- grid lines, frame 978:2678 (positions from the Figma grid layer) ---------- */
+const GV=[20.89,65.43,103.78,148.33,186.67,231.22,269.57,314.11,352.46,397.0,435.35,479.89,518.24,562.78,601.13,645.67,684.02,728.56,766.91,811.46,849.8,894.35,932.69,977.24,1015.59,1060.13,1098.47,1143.02,1181.37,1225.91,1264.26,1308.8,1347.15,1391.69,1430.04,1474.58,1512.93,1557.47,1595.82,1640.36,1678.71,1723.25,1761.6,1806.15,1844.49,1889.03,1927.38,1971.92,2010.27,2054.82,2093.17,2137.71,2176.06,2220.6,2258.95,2303.49,2341.84,2386.38,2424.73,2469.27,2507.62,2552.16,2590.51,2635.06];
+const GH=[24.53,29.2,67.55,72.23,110.58,115.25,153.6,158.27,196.62,201.29,239.64,244.32,282.67,287.34,325.69,330.36,368.71,373.38,411.73,416.41,454.76,459.43,497.78,502.45,540.8,545.47,583.82,588.5,626.85,631.52,669.87,674.54,712.89,717.57,755.91,760.59,798.94,803.61,841.96,846.63,884.98,889.66,928.0,932.68,971.03,975.7,1014.05,1018.72,1057.07,1061.75];
+const gridSvg=$('grid'),gLines=[];
+GH.forEach((y,i)=>gLines.push([el('line',{x1:0,x2:2655.95,y1:y,y2:y,pathLength:1},gridSvg),i]));      // left to right, top to bottom
+GV.forEach((x,i)=>gLines.push([el('line',{x1:x,x2:x,y1:0,y2:1080,pathLength:1},gridSvg),i]));         // top to bottom, left to right
+const GRID_MS=Math.max(GH.length,GV.length)*40+500;
+function drawGrid(on,delay){
+  gLines.forEach(([l,i])=>{l.style.transition=on?'':'none';l.style.transitionDelay=on&&!RM.matches?(delay+i*40)+'ms':'0ms';l.classList.toggle('on',on)});
+}
+
+/* ---------- Grace's US tile map, frame 978:3021 ---------- */
+const TILES=[[1586.91,94],[1041.45,203.09],[1477.82,203.09],[1586.91,203.09],[496,312.18],[605.09,312.18],[714.18,312.18],[823.27,312.18],[932.36,312.18],[1041.45,312.18],[1150.55,312.18],[1368.73,312.18],[1477.82,312.18],
+ [496,421.27],[605.09,421.27],[714.18,421.27],[823.27,421.27],[932.36,421.27],[1041.45,421.27],[1150.55,421.27],[1259.64,421.27],[1368.73,421.27],[1477.82,421.27],[1586.91,421.27],
+ [496,530.36],[605.09,530.36],[714.18,530.36],[823.27,530.36],[932.36,530.36],[1041.45,530.36],[1150.55,530.36],[1259.64,530.36],[1368.73,530.36],[1477.82,530.36],
+ [605.09,639.45],[714.18,639.45],[823.27,639.45],[932.36,639.45],[1041.45,639.45],[1150.55,639.45],[1259.64,639.45],
+ [823.27,748.55],[932.36,748.55],[1041.45,748.55],[1150.55,748.55],[1259.64,748.55],[823.27,857.64],[1368.73,857.64]];
+const tiles=TILES.map(([x,y])=>{const d=document.createElement('div');d.className='tile';d.style.left=x+'px';d.style.top=y+'px';$('map').appendChild(d);return d});
+const tOrder=tiles.map((d,i)=>i).sort((a,b)=>rnd(a+7)-rnd(b+7));
+const TILE_MS=tiles.length*15+250;
+
+/* ---------- photo crops from Figma (percent of the 1920 by 1080 frame) ---------- */
+const CROP={P3:[-181.49,-21.73,325.79],P4:[-240.77,-22.5,350.77],P16:[-18.51,-7.45,142.59]};
+const FOCUS={P3:960,P4:960,P16:720};
+const H0=[-49.89,-84.19,291.94];       // crop behind Darcy's chart, frame 978:2485  // phones keep the chimney just out of frame so the text stays readable
+
+/* ---------- what each scroll stop shows (Figma page Final Storyboard) ---------- */
+const ST={
+ 0:{ph:'P3',cam:1},                                                                   // 978:2485 Darcy's chart. Steps 0 and 1 are one scroll-linked camera move
+ 1:{ph:'P3',cam:1},                                                                   // 967:2083
+ 2:{ph:'P3',po:.54,t:'tB',src:'L'},                                                   // 967:1512
+ 3:{ph:'P3',po:.54,t:'tW'},                                                           // round 6: "So why coal?"
+ 4:{ph:'P3',po:.54,ch:'S',src:'D'},                                                   // 967:1516, the smoke stays (no flat frame), axes and source only
+ 5:{ph:'P3',po:.54,t:'tC',ch:'S',src:'D'},                                            // 967:1518 axes
+ 6:{ph:'P3',po:.54,t:'tD',p:{d1:'',d2:'h',e2:'h',e3:'h'},ch:'S',ttl:1,ln:['coal'],src:'D'},                 // 967:1533
+ 7:{ph:'P3',po:.54,t:'tD',p:{d1:'',d2:'',e2:'h',e3:'h'},ch:'S',ttl:1,ln:['coal','gas'],src:'D'},            // 967:1580
+ 8:{ph:'P3',po:.54,t:'tD',p:{d1:'d',d2:'d',e2:'',e3:'h'},ch:'S',ttl:1,ln:['coal','gas'],gl:['gas'],src:'D'}, // 967:1660
+ 9:{ph:'P3',po:.54,t:'tD',p:{d1:'d',d2:'d',e2:'',e3:''},ch:'S',ttl:1,ln:['coal','gas','nuclear','wind','solar'],gl:['nuclear','coal','wind','solar'],src:'D'}, // 967:1738
+ 10:{ph:'P4',po:.15,t:'tF',p:{f1:'',f2:'h',f3:'h'},ch:'M',k:'k9',kw:1,src:'D'},       // 967:1909
+ 11:{ph:'P4',po:.15,t:'tF',p:{f1:'d',f2:'',f3:''},ch:'M',feb:1,k:'k9',src:'D'},       // 967:1970 (the standalone "emissions went up." screen, 967:2033, is gone)
+ 12:{ph:'P4',po:1,dk:.65,yM:.47,t:'tG'},                                              // 967:2081
+ 13:{ph:'P4',po:1,dk:.65,yM:.47,t:'tG',ch:'C',bars:.21},                              // 967:2036
+ 14:{ph:'P4',po:0,cl:.22,yM:.38,t:'tN',ch:'C',bars:1,k:'k14'},                        // 967:2086
+ 15:{ph:'P4',po:0,cl:.22,yM:.38,t:'tH',p:{h1:'',h2:'h'},ch:'C',bars:1,split:1,k:'k15',kv:'a'}, // 967:2139
+ 16:{ph:'P4',po:0,cl:.22,yM:.38,t:'tH',p:{h1:'d',h2:''},ch:'C',bars:1,split:1,k:'k15',kv:'b'}, // 967:2218
+ 17:{ph:'P16',po:1,t:'tI',p:{i2:'h'},src:'L'},                                                   // 967:1426
+ 18:{ph:'P16',po:1,t:'tI',p:{i2:''},sq:1,src:'L'},                                         // 967:1436
+ 19:{ph:'P16',po:.93,dk:.45,t:'tJ',sq:2},                                             // 967:2297
+ 20:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:1},                                             // 967:2300
+ 21:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:2},                                             // 967:2309
+ 22:{ph:'P16',po:.93,dk:.45,t:'tJ',pl:3},                                             // 967:2324
+ 23:{ph:'P16',po:.93,dk:.45,t:'tK',pl:3},                                             // 967:2345
+ 24:{ph:'P16',po:.8,dk:.45,gd:1,t:'tL'},                                              // 978:2678
+ 25:{ph:'P16',po:.21,dk:.45,gd:1,map:1,t:'tM'}                                        // 978:3021, Grace's first map slide
+};
+
+const photo=$('photo'),cvA=$('cvA'),cvG=$('cvG'),pl=$('pl'),bd=$('bd');
+let mob=false,cur=-1,crop='P3',timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,RM.matches?0:ms));
+
+function place(){
+  const vw=innerWidth,vh=innerHeight;
+  mob=vw<760||vw/vh<.9;stage.classList.toggle('mob',mob);
+  const s=Math.max(vw/1920,vh/1080);
+  let tx=(vw-1920*s)/2;const ty=(vh-1080*s)/2;
+  if(mob)tx=Math.min(0,Math.max(vw-1920*s,vw/2-FOCUS[crop]*s));
+  const T=`translate(${tx}px,${ty}px) scale(${s})`;cvA.style.transform=T;cvG.style.transform=T;pl.style.transform=mob?'':T;
+  const f=Math.min(vw/1920,vh/1080);
+  bd.style.transform=mob?'':`translate(${(vw-1920*f)/2}px,${(vh-1080*f)/2}px) scale(${f})`;
+  const mp=$('map'),k=(vw-40)/1200;
+  mp.style.transform=mob?`translate(${20-496*k}px,${vh*.34-94*k}px) scale(${k})`:'';
+  svg.setAttribute('viewBox',!mob?'0 0 1920 1080':cur===0?'930 10 910 1050':'900 60 1030 920');
+}
+/* ---------- text blocks: outgoing drifts up and fades (600 ms), incoming rises into place (700 ms, 200 ms later) ---------- */
+const TXT=[...document.querySelectorAll('.t')];
+function showText(e,on,delay=200){
+  if(e.classList.contains('on')===on)return;
+  if(on){
+    if(e.classList.contains('out')){e.style.transition='none';e.classList.remove('out');void e.offsetWidth;e.style.transition=''}
+    e.style.transitionDelay=RM.matches?'0ms':delay+'ms';e.classList.add('on');
+  }else{
+    e.style.transitionDelay='0ms';e.classList.remove('on');e.classList.add('out');
+    const tok=e._tok=(e._tok||0)+1;
+    setTimeout(()=>{if(e._tok!==tok||e.classList.contains('on'))return;
+      e.style.transition='none';e.classList.remove('out');void e.offsetWidth;e.style.transition=''},RM.matches?0:650);
+  }
+}
+
+/* ---------- handoff in: one camera move from Darcy's chart (978:2485) to the smoke on 967:2083 ---------- */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let camT=0,camGoal=0,camFrom=0,camStart=0,camDur=0,camOn=false,camRaf=0,intro=0;
+const CAM_MS=1800;                                                        // one step from Darcy's chart to the smoke
+function camTo(g){if(g===camGoal)return;camFrom=camT;camGoal=g;camStart=performance.now();camDur=Math.abs(g-camT)*CAM_MS;camKick()}
+function camDraw(){
+  const t=camT,e=ease(t),P=CROP.P3,L=(a,b)=>a+(b-a)*e;
+  photo.style.transform=`translate(${L(H0[0],P[0])*19.2}px,${L(H0[1],P[1])*10.8}px) scale(${L(H0[2],P[2])/100})`;
+  photo.style.opacity=L(.24,.54)*intro;
+  $('bk').style.opacity=1-e;
+  $('gD').style.opacity=.5*(1-Math.min(1,t/.4));                        // chart fades over the first 40%
+  showText($('tA'),cur===1&&t>.985,0);                                  // words only after the zoom settles
+}
+function camTick(){
+  camRaf=0;if(!camOn)return;
+  const rm=RM.matches;
+  camT=rm||!camDur?camGoal:camFrom+(camGoal-camFrom)*Math.min(1,(performance.now()-camStart)/camDur);
+  if(intro<1)intro=rm?1:Math.min(1,intro+.025);
+  camDraw();if(camT!==camGoal||intro<1)camRaf=requestAnimationFrame(camTick);
+}
+function camKick(){if(!camRaf)camRaf=requestAnimationFrame(camTick)}
+function setCrop(k){crop=k;const [l,t,w]=CROP[k];photo.style.transform=`translate(${l*19.2}px,${t*10.8}px) scale(${w/100})`;place()}
+
+function apply(n){
+  const S0=ST[cur]||{},s=ST[n],from=cur;timers.forEach(clearTimeout);timers=[];
+  cur=n;
+  const hOut=from===23&&n===24,hMap=from===24&&n===25,rm=RM.matches;
+  // steps 0 and 1: the scroll drives the photo, chart and black layer directly
+  camOn=!!s.cam;photo.style.transition=camOn?'none':'';
+  if(camOn){crop=s.ph;place();camTo(n===1?1:0);camKick()}
+  else{intro=1;if(S0.cam){camT=camGoal=1;camDraw()}
+    setCrop(s.ph);photo.style.opacity=s.po;$('bk').style.opacity=0;$('gD').style.opacity=0}
+  $('cloudbg').style.opacity=s.cl||0;
+  const dk=$('dk');dk.style.transitionDelay=(n===19&&from===18&&!rm)?'1.5s':'0s';dk.style.opacity=s.dk||0;
+  $('yM').style.opacity=s.yM||0;
+  // handoff out: the clouds go first, then the grid draws in line by line, then the question
+  const g=$('grid');
+  if(s.gd&&!S0.gd){g.style.transition='none';g.style.opacity=1;drawGrid(false);void g.getBoundingClientRect();drawGrid(true,hOut?700:0)}
+  else if(!s.gd){g.style.transition='';g.style.opacity=0;if(S0.gd)later(()=>drawGrid(false),800)}
+  if(hOut&&!rm)photo.style.transitionDelay='0s, .7s';
+  // map into Grace's section: the question fades, tiles build in a random order, then her words. Back up, they dissolve in reverse
+  tiles.forEach((d,i)=>{const k=tOrder.indexOf(i);d.style.transitionDelay=rm?'0ms':(s.map?(hMap?400:0)+k*15:(tiles.length-1-k)*15)+'ms';d.classList.toggle('on',!!s.map)});
+  // text
+  const inDelay=hOut?700+GRID_MS:hMap?400+TILE_MS:200;
+  TXT.forEach(e=>{if(e.id==='tA'&&s.cam)return;showText(e,e.id===s.t,inDelay)});
+  if(s.p){const fresh=S0.t!==s.t,els=[];
+    for(const k in s.p){const e=document.querySelector(`[data-k="${k}"]`);els.push(e);if(fresh)e.style.transition='none';
+      e.classList.toggle('h',s.p[k]==='h');e.classList.toggle('d',s.p[k]==='d')}
+    if(fresh){void document.body.offsetWidth;els.forEach(e=>e.style.transition='')}}
+  // highlights turn yellow 300 ms after their sentence has finished appearing
+  document.querySelectorAll('.t .hl').forEach(h=>{
+    const blk=h.closest('.t'),sp=h.closest('.s'),vis=blk.id===s.t&&!(sp&&sp.classList.contains('h'));
+    if(!vis){if(blk.id===s.t)h.classList.remove('lit');else setTimeout(()=>{if(!blk.classList.contains('on'))h.classList.remove('lit')},650);return}
+    if(h.classList.contains('lit'))return;
+    later(()=>h.classList.add('lit'),(blk.id!==S0.t?inDelay+700:900)+300);
+  });
+  document.querySelectorAll('.k').forEach(e=>e.classList.toggle('on',e.id===s.k));
+  $('k9').classList.toggle('w',!!s.kw);
+  document.querySelectorAll('.k .sw span').forEach(e=>e.classList.toggle('h',e.dataset.v!==(s.kv||'a')));
+  $('srcD').classList.toggle('on',s.src==='D');$('srcL').classList.toggle('on',s.src==='L');
+  // charts. The share chart axes fade in a moment after the stage clears.
+  $('gS').style.transitionDelay='0s';
+  ['S','M','C'].forEach(c=>$('g'+c).classList.toggle('on',s.ch===c));
+  $('gS').classList.toggle('lit',!!s.ttl);sTtl.classList.toggle('on',!!s.ttl);
+  const lines=s.ln||[];
+  ['coal','gas','nuclear','wind','solar'].forEach(k=>{
+    const was=(S0.ln||[]).includes(k),on=lines.includes(k);
+    S[k].classList.toggle('on',on);
+    // each label waits for its line to finish drawing
+    const lab=S[k+'L'];   // one coal label, same place and colour on every step
+    lab.classList.toggle('on',on);
+    lab.style.transitionDelay=on&&!was?'1.2s':'0s';
+  });
+  // glows wait for their lines to finish drawing
+  const newLines=lines.filter(k=>!(S0.ln||[]).includes(k)).length;
+  for(const k in S.glow){S.glow[k].classList.toggle('on',(s.gl||[]).includes(k)&&(S0.gl||[]).includes(k))}
+  (s.gl||[]).forEach(k=>later(()=>S.glow[k].classList.add('on'),newLines?1300:350));
+  feb.classList.remove('on');if(s.feb)later(()=>feb.classList.add('on'),450);
+  // bars
+  bars.forEach((b,i)=>{b.style.transitionDelay=(s.bars&&!S0.bars)?(i*.04)+'s':'0s';b.style.opacity=s.bars||0;b.classList.toggle('g',!!s.bars)});
+  reds.forEach((r,i)=>r.style.opacity=s.split?(i===24?0:.38):0);
+  hot.classList.remove('on');coalLbl.classList.remove('on');
+  if(s.split)later(()=>{hot.classList.add('on');coalLbl.classList.add('on')},S0.split?0:1400);
+  // squares
+  sqEls.forEach((d,i)=>{
+    if(s.sq===1){d.style.transitionDelay=(rm?0:sqOrder.indexOf(i)*35)+'ms';d.style.transitionDuration='.18s, .18s';
+      d.style.transitionTimingFunction='cubic-bezier(.2,.9,.3,1.2), cubic-bezier(.2,.9,.3,1.2)';d.style.opacity=1;d.style.transform='scale(1)'}
+    else if(s.sq===2){
+      if(d.dataset.wide==='1'){d.style.transitionDelay='.55s';d.style.transitionDuration='.9s, 1.1s';d.style.transitionTimingFunction='ease, cubic-bezier(.3,0,.2,1)';d.style.transform='scale(4,7)';d.style.opacity=0}
+      else{const r=rnd(i);d.style.transitionDelay=(r*.45).toFixed(2)+'s, '+(r*.45).toFixed(2)+'s';d.style.transitionDuration='.4s, 1.1s';d.style.transitionTimingFunction='ease, cubic-bezier(.55,0,.85,.45)';
+        d.style.transform=`translate(${(r-.5)*160}px,1300px) rotate(${(r-.5)*70}deg)`;
+        later(()=>{d.style.transitionDelay='0s';d.style.opacity=0},700+r*450)}
+    }else{d.style.transitionDelay='0s';d.style.opacity=0;d.style.transform='scale(1.15)'}
+  });
+  // pollutants
+  [1,2,3].forEach(i=>$('pg'+i).classList.toggle('on',(s.pl||0)>=i));
+}
+
+/* ---------- stepped scroll: one wheel gesture, swipe or key press moves exactly one step ---------- */
+const LOCK_MS=900;
+let lockUntil=0,snapT=0;
+const storyTop=()=>steps.getBoundingClientRect().top+scrollY;
+const posNow=()=>(scrollY-storyTop())/innerHeight;
+function go(d){
+  const n=cur+d;if(n<0||n>N-1)return;
+  lockUntil=performance.now()+LOCK_MS;
+  apply(n);scrollTo(0,storyTop()+n*innerHeight);
+}
+// where the page is: 'in' while the story is pinned, 'hold' in the last screen before the sources, 'out' elsewhere
+function zone(){const p=posNow();return p>=-.01&&p<=N-1+.01?'in':p>N-1&&p<N-.01?'hold':'out'}
+// should this input leave the story (top of the page, or down from the last step)?
+function leaves(dir){return (dir<0&&cur===0&&posNow()<=.01)||(dir>0&&cur===N-1)}
+
+// wheel and trackpad. A gesture starts after a 180 ms pause, or when the deltas grow again
+// (a new swipe during momentum). Momentum tails only shrink, so they never count as a new gesture.
+let wLast=0,wAbs=0,wDir=0,armed=false,acc=0,freeRide=false;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return;                                   // pinch zoom
+  const now=performance.now(),a=Math.abs(e.deltaY),dir=e.deltaY>0?1:-1,locked=now<lockUntil;
+  const fresh=now-wLast>180||a>wAbs*1.5+4||(dir!==wDir&&now-wLast>60);
+  wLast=now;wAbs=a;wDir=dir;
+  if(fresh){freeRide=false;armed=!locked;acc=0}
+  if(locked)armed=false;
+  const z=zone();
+  if(z==='out'||(z==='hold'&&dir>0))return;                        // normal page scroll
+  if(freeRide)return;                                               // this gesture already left the story
+  if(z==='in'&&leaves(dir)&&armed){freeRide=true;return}           // a fresh gesture past either end scrolls the page
+  e.preventDefault();
+  if(!armed)return;
+  acc+=e.deltaY;
+  if(Math.abs(acc)>=6){armed=false;acc=0;go(dir)}
+},{passive:false});
+
+// keyboard
+addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const k=e.key,dir=k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)?1:k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)?-1:0;
+  if(!dir)return;
+  const z=zone();
+  if(z==='out'||(z==='hold'&&dir>0))return;
+  if(z==='in'&&leaves(dir)&&!e.repeat&&performance.now()>=lockUntil)return;
+  e.preventDefault();
+  if(e.repeat||performance.now()<lockUntil)return;
+  go(dir);
+});
+
+// touch: one swipe, one step
+let ty0=0,tUsed=false,tFree=false;
+addEventListener('touchstart',e=>{ty0=e.touches[0].clientY;tUsed=false;tFree=false},{passive:true});
+addEventListener('touchmove',e=>{
+  if(tFree)return;
+  const dy=ty0-e.touches[0].clientY,dir=dy>0?1:-1,z=zone();
+  if(z==='out'||(z==='hold'&&dir>0)){tFree=true;return}
+  if(Math.abs(dy)<4){e.preventDefault();return}
+  if(z==='in'&&leaves(dir)&&!tUsed&&performance.now()>=lockUntil){tFree=true;return}
+  e.preventDefault();
+  if(!tUsed&&Math.abs(dy)>40&&performance.now()>=lockUntil){tUsed=true;go(dir)}
+},{passive:false});
+
+// scroll from anything else (scroll bar, find in page, a resize) still picks the nearest step and settles on it
+function onScroll(){
+  const pos=posNow(),n=Math.max(0,Math.min(N-1,Math.round(pos)));
+  if(n!==cur)apply(n);
+  clearTimeout(snapT);
+  snapT=setTimeout(()=>{const p=posNow();if(p>.002&&p<N-1-.002&&Math.abs(p-Math.round(p))>.002)scrollTo(0,storyTop()+Math.round(p)*innerHeight)},180);
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener('resize',()=>{place();if(zone()==='in')scrollTo(0,storyTop()+cur*innerHeight)});
+// first paint without animation
+document.documentElement.classList.add('rm');setCrop('P3');onScroll();
+requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
+})();
+</script>
+</body>
+</html>

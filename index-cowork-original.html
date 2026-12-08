@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fueling the Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   quiet, cinematic, slowly alarming
+IDEA    follow the storyboard: a soft cloud glitches into pixels, the pixels become a skyline, the skyline breaks into data bars, the bars land on the map
+PICTURE one full screen canvas, black ground, pixel cloud in the spirit of the Pixel Cloud Lab
+COLOUR  black and paper grey from the storyboard, Cloud Cream, Server Grey, Current Blue, Canopy Green
+TYPE    Funnel Display for everything, text always set left on a plain plate in the left third
+*/
+:root{color-scheme:dark;--black:#0d0d0c;--light:#F2F2F0;--ink:#16160f;--cream:#FFFDF3;--grey:#C5C5C5;--blue:#BDDAEA;--green:#608916}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--black);color:var(--cream);font:300 20px/1.55 "Funnel Display",Helvetica,Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--cream);color:var(--ink);padding:12px 16px;font-weight:500}
+.skip:focus{top:16px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.steps{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
+.step{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:0 0 0 6vw}
+.step.low{align-items:flex-end;padding-bottom:12vh}
+.plate{width:min(31vw,460px);background:var(--black);color:var(--cream);padding:clamp(20px,2vw,30px) clamp(22px,2.2vw,32px);
+ opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.step.in .plate{opacity:1;transform:none}
+.plate.lt{background:var(--light);color:var(--ink)}
+.hero h1,.hero p{text-shadow:0 0 28px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.6)}
+.hero .plate{background:none;width:min(36vw,560px);padding-left:0}
+@media (min-width:900px){.step.hero{align-items:flex-start;padding-top:11vh;padding-left:5vw}}
+h1{font-weight:500;font-size:clamp(56px,7vw,108px);line-height:.92;letter-spacing:-.025em;margin:0 0 20px}
+h2{font-weight:500;font-size:clamp(32px,3.3vw,50px);line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2+p{margin-top:16px!important}
+.plate p{margin:0;font-size:clamp(18px,1.4vw,21px);text-wrap:pretty}
+.plate p+p{margin-top:14px}
+.plate strong{font-weight:500}
+.num{display:block;font-weight:500;font-size:clamp(64px,7vw,110px);line-height:.88;letter-spacing:-.035em;margin-bottom:14px}
+.key{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:15px}
+.key li{display:flex;align-items:center;gap:12px}
+.k{flex:none;width:30px;height:16px}
+.k.g{background:var(--green)}
+.k.s{height:8px;background:var(--cream)}
+.k.t{height:3px;background:var(--cream)}
+.k.d{height:8px;border:1.5px dashed var(--cream)}
+.cue{display:flex;align-items:center;gap:10px;margin-top:36px!important;font-size:15px!important;opacity:.7}
+.cue i{display:block;width:1px;height:40px;background:currentColor;transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+.after{padding:clamp(64px,9vw,128px) 6vw;background:var(--black);border-top:1px solid rgba(255,253,243,.15)}
+.after .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4vw}
+.after h2{margin-bottom:16px}
+.after p{color:var(--grey);font-size:18px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,253,243,.14)}
+th{font-weight:500}td{font-weight:300;color:var(--grey)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td,tr.hi th{color:var(--cream);font-weight:500}
+.src{font-size:15px;color:var(--grey);margin-top:28px;padding-left:18px}
+
+@media (max-width:899px){
+ .step,.step.low{align-items:flex-end;padding:0 0 6vh}
+ .plate,.hero .plate{width:100%;padding:22px 20px}
+ .hero .plate{background:var(--black)}
+ .after .in{grid-template-columns:1fr}
+}
+@media (max-width:600px){table{font-size:14px}th,td{padding:8px 5px}}
+@media (prefers-reduced-motion:reduce){.plate{transition:none;opacity:1;transform:none}.cue i{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#data">Skip to the data</a>
+<main>
+<div class="story" id="story">
+ <div class="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
+ <div class="steps">
+
+  <section class="step hero"><div class="plate">
+   <h1>Fueling the Cloud</h1>
+   <p>We talk about the cloud as if it floats above us. It doesn’t.</p>
+   <p class="sr">Image: a bright blue sky with towering white clouds. As you move on, the sky darkens to black and a single soft cloud remains.</p>
+  </div></section>
+
+  <section class="step"><div class="plate">
+   <h2>What is the cloud?</h2>
+   <p>Every photo you back up, every message you send, every question you ask an AI seems to drift up into it. Weightless. Invisible. Somewhere overhead.</p>
+  </div></section>
+
+  <section class="step"><div class="plate">
+   <p>That soft, fluffy picture is a story we tell ourselves. The cloud is actually <strong>a global network of remote servers in massive data centers</strong> that store data, run software and power the internet, day and night.</p>
+   <p class="sr">Image: the cloud dims and square pixels quietly appear across it until it is made of squares.</p>
+  </div></section>
+
+  <section class="step"><div class="plate lt">
+   <h2>Look closer, and the cloud has corners.</h2>
+   <p>Every one of them is a building.</p>
+   <p class="sr">Image: the cloud is now a flat pixel shape with stepped edges.</p>
+  </div></section>
+
+  <section class="step"><div class="plate lt">
+   <span class="num">3,000+</span>
+   <p>data centers were already running across the US in February 2026. <strong>At least 1,500 more</strong> are in development or planned.</p>
+   <p class="sr">Image: we zoom into the pixel cloud until its stepped lower edge reads like a city skyline.</p>
+  </div></section>
+
+  <section class="step"><div class="plate lt">
+   <h2>And a new kind is rising faster than the rest.</h2>
+   <p class="sr">Image: the view pans along the skyline to a tall dark block at the cloud’s edge.</p>
+  </div></section>
+
+  <section class="step"><div class="plate lt">
+   <p>The race to build artificial intelligence is driving a construction and energy boom unlike anything before it. Its environmental and economic costs are only beginning to emerge.</p>
+  </div></section>
+
+  <section class="step"><div class="plate">
+   <h2>So where are the largest AI data centers?</h2>
+   <p class="sr">Image: we pull back out to the whole pixel cloud.</p>
+  </div></section>
+
+  <section class="step"><div class="plate">
+   <p>Pull the cloud apart and you find what it is made of. Data, streaming to and from buildings on the ground.</p>
+   <p class="sr">Image: each row of pixels splits into long horizontal bars in shades of grey.</p>
+  </div></section>
+
+  <section class="step low"><div class="plate">
+   <span class="num">77</span>
+   <p>of those buildings are the largest AI data centers in the US.</p>
+   <p class="sr">Image: a white map of the US appears in front of the bars, which stream out on either side.</p>
+  </div></section>
+
+  <section class="step low"><div class="plate">
+   <span class="num">29</span>
+   <p>states are home to at least one of them.</p>
+   <ul class="key">
+    <li><span class="k g"></span>State with a large AI data center</li>
+    <li><span class="k s"></span>One site. Thicker stripe, more power</li>
+    <li><span class="k d"></span>Power not reported</li>
+   </ul>
+   <p class="sr">Map: the map turns dark. 77 bars fly into their states and become stripes. 29 states turn green.</p>
+  </div></section>
+
+  <section class="step low"><div class="plate">
+   <span class="num">14</span>
+   <p><strong>Texas</strong> has twice as many as any other state. The largest, OpenAI’s Stargate in Abilene, can draw 421 megawatts.</p>
+   <p>Yet 5 of the 14 have not reported their power at all.</p>
+   <p class="sr">Map: zoom into Texas, which turns blue, with 14 stripes. Five are dashed.</p>
+  </div></section>
+
+  <section class="step low"><div class="plate">
+   <span class="num">7 and 7</span>
+   <p><strong>Ohio and Virginia</strong> tie for second place.</p>
+   <p class="sr">Map: Ohio and Virginia turn blue, each with 7 stripes.</p>
+  </div></section>
+
+  <section class="step low"><div class="plate">
+   <span class="num">28 of 77</span>
+   <p>Together, Texas, Ohio and Virginia hold <strong>more than a third</strong> of the largest AI data centers in the country.</p>
+   <p class="sr">Map: the whole country. Texas, Ohio and Virginia stay blue while the other states fade.</p>
+  </div></section>
+
+  <section class="step"><div class="plate">
+   <h2>So where does all that power come from?</h2>
+  </div></section>
+
+ </div>
+</div>
+
+<section class="after" id="data" tabindex="-1">
+ <div class="in">
+  <div><h2>The 77 sites, state by state</h2><p>Power is the total the sites in each state can draw today, where it has been reported.</p></div>
+  <div style="overflow-x:auto">
+   <table><caption class="sr">Large AI data centers by state</caption>
+    <thead><tr><th scope="col">State</th><th scope="col" class="n">Sites</th><th scope="col" class="n">Power (MW)</th><th scope="col" class="n">Not reported</th></tr></thead>
+    <tbody id="tb"></tbody></table>
+   <ul class="src">
+    <li>AI data center locations and power: Epoch AI, Frontier Data Centers.</li>
+    <li>US data center totals, February 2026: source to be added.</li>
+    <li>Cloud photograph by Zhengdong Hu, Pexels (free to use).</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<script src="data/ai-data-centers.js"></script>
+<script src="data/us-states.js"></script>
+<script>
+{
+const DC=window.DC;
+const ST=window.ST;
+const P={black:[13,13,12],light:[242,242,240],cream:[255,253,243],grey:[197,197,197],blue:[189,218,234],green:[96,137,22],ink:[22,22,15],mapDark:[44,44,40]};
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mx=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,sm=t=>{t=cl(t);return t*t*(3-2*t)},L=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),story=document.getElementById('story');
+const secs=[...document.querySelectorAll('.step')];
+
+// data table + per state lists
+const byState={};DC.forEach((d,i)=>(byState[d[0]]=byState[d[0]]||[]).push(i));
+document.getElementById('tb').innerHTML=Object.entries(byState).map(([k,ids])=>({k,n:ids.length,mw:ids.reduce((a,i)=>a+(DC[i][1]||0),0),x:ids.filter(i=>!DC[i][1]).length}))
+ .sort((a,b)=>b.n-a.n||b.mw-a.mw).map(r=>`<tr class="${['TX','OH','VA'].includes(r.k)?'hi':''}"><th scope="row">${ST[r.k].n}</th><td class="n">${r.n}</td><td class="n">${r.mw.toLocaleString('en-US')}</td><td class="n">${r.x||''}</td></tr>`).join('');
+const paths={};for(const k in ST)paths[k]=new Path2D(ST[k].d);
+// stripe slots inside each state (map units): one row per site
+const slot=[];
+for(const k in byState){
+ const ids=byState[k].slice().sort((a,b)=>(DC[b][1]||-1)-(DC[a][1]||-1)),b=ST[k].b,n=ids.length;
+ const top=b[1]+(b[3]-b[1])*.08,hh=(b[3]-b[1])*.84,rowH=hh/n,mxs=Math.max(...ids.map(i=>DC[i][1]||0))||1;
+ ids.forEach((i,j)=>{const f=DC[i][1]?.3+.6*Math.sqrt(DC[i][1]/mxs):.5;const th=Math.min(rowH*f,6);slot[i]={x:b[0]-2,y:top+rowH*(j+.5)-th/2,w:b[2]-b[0]+4,h:th,k}});
+}
+const bb=(ks,p)=>{let b=[1e9,1e9,-1e9,-1e9];ks.forEach(k=>{const s=ST[k].b;b=[Math.min(b[0],s[0]),Math.min(b[1],s[1]),Math.max(b[2],s[2]),Math.max(b[3],s[3])]});return[b[0]-p,b[1]-p,b[2]+p,b[3]+p]};
+const FULL=[0,52,870,560],TXB=bb(['TX'],24),OVB=bb(['OH','VA','WV','KY','PA'],8);
+
+// cloud photo
+let img=null,imgOK=false;const sky=new Image();let skyOK=false;
+const MK={x:780,y:950},mask=new Image();let maskOK=false;mask.onload=()=>{maskOK=true;if(skyOK){img=keyNight();imgOK=true;layout();kick()}};
+function keyNight(){const w=sky.naturalWidth,h=sky.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ if(!maskOK)return c;const mw=mask.naturalWidth,mh=mask.naturalHeight;x.drawImage(sky,MK.x,MK.y,mw,mh,MK.x,MK.y,mw,mh);
+ const d=x.getImageData(MK.x,MK.y,mw,mh),a=d.data,mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mx2=mc.getContext('2d');mx2.drawImage(mask,0,0);const md=mx2.getImageData(0,0,mw,mh).data;
+ for(let i=0;i<a.length;i+=4){const l=.299*a[i]+.587*a[i+1]+.114*a[i+2],v=Math.min(255,l*1.08);a[i]=a[i+1]=a[i+2]=v;a[i+3]=md[i]}
+ x.putImageData(d,MK.x,MK.y);return c}
+// the cloud's box inside the sky image (pixels), so the cloud can be framed on any screen
+const CB={x0:870,x1:2120,y0:1030,y1:1790};
+const PUSH=1.07;function skyRect(p){const iw=sky.naturalWidth,ih=sky.naturalHeight,cw=CB.x1-CB.x0,ccx=(CB.x0+CB.x1)/2,ccy=(CB.y0+CB.y1)/2;
+ const tw=mob?W*1.45:Math.min(W*.8,H*1.45),tx=mob?W*.74:W*.8,ty=mob?H*.36:H*.66;
+ let s=tw/cw*p;s=Math.max(s,W/iw,H/ih);let x=tx-ccx*s,y=ty-ccy*s;
+ x=Math.min(0,Math.max(W-iw*s,x));y=Math.min(0,Math.max(H-ih*s,y));return{x,y,w:iw*s,h:ih*s}}
+function cloudBox(){const R=skyRect(PUSH),k=R.w/sky.naturalWidth;return{x:R.x+CB.x0*k,y:R.y+CB.y0*k,w:(CB.x1-CB.x0)*k,h:(CB.y1-CB.y0)*k}}
+const off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true});
+const tnt=document.createElement('canvas'),tc=tnt.getContext('2d');
+
+let W,H,DPR,mob,cr,gs,cells=[],bars=[],pick=[];
+const hsh0=(a,b)=>{const h=Math.sin(a*127.1+b*311.7)*43758.5453;return h-Math.floor(h)};
+const lay=document.createElement('canvas'),lc=lay.getContext('2d');
+const grain=document.createElement('canvas');grain.width=grain.height=192;{const gx=grain.getContext('2d'),d=gx.createImageData(192,192);for(let i=0;i<d.data.length;i+=4){const n=Math.random(),w=n>.5;d.data[i]=d.data[i+1]=d.data[i+2]=w?255:0;d.data[i+3]=Math.abs(n-.5)*2*55}gx.putImageData(d,0,0)}
+let gpat=null;
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
+function layout(){
+ W=cv.clientWidth;H=cv.clientHeight;DPR=Math.min(2,devicePixelRatio||1);mob=W<900;
+ cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);lay.width=cv.width;lay.height=cv.height;gpat=lc.createPattern(grain,'repeat');
+ cells=[];bars=[];
+ if(!imgOK){cr={x:0,y:0,w:W,h:H};gs=W/60;return}
+ cr=skyRect(PUSH);const cw=cr.w,ch=cr.h;
+ gs=W/(mob?36:84);
+ const cols=Math.round(cw/gs),rows=Math.round(ch/gs);
+ off.width=cols;off.height=rows;oc.clearRect(0,0,cols,rows);oc.drawImage(img,0,0,cols,rows);
+ const px=oc.getImageData(0,0,cols,rows).data;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=cr.x+c*gs,y=cr.y+r*gs;if(x<-gs||y<-gs||x>W||y>H)continue;const o=(r*cols+c)*4,v=px[o+3]/255*(px[o]+px[o+1]+px[o+2])/765;if(v>.18)cells.push({x,y,r,c,v,g:(px[o]+px[o+1]+px[o+2])/765,a:px[o+3]/255,h:hsh0(r,c),h2:hsh0(c+31,r+17)})}
+ // bars: every row of pixels split into runs of grey
+ let s=9;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const tones=[P.cream,P.grey,[150,150,146],[96,96,92],P.blue];
+ const byRow=new Map();cells.forEach(c=>{(byRow.get(c.r)||byRow.set(c.r,[]).get(c.r)).push(c)});
+ for(const[r,row]of byRow){row.sort((a,b)=>a.c-b.c);let i=0;
+  while(i<row.length){let len=2+Math.floor(rnd()*rnd()*14),j=i;while(j+1<row.length&&j-i+1<len&&row[j+1].c===row[j].c+1)j++;
+   const a=row[i],z=row[j];const t=tones[rnd()<.08?4:Math.floor(rnd()*4)];
+   bars.push({x:a.x,y:a.y+gs*.18,w:z.x+gs-a.x-gs*.15,h:gs*.64,t,r,c0:a.c,n:j-i+1,cells:row.slice(i,j+1)});i=j+1+(rnd()<.35?1:0)}}
+ // 77 bars carry the data centers
+ const cand=bars.map((b,i)=>i).filter(i=>bars[i].n>=3);let s2=5;const r2=()=>(s2=s2*16807%2147483647)/2147483647;
+ cand.sort(()=>r2()-.5);pick=[];DC.forEach((d,i)=>{const bi=cand[i%cand.length];pick[i]=bi;bars[bi].dc=i});
+}
+function region(){return mob?{x:8,y:H*.04,w:W-16,h:H*.5}:{x:W*.06,y:H*.05,w:W*.9,h:H*.9}}
+function cam(b){const R=region(),bw=b[2]-b[0],bh=b[3]-b[1],k=Math.min(R.w/bw,R.h/bh);return{k,x:R.x+(R.w-bw*k)/2-b[0]*k,y:R.y+(R.h-bh*k)/2-b[1]*k}}
+const lb=(a,b,t)=>a.map((v,i)=>L(v,b[i],t));
+function key(t,ks){if(t<=ks[0][0])return ks[0][1];for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const[a,va]=ks[i-1],[b,vb]=ks[i];return L(va,vb,sm((t-a)/(b-a)))}return ks[ks.length-1][1]}
+
+// zoom camera on the pixel grid (storyboard frames 5 to 7)
+function zoomAt(sc){
+ const id={z:1,fx:W/2,fy:H/2,sx:W/2,sy:H/2};
+ const Cb=cloudBox(),A={z:mob?1.4:1.3,fx:Cb.x+Cb.w*.28,fy:Cb.y+Cb.h*.28,sx:mob?W*.5:W*.62,sy:mob?H*.42:H*.58};
+ const B={z:mob?1.4:1.3,fx:Cb.x+Cb.w*.62,fy:Cb.y+Cb.h*.1,sx:mob?W*.5:W*.62,sy:mob?H*.45:H*.55};
+ const seq=[[3,id],[4,A],[5,B],[6,B],[7,id]];
+ if(sc<=3||sc>=7)return id;
+ let i=1;while(sc>seq[i][0])i++;const[a,va]=seq[i-1],[b,vb]=seq[i],t=sm((sc-a)/(b-a));
+ return{z:L(va.z,vb.z,t),fx:L(va.fx,vb.fx,t),fy:L(va.fy,vb.fy,t),sx:L(va.sx,vb.sx,t),sy:L(va.sy,vb.sy,t)};
+}
+
+function draw(sc,now){
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=rgb(P.black);ctx.fillRect(0,0,W,H);
+ // 0. the bright sky pushes in and fades, leaving the same cloud on a black sky
+ const night=sm((sc-.2)/.65),push=L(1,PUSH,sm(sc/.95));
+ const q=Math.floor(now/85);
+ const hsh=(a,b)=>{const h=Math.sin(a*12.9898+b*78.233)*43758.5453;return h-Math.floor(h)};
+ let anim=false;
+
+ // 1. soft cloud photo drifts, then quietly gives way to squares that appear one by one (frames 1 to 4)
+ const u=key(sc,[[1.55,0],[2,.35],[2.3,.4],[2.95,1]]),T=now/1000,loopA=RM.matches?0:sm((sc-1.55)/.3)*(1-.55*sm((sc-3.5)/.4));
+ if(imgOK&&sc<3.1){
+  const R0=sc<1?skyRect(push):cr;
+  anim=!RM.matches;
+  const drift=RM.matches?0:Math.sin(now/2600)*W*.004*sm(sc)*(1-u),dim=1;
+  ctx.globalAlpha=dim*(1-sm((u-.45)/.55));ctx.drawImage(img,R0.x+drift,R0.y,R0.w,R0.h);
+  ctx.globalAlpha=1;
+ }
+ if(skyOK&&night<1){const R=skyRect(push);ctx.globalAlpha=1-night;ctx.drawImage(sky,R.x,R.y,R.w,R.h);ctx.globalAlpha=1}
+
+ // 2. squares fade in over the photo, take on Pixel Cloud Lab tones, then flatten into the storyboard grey (frames 3 to 8)
+ const pxOut=1-sm((sc-7.15)/.4);
+ if(u>0&&pxOut>0&&cells.length){
+  const Z=u<1?{z:1,fx:0,fy:0,sx:0,sy:0}:zoomAt(sc),flat=key(sc,[[3,0],[3.6,1],[6.4,1],[7,0]]);
+  const toTone=key(sc,[[1.55,0],[2,.5],[2.3,.55],[2.95,1]]),tonesOn=1-flat,dimC=1;if(loopA>0)anim=true;
+  lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,lay.width,lay.height);lc.setTransform(DPR,0,0,DPR,0,0);
+  for(const c of cells){
+   // scroll decides how much is revealed, time keeps squares blinking in and out while the reader is still
+   const apS=RM.matches?u:sm((u-c.h*.65)/.35);
+   const flick=loopA*sm((Math.sin(T*1.6+c.h2*40)-.55)/.45)*(1-apS)*cl(u*8);
+   const blink=loopA*sm((Math.sin(T*1.15+c.h2*53)-.93)/.07)*apS;
+   const ap=Math.max(apS*(1-blink*.55),flick*.9);if(ap<=0.003)continue;
+   const x=Z.sx+(c.x-Z.fx)*Z.z,y=Z.sy+(c.y-Z.fy)*Z.z,s=gs*Z.z;
+   if(x>W||y>H||x+s<0||y+s<0)continue;
+   const shim=loopA*.28*sm((Math.sin(T*.8+c.h*37)-.7)/.3);const bay=BAY[(c.r&3)*4+(c.c&3)],sh=cl(c.v*1.1+(bay-.5)*.35+(((c.r+c.c)&1)?.06:-.06)+shim);
+   const tone=sh>.66?P.cream:sh>.42?P.grey:P.blue,gv=c.g*255*dimC,photo=[gv,gv,gv];
+   const col=mx(mx(photo,tone,toTone),P.light,1-tonesOn);
+   lc.fillStyle=rgb(col,ap*pxOut*L(c.a,1,toTone));
+   const k=L(.55,1,ap),o=s*(1-k)/2;lc.fillRect(x+o,y+o,s*k+.6,s*k+.6);
+  }
+  if(gpat){lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-atop';lc.fillStyle=gpat;lc.fillRect(0,0,lay.width,lay.height);lc.globalCompositeOperation='source-over'}
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(lay,0,0);ctx.setTransform(DPR,0,0,DPR,0,0);
+ }
+
+ // map camera and state colours
+ const b=sc<10?FULL:sc<11?lb(FULL,TXB,sm(sc-10)):sc<12?lb(TXB,OVB,sm(sc-11)):lb(OVB,FULL,sm(sc-12));
+ const K=cam(b);
+ const mapA=sm((sc-8.45)/.45),darkM=sm((sc-9.3)/.55),hl=sm((sc-9.7)/.4);
+ const fTX=key(sc,[[10,0],[11,1],[12,0],[13,1]]),fOV=key(sc,[[11,0],[12,1]]),dimO=key(sc,[[12,0],[13,1]]);
+ const foc=k=>k==='TX'?fTX:(k==='OH'||k==='VA')?fOV:0;
+
+ // 3. bars (frames 9 and 10), behind the map
+ const barA=sm((sc-7.2)/.45);
+ if(barA>0&&bars.length){
+  const spread=sm((sc-8.3)/.6),fadeOther=1-sm((sc-9.3)/.5);
+  bars.forEach((B,i)=>{
+   const row=B.r/50,t=sm((sc-7.2-row*.35)/.55);
+   const x0=B.cells[0].x,w0=gs*.92,y0=B.cells[0].y,h0=gs*.92;
+   let x=L(x0,B.x,t),w=L(w0,B.w,t),y=L(y0,B.y,t),h=L(h0,B.h,t);
+   const cxm=x+w/2,dir=cxm<W/2?-1:1;x+=dir*spread*W*.12*(1-Math.abs(cxm-W/2)/(W/2))+ (cxm-W/2)*spread*.18;
+   let a=barA*(B.dc===undefined?fadeOther:1);
+   if(B.dc!==undefined&&sc>9.3)return;
+   if(a<=0)return;ctx.fillStyle=rgb(B.t,a);ctx.fillRect(x,y,w,h);
+  });
+ }
+
+ // 4. the map: white first (frame 10), then dark with green states (frame 11)
+ if(mapA>0){
+  ctx.setTransform(DPR*K.k,0,0,DPR*K.k,DPR*K.x,DPR*K.y);ctx.lineWidth=.8/K.k;ctx.lineJoin='round';
+  for(const k in paths){
+   let c=mx(P.light,P.mapDark,darkM);
+   if(byState[k]){c=mx(c,P.green,hl*(1-.7*dimO*(1-foc(k))));c=mx(c,P.blue,foc(k))}
+   ctx.fillStyle=rgb(c,mapA);ctx.fill(paths[k]);ctx.strokeStyle=rgb(P.black,mapA);ctx.stroke(paths[k]);
+  }
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+ }
+
+ // 5. the 77 bars fly into their states and become stripes
+ if(sc>9.3&&bars.length){
+  const clipped=[];
+  DC.forEach((d,i)=>{
+   const B=bars[pick[i]],S=slot[i],t=sm((sc-9.35-(i/77)*.35)/.55);
+   const sx=K.x+S.x*K.k,sy=K.y+S.y*K.k,sw=S.w*K.k,sh=Math.max(1.5,S.h*K.k);
+   const dim=1-dimO*.65*(1-foc(S.k));
+   if(t<1){const spread=1,cxm=B.x+B.w/2,bx=B.x+(cxm<W/2?-1:1)*W*.12*(1-Math.abs(cxm-W/2)/(W/2))+(cxm-W/2)*.18;
+    ctx.fillStyle=rgb(mx(B.t,P.cream,t),1-sm((t-.8)/.2));ctx.fillRect(L(bx,sx,t),L(B.y,sy,t),L(B.w,sw,t),L(B.h,sh,t))}
+   if(t>.8)clipped.push([i,sx,sy,sw,sh,sm((t-.8)/.2)*dim,S.k]);
+  });
+  ctx.save();
+  for(const k in byState){
+   ctx.save();ctx.setTransform(DPR*K.k,0,0,DPR*K.k,DPR*K.x,DPR*K.y);ctx.clip(paths[k]);ctx.setTransform(DPR,0,0,DPR,0,0);
+   const ink=mx(P.cream,P.ink,foc(k));
+   for(const[i,x,y,w,h,a,kk]of clipped){if(kk!==k)continue;
+    if(DC[i][1]){ctx.fillStyle=rgb(ink,a);ctx.fillRect(x,y,w,h)}
+    else{ctx.strokeStyle=rgb(ink,a);ctx.lineWidth=1.2;ctx.setLineDash([4,3]);ctx.strokeRect(x+.6,y+.6,w-1.2,Math.max(1,h-1.2));ctx.setLineDash([])}}
+   ctx.restore();
+  }
+  ctx.restore();
+ }
+
+ // state tags
+ if(mapA>.5){ctx.font='500 16px "Funnel Display", Helvetica, Arial, sans-serif';ctx.textBaseline='middle';
+  for(const[k,f]of[['TX',fTX],['OH',fOV],['VA',fOV]]){if(f<.05)continue;const s=ST[k].b,x=K.x+(s[0]+s[2])/2*K.k,y=Math.max(20,K.y+s[1]*K.k-16);
+   const t=`${ST[k].n} ${byState[k].length}`,tw=ctx.measureText(t).width+18,lx=cl(x-tw/2,8,W-tw-8);
+   ctx.globalAlpha=f;ctx.fillStyle=rgb(P.black);ctx.fillRect(lx,y-14,tw,28);ctx.fillStyle=rgb(P.cream);ctx.fillText(t,lx+9,y);ctx.globalAlpha=1}}
+ return anim;
+}
+
+// scroll position to scene
+let tops=[];function measure(){tops=secs.map(s=>s.offsetTop+s.offsetHeight/2)}
+function scene(){const y=scrollY+innerHeight/2-story.offsetTop;if(y<=tops[0])return 0;let k=0;while(k<tops.length-1&&y>tops[k+1])k++;if(k>=tops.length-1)return tops.length-1;return k+sm(((y-tops[k])/(tops[k+1]-tops[k])-.15)/.7)}
+let cur=0,run=false;
+function frame(now){const t=scene();cur=RM.matches?t:cur+(t-cur)*.12;if(Math.abs(t-cur)<.0008)cur=t;const a=draw(cur,now);if(cur!==t||a)requestAnimationFrame(frame);else run=false}
+function kick(){if(!run){run=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',kick,{passive:true});
+new ResizeObserver(()=>{layout();measure();kick()}).observe(cv);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});
+secs.forEach(s=>io.observe(s));
+sky.onload=()=>{skyOK=true;layout();if(maskOK){img=keyNight();imgOK=true;layout()}measure();kick()};mask.src="assets/cloud-mask.png";sky.src="assets/sky.jpg";
+layout();measure();cur=scene();kick();
+if(document.fonts)document.fonts.ready.then(()=>{measure();kick()});
+}
+</script>
+</body>
+</html>

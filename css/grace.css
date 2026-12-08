@@ -1,0 +1,104 @@
+/* Grace's part. Generated from fueling-the-cloud/site/css/style.css by tools/merge_into_team.py; every rule is scoped to #grace. */
+#grace{--bg:#1e1e1e;--ink:#fffdf3;--mut:#9b9a94;--serif:'meursault-variable','Meursault VF','Meursault','Sentient',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
+#grace,#grace *{box-sizing:border-box}
+#grace{margin:0;background:var(--bg);color:var(--ink)}
+#grace{font:18px/1.5 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (prefers-reduced-motion:reduce){
+#grace,#grace *{transition:none!important;animation:none!important}
+}
+#grace{position:relative}
+#grace .g-stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;will-change:transform;transition:opacity .5s ease,visibility 0s}
+#grace .g-stage.out{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+#grace .veil{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity 1.6s ease}
+#grace .g-stage.ph2 .veil{opacity:.5}
+#grace .g-stage.ph3 .veil{opacity:.75}
+#grace .g-stage.lit .veil{opacity:1;transition-duration:.6s}
+#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=53) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
+#grace .g-stage.lit .bleed{opacity:1}
+#grace .capbox{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;z-index:3;pointer-events:none}
+#grace .frame{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max(100vw,160vh);aspect-ratio:1920/1200;container-type:inline-size}
+#grace .base,#grace .xf,#grace .layer,#grace .grid{position:absolute;inset:0;width:100%;height:100%}
+#grace .layer{overflow:hidden}
+#grace .under{z-index:0}
+#grace .main{z-index:1}
+#grace .xf{z-index:5;animation:xf .35s ease both}
+#grace .xf.slow{animation:xf .9s ease both}
+@keyframes xf{from{opacity:0}}
+@keyframes xfs{from{opacity:0;filter:blur(6px)}}
+#grace .g-t{position:absolute;background-size:100cqw 62.5cqw;background-repeat:no-repeat;animation:fade .45s ease both}
+#grace .g-t.obj{z-index:2;animation:fade .35s ease-out both}
+@keyframes fade{from{opacity:0}}
+#grace .nb{position:absolute;z-index:3;background-size:cover;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px;box-shadow:0 .35cqw 1.1cqw rgba(0,0,0,.5);animation:fade .55s ease both;transition:left .85s cubic-bezier(.3,.6,.2,1),top .85s cubic-bezier(.3,.6,.2,1),width .85s cubic-bezier(.3,.6,.2,1),height .85s cubic-bezier(.3,.6,.2,1)}
+#grace .g-cv{position:absolute;inset:0;width:100%;height:100%;z-index:4}
+#grace .pl{position:absolute;height:auto;z-index:2;animation:prise .6s cubic-bezier(.2,.7,.3,1) both}
+@keyframes prise{from{opacity:0;transform:translateY(22%)}}
+#grace .tw,#grace .hz{position:absolute;height:auto;animation:fade .3s ease}
+#grace .hz{z-index:2;transition:opacity .7s ease}
+#grace .tw{z-index:3;transition:left 1s cubic-bezier(.45,0,.2,1),top 1s cubic-bezier(.45,0,.2,1),width 1s cubic-bezier(.45,0,.2,1)}
+#grace .gb{position:absolute;z-index:6;background:#3f3f3f;border:max(1px,.09cqw) solid #e9df7a;box-shadow:0 0 .75cqw .08cqw rgba(233,223,122,.5);animation:fade .7s ease both;transition:left .75s cubic-bezier(.5,0,.2,1),top .75s cubic-bezier(.5,0,.2,1),width .75s cubic-bezier(.5,0,.2,1),height .75s cubic-bezier(.5,0,.2,1)}
+#grace .fx{pointer-events:none;z-index:2}
+#grace .smoke{position:absolute;height:auto;opacity:0;animation:puff 4s ease-out infinite}
+@keyframes puff{0%{opacity:0;transform:translate(0,15%) scale(.7)}25%{opacity:.55}100%{opacity:0;transform:translate(12%,-45%) scale(1.25)}}
+#grace .g-cl{z-index:6;position:absolute;height:auto;transition:left 1.3s cubic-bezier(.45,0,.2,1),top 1.3s cubic-bezier(.45,0,.2,1),width 1.3s cubic-bezier(.45,0,.2,1),filter 1.3s ease}
+#grace .g-cl{filter:contrast(.53) brightness(1.73)}
+#grace .g-cl.dim{filter:contrast(1.2) brightness(.9)}
+#grace .g-cl.cin{animation:cin 1.15s cubic-bezier(.2,.6,.2,1) both}
+@keyframes cin{from{opacity:0;transform:translateY(1.3cqw) scale(.975)}}
+#grace .xf.late{z-index:7;animation:xf .5s ease 1.35s both}
+#grace .grid{z-index:-1}
+#grace .grid i{position:absolute;transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+#grace .hx{left:-34cqw;right:-34cqw;top:-34.086cqw;bottom:-34.086cqw;background:linear-gradient(rgba(255,255,255,.34) 0 .055cqw,transparent 0 .26cqw,rgba(255,255,255,.34) 0 .315cqw,transparent 0) 0 1.4cqw/100% 5.681cqw;transform:scaleX(0);transform-origin:right}
+#grace .vy{left:19.6cqw;right:-34cqw;top:-34cqw;bottom:-34cqw;background:linear-gradient(90deg,rgba(255,255,255,.34) 0 .06cqw,transparent 0) .08cqw 0/5.681cqw 100%;transform:scaleY(0);transform-origin:bottom}
+#grace .g-stage.ph1 .hx,#grace .g-stage.ph3 .vy{transform:none}
+#grace .g-stage:not(.ph2) .cap{visibility:hidden}
+#grace .g-stage:not(.ph2) .cap p{opacity:0;transform:translateY(23px)}
+#grace .g-stage:not(.ph2) .cap small{visibility:hidden}
+#grace .frame>.base,#grace .frame>.layer{opacity:0;transition:opacity .6s ease}
+#grace .frame>.base:not([src]){visibility:hidden}
+#grace .g-stage.lit .frame>.base,#grace .g-stage.lit .frame>.layer{opacity:1}
+@keyframes sx{from{transform:scaleX(0)}}
+@keyframes sy{from{transform:scaleY(0)}}
+#grace .cap{position:absolute;left:100px;top:104px;width:992px;height:906px}
+#grace .cap p{font-weight:350;font-size:36px;line-height:1.08;margin:0;text-wrap:pretty;opacity:0;transform:translateY(23px);transition:opacity .6s ease,transform .6s ease}
+#grace .cap.on p{opacity:1;transform:none}
+#grace .cap small{position:absolute;left:0;bottom:0;font:400 16px/1.4 var(--sans);color:var(--mut);width:340px;visibility:hidden}
+#grace .cap.on small{visibility:visible}
+#grace[data-step="0"] .cap small{visibility:hidden}
+#grace .g-steps{position:relative;margin-top:-100vh;z-index:2;pointer-events:none}
+#grace .g-step{height:100vh}
+#grace .g-step:first-child{height:340vh}
+#grace .g-step:last-child{height:200vh}
+#grace .cap.res{top:157px;width:1190px;pointer-events:none;opacity:0;transition:opacity .6s ease}
+#grace .cap.res.on{opacity:1}
+#grace .cap.res.on{pointer-events:auto}
+#grace .cap.res h2{font:400 50px/1.2 var(--serif);margin:0 0 44px}
+#grace .cap.res ol{list-style:none;margin:0;padding:0}
+#grace .cap.res li{padding:13px 0;font:400 18px/1.5 var(--sans);color:var(--ink)}
+#grace .cap.res a{display:block;color:var(--mut);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#grace .cap.res a:hover{color:var(--ink)}
+@media (max-aspect-ratio:16/10){
+#grace .frame{width:100vw;top:50%;transform:translate(-50%,-50%)}
+}
+#grace .scale{position:absolute;left:1150px;top:8px;width:570px;display:flex;justify-content:flex-end;align-items:flex-start;gap:28px;font-family:var(--serif);color:var(--ink);opacity:0;transition:opacity .6s ease}
+#grace .cap.on .scale{opacity:1}
+#grace .g-stage:not(.ph2) .scale{opacity:0}
+#grace .scale b{display:block;font-weight:400;font-size:21px;line-height:1.3;margin-bottom:10px;white-space:nowrap}
+#grace .sc-row{display:flex;align-items:flex-end;gap:22px}
+#grace .sc-row span{display:flex;flex-direction:column;align-items:center;gap:2px}
+#grace .sc-row img{display:block;height:auto}
+#grace .sc-row i{font-style:normal;font-size:16px;color:var(--mut)}
+#grace .cap .scale p.sc-r{all:unset;display:block;border-left:1px solid rgba(255,255,255,.22);padding-left:22px;margin-top:40px;width:170px;font-size:15px;line-height:1.5;color:var(--mut)}
+#grace .cap p b{font-weight:600;}
+#grace .cap p b.y{font-weight:500;transition:color .6s cubic-bezier(.25,.1,.25,1)}
+#grace .cap.on p b.y{color:#F3E494;transition-delay:.5s}
+#grace .g-stage.lit.resv .frame>.base,#grace .g-stage.lit.resv .frame>.layer{opacity:0;transition:opacity .3s ease}
+/* join: my stage sits over the last scene of the part before (see-through until my grid has drawn), so the two cross over in place */
+#grace{background:none;margin-top:-800vh;z-index:2;pointer-events:none}
+/* the question of the part before: sits at the top left text position; gone once my lines start */
+.stage:not(.mob) #tL{left:100px;top:104px;width:auto;font-size:36px;line-height:1.08;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+#tL.gone{opacity:0!important;transition-delay:0s!important}
+/* Type for the whole page (Grace, Dec 7): Meursault from my Adobe Fonts link (her CSS already lists it first), body text 36px / 108% / Book (wght 350). */
+.t.nar{font-weight:350;font-size:36px;line-height:1.08}
+/* Meursault sits lower in its line box than Crimson Text (ascent 92 vs 74 at 78px): lift her pollutant labels by the difference so they keep their Figma places */
+.stage:not(.mob) .pg b{top:122px}.stage:not(.mob) .pg em{top:216px}.stage:not(.mob) .pg span{top:274px}
+#tL{font-family:'meursault-variable','Meursault VF','Meursault','Sentient',Georgia,serif}

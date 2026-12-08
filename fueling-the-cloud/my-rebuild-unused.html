@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fueling the Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --ink: #1b1a17;
+    --muted: #6b675e;
+    --line: #dcd6c8;
+    --accent: #e4572e;      /* heat / energy */
+    --accent-soft: #f4b9a5;
+    --cool: #2b6f77;        /* efficiency / water */
+    --cool-soft: #a9cdd1;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121315;
+      --surface: #1c1d20;
+      --ink: #eeebe4;
+      --muted: #a29d92;
+      --line: #34353a;
+      --accent: #ff7a50;
+      --accent-soft: #7a3a26;
+      --cool: #5fb3bc;
+      --cool-soft: #234b50;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121315; --surface: #1c1d20; --ink: #eeebe4; --muted: #a29d92; --line: #34353a;
+    --accent: #ff7a50; --accent-soft: #7a3a26; --cool: #5fb3bc; --cool-soft: #234b50;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 64px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+  .kicker {
+    font: 600 12px/1 var(--sans);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font: 700 clamp(48px, 10vw, 112px)/0.95 var(--serif);
+    margin: 18px 0 24px;
+    letter-spacing: -0.02em;
+  }
+  .dek { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 580px; margin: 0 auto; }
+  .scroll-cue {
+    margin-top: 48px; font-size: 13px; color: var(--muted);
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+    opacity: .5;
+  }
+
+  /* ---------- Prose blocks ---------- */
+  .prose { max-width: 640px; margin: 0 auto; padding: 96px 16px; }
+  .prose p { margin: 0 0 1.2em; }
+  .prose .lead { font: 400 clamp(22px, 3vw, 28px)/1.4 var(--serif); }
+
+  /* ---------- Scrolly ---------- */
+  .scrolly {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .steps { position: relative; z-index: 2; padding: 30vh 0; }
+  .step {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+  }
+  .step .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    max-width: 420px;
+    opacity: .35;
+    transition: opacity .4s ease;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .04);
+  }
+  .step.is-active .card { opacity: 1; }
+  .card h3 { font: 700 22px/1.25 var(--serif); margin: 0 0 8px; }
+  .card p { margin: 0; color: var(--muted); }
+  .card strong { color: var(--ink); }
+  .card .hl { color: var(--accent); font-weight: 600; }
+  .card .cl { color: var(--cool); font-weight: 600; }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 86vh;
+    min-height: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    padding: 28px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden;
+    transition: opacity .5s ease, visibility .5s;
+  }
+  .scene.is-on { opacity: 1; visibility: visible; }
+  .scene-title { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .scene-body { flex: 1; position: relative; margin-top: 16px; }
+  .source { font-size: 11px; color: var(--muted); margin-top: 10px; }
+
+  /* Scene 1: bars */
+  .bars { position: absolute; inset: 0 0 32px 0; display: flex; align-items: flex-end; justify-content: center; gap: 12%; }
+  .bar-wrap { width: 26%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .bar {
+    width: 100%; height: 0;
+    background: var(--accent);
+    border-radius: 8px 8px 0 0;
+    transition: height 1s cubic-bezier(.2,.8,.2,1);
+  }
+  .bar.future { background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 8px, var(--accent-soft) 8px, var(--accent-soft) 16px); }
+  .bar-val { font: 700 clamp(20px, 3vw, 30px)/1 var(--serif); margin-bottom: 8px; opacity: 0; transition: opacity .5s .4s; }
+  .bar-lbl { position: absolute; bottom: -26px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .bar-wrap { position: relative; }
+  .bar-wrap.show .bar-val { opacity: 1; }
+  .ref-line {
+    position: absolute; left: 0; right: 0;
+    border-top: 2px dashed var(--ink);
+    opacity: 0; transition: opacity .6s;
+  }
+  .ref-line span {
+    position: absolute; right: 0; top: -24px;
+    font-size: 12px; font-weight: 600; background: var(--surface); padding: 0 4px;
+  }
+  .ref-line.show { opacity: .7; }
+
+  /* Scene 2: waffle */
+  .waffle {
+    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    height: 100%; width: auto; max-width: 100%; aspect-ratio: 1;
+    display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); gap: 5px;
+  }
+  .cell { background: var(--line); border-radius: 3px; transition: background .4s; }
+  .cell.on { background: var(--accent); }
+  .cell.maybe { background: var(--accent-soft); }
+  .waffle-legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+  .waffle-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  /* Scene 3: donut */
+  .donut-wrap { position: absolute; inset: 0; display: grid; place-items: center; }
+  .donut {
+    --p: 0;
+    width: min(70%, 320px); aspect-ratio: 1; border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0);
+    display: grid; place-items: center;
+    transition: --p 1.2s ease;
+  }
+  @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+  .donut::after {
+    content: ""; width: 66%; aspect-ratio: 1; border-radius: 50%; background: var(--surface); grid-area: 1/1;
+  }
+  .donut-num { grid-area: 1/1; z-index: 1; text-align: center; }
+  .donut-num b { display: block; font: 700 clamp(40px, 6vw, 64px)/1 var(--serif); }
+  .donut-num small { font-size: 13px; color: var(--muted); }
+
+  /* Scene 4: PUE */
+  .pue { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .pue-row label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .pue-track { display: flex; height: 44px; border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .pue-it { background: var(--cool); width: 0; transition: width 1s ease; }
+  .pue-ov { background: var(--accent); width: 0; transition: width 1s .5s ease; }
+  .pue-note { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .pue-legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+  .pue-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  /* Scene 5: deals */
+  .deals { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .deal {
+    border: 1px solid var(--line); border-left: 4px solid var(--cool);
+    border-radius: 10px; padding: 10px 14px; line-height: 1.4;
+    opacity: 0; transform: translateX(20px);
+    transition: opacity .5s, transform .5s;
+  }
+  .deal.show { opacity: 1; transform: none; }
+  .deal b { font-family: var(--serif); font-size: 17px; }
+  .deal span { display: block; font-size: 13px; color: var(--muted); }
+
+  /* ---------- Big stat ---------- */
+  .bigstat { text-align: center; padding: 120px 16px; }
+  .bigstat .n { font: 700 clamp(64px, 14vw, 160px)/1 var(--serif); color: var(--accent); }
+  .bigstat p { max-width: 520px; margin: 16px auto 0; color: var(--muted); font-size: 19px; }
+
+  /* ---------- Sources ---------- */
+  footer { border-top: 1px solid var(--line); }
+  footer .prose { padding-top: 48px; padding-bottom: 64px; font-size: 14px; color: var(--muted); }
+  footer h4 { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  footer ol { padding-left: 18px; }
+  footer li { margin-bottom: 6px; }
+
+  /* ---------- Progress bar ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0; z-index: 10; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 860px) {
+    .scrolly { display: block; padding: 0 16px; }
+    .sticky { height: 62vh; top: 0; padding-top: 16px; }
+    .stage { aspect-ratio: auto; height: 100%; }
+    .steps { margin-top: -40vh; padding: 0 0 20vh; }
+    .step { min-height: 90vh; align-items: flex-end; }
+    .step .card { max-width: none; width: 100%; opacity: .92; }
+    .step:not(.is-active) .card { opacity: .5; }
+    .scene { padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-inner">
+    <div class="kicker">A visual story about energy</div>
+    <h1>Fueling the Cloud</h1>
+    <p class="dek">Every search, stream and AI prompt is answered somewhere physical: a building full of servers that never stops drawing power.</p>
+    <div class="scroll-cue">Scroll ↓</div>
+  </div>
+</header>
+
+<section class="prose">
+  <p class="lead">“The cloud” sounds weightless. It isn't.</p>
+  <p>It's concrete warehouses packed with computers, cooling systems running around the clock, and transmission lines carrying a growing share of the world's electricity. As AI moves into everyday tools, the question of what powers the cloud is turning into a question about the grid itself.</p>
+</section>
+
+<!-- ============ Scrolly 1 ============ -->
+<section class="scrolly" id="scrolly">
+  <div class="sticky">
+    <div class="stage">
+
+      <div class="scene" data-scene="scale">
+        <div class="scene-title">Global data center electricity use (TWh)</div>
+        <div class="scene-body">
+          <div class="bars">
+            <div class="bar-wrap" id="b2024"><div class="bar-val">415</div><div class="bar" data-v="415"></div><div class="bar-lbl">2024</div></div>
+            <div class="bar-wrap" id="b2030"><div class="bar-val">~945</div><div class="bar future" data-v="945"></div><div class="bar-lbl">2030 (projected)</div></div>
+          </div>
+          <div class="ref-line" id="japan"><span>≈ Japan's entire electricity use today</span></div>
+        </div>
+        <div class="source">Source: IEA, <em>Energy and AI</em> (2025)</div>
+      </div>
+
+      <div class="scene" data-scene="us">
+        <div class="scene-title">Share of U.S. electricity used by data centers</div>
+        <div class="scene-body"><div class="waffle" id="waffle"></div></div>
+        <div class="waffle-legend">
+          <span><i style="background:var(--accent)"></i>Data centers</span>
+          <span><i style="background:var(--accent-soft)"></i>Projected range</span>
+          <span><i style="background:var(--line)"></i>Everything else</span>
+        </div>
+        <div class="source">Each square = 1% · Source: Lawrence Berkeley National Laboratory (2024)</div>
+      </div>
+
+      <div class="scene" data-scene="ireland">
+        <div class="scene-title">Ireland: share of metered electricity</div>
+        <div class="scene-body">
+          <div class="donut-wrap"><div class="donut" id="donut"><div class="donut-num"><b id="donutN">0%</b><small>went to data centres (2023)</small></div></div></div>
+        </div>
+        <div class="source">Source: Central Statistics Office, Ireland (2024)</div>
+      </div>
+
+      <div class="scene" data-scene="pue">
+        <div class="scene-title">Energy drawn for every 1 unit reaching the servers</div>
+        <div class="scene-body">
+          <div class="pue">
+            <div class="pue-row">
+              <label>Typical data center · PUE ≈ 1.56</label>
+              <div class="pue-track"><div class="pue-it" data-w="64"></div><div class="pue-ov" data-w="36"></div></div>
+              <div class="pue-note">About a third of the power never touches a chip. It goes to cooling, power conversion and lighting.</div>
+            </div>
+            <div class="pue-row">
+              <label>Leading hyperscale fleet · PUE ≈ 1.10</label>
+              <div class="pue-track"><div class="pue-it" data-w="91"></div><div class="pue-ov" data-w="9"></div></div>
+              <div class="pue-note">Under a tenth goes to overhead.</div>
+            </div>
+            <div class="pue-legend">
+              <span><i style="background:var(--cool)"></i>Computing</span>
+              <span><i style="background:var(--accent)"></i>Overhead</span>
+            </div>
+          </div>
+        </div>
+        <div class="source">Sources: Uptime Institute global survey; Google environmental reports</div>
+      </div>
+
+      <div class="scene" data-scene="deals">
+        <div class="scene-title">Tech companies are buying their own power</div>
+        <div class="scene-body">
+          <div class="deals">
+            <div class="deal"><b>Microsoft × Constellation</b><span>2024 · 20-year deal to restart Three Mile Island Unit 1 (~835 MW)</span></div>
+            <div class="deal"><b>Google × Kairos Power</b><span>2024 · Up to 500 MW from small modular reactors by 2035</span></div>
+            <div class="deal"><b>Amazon × Talen Energy</b><span>2024 · Data center campus beside the Susquehanna nuclear plant</span></div>
+          </div>
+        </div>
+        <div class="source">Sources: company announcements, 2024</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step" data-scene="scale" data-state="1"><div class="card">
+      <h3>A country-sized appetite</h3>
+      <p>In 2024, the world's data centers used about <span class="hl">415 terawatt-hours</span> of electricity, roughly <strong>1.5%</strong> of all the electricity used on Earth.</p>
+    </div></div>
+    <div class="step" data-scene="scale" data-state="2"><div class="card">
+      <h3>More than double by 2030</h3>
+      <p>The International Energy Agency projects demand will reach <span class="hl">about 945 TWh</span> by 2030. AI-focused servers are the fastest-growing slice.</p>
+    </div></div>
+    <div class="step" data-scene="scale" data-state="3"><div class="card">
+      <h3>Picture a whole nation</h3>
+      <p>That's a bit more than <strong>everything Japan uses today</strong>: every home, factory and train, added to the grid in just six years.</p>
+    </div></div>
+
+    <div class="step" data-scene="us" data-state="1"><div class="card">
+      <h3>Zooming in on the U.S.</h3>
+      <p>In 2023, data centers used <span class="hl">4.4%</span> of all U.S. electricity, up from under 2% a decade earlier.</p>
+    </div></div>
+    <div class="step" data-scene="us" data-state="2"><div class="card">
+      <h3>Up to 12% by 2028</h3>
+      <p>Berkeley Lab estimates that share could rise to <span class="hl">6.7–12%</span> within five years. That's as much as tripling, depending on how fast AI is built out.</p>
+    </div></div>
+
+    <div class="step" data-scene="ireland" data-state="1"><div class="card">
+      <h3>Some places feel it first</h3>
+      <p>In Ireland, a European hub for tech companies, data centres consumed <span class="hl">21%</span> of metered electricity in 2023. That's more than all of the country's urban homes combined.</p>
+    </div></div>
+
+    <div class="step" data-scene="pue" data-state="1"><div class="card">
+      <h3>Not all of it is computing</h3>
+      <p>Engineers measure waste with <strong>Power Usage Effectiveness</strong>. A typical facility draws <span class="hl">1.56 units</span> of power for every 1 unit that reaches the servers. The best run near <span class="cl">1.10</span>.</p>
+    </div></div>
+
+    <div class="step" data-scene="deals" data-state="1"><div class="card">
+      <h3>So where does the fuel come from?</h3>
+      <p>Today, much of new demand is met by natural gas and renewables. But tech giants are increasingly striking deals for <span class="cl">nuclear power</span>.</p>
+    </div></div>
+    <div class="step" data-scene="deals" data-state="2"><div class="card">
+      <h3>Even reviving old reactors</h3>
+      <p>Microsoft's deal would bring a shuttered Pennsylvania reactor back online to feed its data centers. Google and Amazon are betting on a new generation of smaller reactors.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="bigstat">
+  <div class="n">~0.3 Wh</div>
+  <p>A rough recent estimate of the energy for a single typical AI chatbot reply. That's tiny, until you multiply it by billions of prompts a day.</p>
+</section>
+
+<section class="prose">
+  <p class="lead">The cloud is a physical system with a physical appetite.</p>
+  <p>Whether that appetite is met by gas plants, wind farms or revived reactors is being decided right now, in utility planning meetings, zoning hearings and power purchase agreements. The choices made this decade will shape how clean, and how costly, our digital lives become.</p>
+</section>
+
+<footer>
+  <div class="prose">
+    <h4>Sources</h4>
+    <ol>
+      <li>International Energy Agency, <em>Energy and AI</em>, April 2025.</li>
+      <li>Shehabi et al., <em>2024 United States Data Center Energy Usage Report</em>, Lawrence Berkeley National Laboratory, December 2024.</li>
+      <li>Central Statistics Office (Ireland), <em>Data Centres Metered Electricity Consumption 2023</em>, 2024.</li>
+      <li>Uptime Institute, <em>Global Data Center Survey</em>; Google, <em>Environmental Report</em>.</li>
+      <li>Company announcements: Microsoft/Constellation (Sept 2024), Google/Kairos Power (Oct 2024), Amazon/Talen Energy (2024).</li>
+      <li>Epoch AI, “How much energy does ChatGPT use?” (2025).</li>
+    </ol>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Build waffle
+  const waffle = document.getElementById('waffle');
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement('div');
+    c.className = 'cell';
+    waffle.appendChild(c);
+  }
+  // Fill from bottom-left so it reads like a rising level
+  const order = [];
+  for (let r = 9; r >= 0; r--) for (let col = 0; col < 10; col++) order.push(r * 10 + col);
+  const cells = [...waffle.children];
+
+  const scenes = [...document.querySelectorAll('.scene')];
+  const steps = [...document.querySelectorAll('.step')];
+  const MAX_TWH = 1000;
+
+  function setBar(id, show) {
+    const wrap = document.getElementById(id);
+    const bar = wrap.querySelector('.bar');
+    bar.style.height = show ? (bar.dataset.v / MAX_TWH * 88) + '%' : '0';
+    wrap.classList.toggle('show', show);
+  }
+
+  const render = {
+    scale(state) {
+      setBar('b2024', state >= 1);
+      setBar('b2030', state >= 2);
+      const j = document.getElementById('japan');
+      j.style.bottom = `calc(32px + (100% - 32px) * ${940 / MAX_TWH * 0.88})`;
+      j.classList.toggle('show', state >= 3);
+    },
+    us(state) {
+      cells.forEach(c => c.classList.remove('on', 'maybe'));
+      const solid = state >= 2 ? 7 : 4; // 4.4% → ~4 squares; 6.7% → ~7 squares floor of range
+      order.slice(0, solid).forEach(i => cells[i].classList.add('on'));
+      if (state >= 2) order.slice(solid, 12).forEach(i => cells[i].classList.add('maybe'));
+    },
+    ireland() {
+      document.getElementById('donut').style.setProperty('--p', 21);
+      countUp(document.getElementById('donutN'), 21, '%');
+    },
+    pue() {
+      document.querySelectorAll('.pue-it, .pue-ov').forEach(el => el.style.width = el.dataset.w + '%');
+    },
+    deals(state) {
+      document.querySelectorAll('.deal').forEach((d, i) => d.classList.toggle('show', state >= 2 || i === 0));
+    }
+  };
+
+  function countUp(el, to, suffix) {
+    if (el.dataset.done) return;
+    el.dataset.done = 1;
+    const t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / 1200);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function activate(step) {
+    steps.forEach(s => s.classList.toggle('is-active', s === step));
+    const name = step.dataset.scene;
+    const state = +step.dataset.state;
+    scenes.forEach(s => s.classList.toggle('is-on', s.dataset.scene === name));
+    render[name] && render[name](state);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) activate(e.target); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(s => io.observe(s));
+  activate(steps[0]);
+
+  // Reading progress
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
