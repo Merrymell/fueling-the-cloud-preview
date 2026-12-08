@@ -6,7 +6,7 @@
    keep:true = do not swap the frame after the op (the next op, usually a fade, does it).
    window.END[i] = frame shown at rest on step i (default step-XX). */
 // Map cells measured on the frames (1920 px wide): cell (c,r) starts at x=-59.24+c*109.04, y=34.84+r*109.04. Values below are in cqw.
-const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=59'; // V: bump when images change so browsers do not show cached ones
+const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=60'; // V: bump when images change so browsers do not show cached ones
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const sec of document.querySelectorAll('.scrolly')){
   const story=(window.STORY||{})[sec.id]||[], pre=sec.dataset.src, dir=pre.slice(0,pre.lastIndexOf('/')+1);
