@@ -200,10 +200,240 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 </style>
 <!-- GRACE:head -->
 <link rel="stylesheet" href="https://use.typekit.net/tqr2xwr.css">
-<link rel="stylesheet" href="css/grace.css?v=61">
+<link rel="stylesheet" href="css/grace.css?v=66">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Public+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/darcy.css?v=66">
 <!-- /GRACE:head -->
 </head>
 <body>
+<!-- GRACE:darcy -->
+<section id="darcy" aria-label="Part 1">
+<div id="viewport">
+  <div id="dz-stage">
+
+    <!-- ───────────── Backgrounds ───────────── -->
+    <img data-layer="grid" class="layer" src="darcy/assets/img/grid.svg" alt="" style="left:0;top:0;width:1920px;height:1080px" />
+
+    <!-- Cloud photo. Beat 3 is its home position; beat 2 zooms it out (see beats.js). -->
+    <img data-layer="cloud" data-origin="0 0" class="layer cover" src="darcy/assets/img/cloud.jpg" alt="Black-and-white photograph of cumulus clouds" style="left:0;top:0;width:1953px;height:1098.6px" />
+
+    <div data-layer="bg-abilene-a" class="layer bg-dim" style="left:-197px;top:-514px;width:2314.5px;height:1637.6px">
+      <img class="cover" src="darcy/assets/img/satellite-abilene.jpg" alt="" style="left:4.3px;top:6.1px;width:2305.9px;height:1625.4px;transform:rotate(0.3deg)" />
+    </div>
+    <img data-layer="bg-indiana-a" class="layer bg-dim cover" src="darcy/assets/img/satellite-indiana-wide.jpg" alt="" style="left:-88px;top:0;width:2051px;height:1306px" />
+    <img data-layer="bg-madison-a" class="layer bg-dim cover" src="darcy/assets/img/satellite-madison-wide.jpg" alt="" style="left:22px;top:-24px;width:2706.9px;height:1678.7px;transform:rotate(180deg)" />
+    <img data-layer="bg-abilene-b" class="layer bg-dim cover" src="darcy/assets/img/satellite-abilene.jpg" alt="" style="left:-434px;top:-665px;width:2598px;height:1832px" />
+    <img data-layer="bg-indiana-b" class="layer bg-dim cover" src="darcy/assets/img/satellite-indiana-wide.jpg" alt="" style="left:-189px;top:0;width:2338px;height:1489px" />
+    <!-- Beats 15–16: data center photos. Much brighter than the satellite shots, so they get a stronger dim (.bg-dim.dark). -->
+    <!-- Beat 6c: the Madison photo zoomed ~1.9× into its top-left corner (warehouses and parking), an area beat 8 doesn't show -->
+    <img data-layer="bg-abilene-c" class="layer bg-dim" src="darcy/assets/img/satellite-abilene.jpg" alt="" style="left:-1536px;top:0;width:3456px;height:2305px" />
+    <img data-layer="bg-madison-b" class="layer bg-dim" src="darcy/assets/img/satellite-madison-wide.jpg" alt="" style="left:0;top:-58px;width:4915px;height:3275px" />
+    <!-- Beat 15: the Indiana site again, zoomed into its right half (the construction pads), an area beat 7 doesn't show -->
+    <img data-layer="bg-indiana-c" class="layer bg-dim" src="darcy/assets/img/satellite-indiana-site.webp" alt="" style="left:-1680px;top:-846px;width:3600px;height:2291px" />
+    <img data-layer="bg-dc-oblique" class="layer bg-dim dark cover" src="darcy/assets/img/datacenter-oblique.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-position:50% 55%" />
+    <img data-layer="bg-dc-overhead" class="layer bg-dim dark cover" src="darcy/assets/img/datacenter-overhead.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-position:50% 45%" />
+    <!-- Beat 17: the full-strength Madison County photo. The beat-18 squares sample their tiles from this exact placement. -->
+    <img data-layer="photo-madison" class="layer" src="darcy/assets/img/satellite-madison.jpg" alt="Satellite image of newly established Amazon data centers in Madison County, Mississippi" style="left:-31px;top:-75px;width:1983px;height:1229.8px" />
+
+    <!-- ───────────── Charts (SVG, drawn by js/charts.js) ───────────── -->
+    <svg id="charts" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true"></svg>
+
+    <!-- ───────────── Homes grid (beats 13–14, drawn by js/houses.js) ───────────── -->
+    <svg id="houses" data-layer="houses" class="layer" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true"></svg>
+
+    <!-- ───────────── Squares (one canvas, 3,000 squares, js/squares.js) ───────────── -->
+    <canvas id="squares" width="1920" height="1080"></canvas>
+
+    <!-- ───────────── Beat 1 · Title ───────────── -->
+    <!-- Smoke photo behind the title, darkened like the other photos (position must match PLACE in js/cloudpixels.js) -->
+    <img data-layer="bg-smoke" class="layer bg-dim" src="darcy/assets/img/smoke-cloud.webp" alt="" style="left:0;top:-33px;width:1920px;height:1146px" />
+    <!-- White pixels in the shape of the smoke (drawn by js/cloudpixels.js) -->
+    <canvas data-layer="title-pixels" id="title-pixels" class="layer" width="1920" height="1080" aria-hidden="true"></canvas>
+    <!-- Grey pixels rising behind the title (js/ripple.js); not on any beat right now, kept so it can come back -->
+    <canvas data-layer="title-ripple" id="title-ripple" class="layer" width="1920" height="1080" aria-hidden="true"></canvas>
+    <div data-layer="t-title" class="layer">
+      <p class="abs title-main" style="left:78px;top:256px">Fueling the Cloud</p>
+      <p class="abs title-sub" style="left:80px;top:440px;width:1190px">Tracing the energy demands and environmental footprint<br>of America’s growing AI infrastructure.</p>
+      <p class="abs title-byline" style="left:1400px;top:1020px;width:502px;text-align:right">Darcy Neureiter, Jayna Shah, Grace Song</p>
+    </div>
+
+    <!-- ───────────── Beats 2–3 · The cloud ───────────── -->
+    <p data-layer="t-cloud-q" class="layer" style="left:995px;top:697px;width:430px;font-weight:300;font-size:45px">What is the cloud?</p>
+    <p data-layer="t-cloud" class="layer" style="left:219px;top:157px;white-space:nowrap;font-weight:300;font-size:40px;line-height:1.08;letter-spacing:-0.4px">This soft fluffy metaphor leads us to believe<br>that the cloud is an amorphous, floating system<br>above our head, but this metaphor misleads<br>our collective imagination of technological systems.</p>
+    <p data-layer="credit-cloud" class="layer credit-img" style="left:1700px;top:1013px">Photo: Abdullah Öğük / Pexels</p>
+
+    <!-- ───────────── Beat 4 · 3,000 data centers ───────────── -->
+    <div data-layer="t-3000" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>As of February 2026, there were more than 3,000 operational data centers in the U.S., with at least 1,500 additional facilities in development or planned.</p>
+      <p class="credit-src" style="margin-top:10px">Source: Pew Research Center analysis of Data Center Map data, accessed Feb. 19, 2026.</p>
+    </div>
+
+    <!-- ───────────── Beats 6–8 · Context over satellite photos ───────────── -->
+    <!-- Text slides: one part per beat, vertically centred, rising in on the plain background -->
+    <div data-layer="t-boom-1" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>The rapid growth of the AI industry is driving an unprecedented boom in data center construction and energy consumption across the US.</p>
+    </div>
+    <div data-layer="t-boom-2" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>But the full picture of the environmental and economic consequences of these developments is just beginning to emerge.</p>
+    </div>
+    <div data-layer="t-boom-3" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>As of October 2026 Epoch AI, a research nonprofit investigating the future of artificial intelligence, has identified 77 large AI data centers across 29 US states.</p>
+      <p class="credit-src" style="margin-top:10px">Source: Epoch AI, AI Data Centers database, accessed Oct. 2026.</p>
+    </div>
+    <!-- Beat 7 is split into three beats (7a–7c), one paragraph each, vertically centred -->
+    <div data-layer="t-energy-1" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>AI data centers require an immense amount of energy because running and training AI models requires high-density computing on specialized chips.</p>
+    </div>
+    <div data-layer="t-energy-heat" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>This process requires more power and creates more heat than traditional data centers, which results in the need for intensified cooling infrastructure.</p>
+    </div>
+    <div data-layer="t-energy-2" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>AI data centers also need to run constantly to answer millions of real-time prompts.</p>
+    </div>
+    <div data-layer="t-energy-3" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p><a href="https://www.epri.com/research/products/3002028905" target="_blank" rel="noopener">The Electric Power Research Institute</a> estimated in 2024 that a traditional Google search uses approximately 0.3 watt-hours (Wh), compared to 2.9 Wh for a ChatGPT query.</p>
+      <p class="credit-src" style="margin-top:10px">Source: Electric Power Research Institute, Powering Intelligence (2024).</p>
+    </div>
+    <div data-layer="t-megawatt-q1" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>So how much power capacity do the large AI data centers in the US have?</p>
+    </div>
+    <div data-layer="t-megawatt-q2" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>To answer this question, we need to understand a Megawatt as a unit of measurement. A megawatt measures the rate of power production or consumption at any given moment.</p>
+    </div>
+
+    <!-- ───────────── Beats 9–14 · Watt → megawatt → homes ───────────── -->
+    <div data-layer="eq1" class="layer eq">
+      <p class="abs" style="left:348px;top:105px">1 joule of energy</p>
+      <img class="abs" src="darcy/assets/img/fraction-line.svg" alt="" style="left:320px;top:219px;width:560px;height:2px" />
+      <p class="abs" style="left:490px;top:230px">second</p>
+      <p class="abs" style="left:934px;top:159px">=</p>
+      <p class="abs" style="left:1148px;top:159px">1 watt</p>
+    </div>
+    <div data-layer="eq-div1" class="layer divider" style="left:320px;top:339px"></div>
+    <div data-layer="eq2" class="layer eq">
+      <p class="abs" style="left:456px;top:429px;font-size:58px">1 lightbulb</p>
+      <!-- lightbulb.svg inlined so its glow (.bulb-glow) can flicker on separately -->
+      <svg class="abs" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="left:723.2px;top:379.2px;display:block" width="127.6" height="133.6" viewBox="0 0 127.6 133.6" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="Group 80">
+      <g class="bulb-glow" filter="url(#filter0_f_0_7)">
+      <ellipse cx="63.8" cy="66.8" rx="30" ry="33" fill="#F8EAAB" fill-opacity="0.96"/>
+      </g>
+      <mask id="stroke0_0_7" maskUnits="userSpaceOnUse" x="33.8" y="30.8" width="61" height="97" fill="black">
+      <rect fill="white" x="33.8" y="30.8" width="61" height="97"/>
+      <path d="M53.3699 84.0515H60.0195V76.0872H53.4411L53.3699 84.0515ZM61.2932 100.921H67.3059V85.366H61.2932V100.921ZM68.5796 76.0909V84.1062H75.1545L75.1581 76.0873L68.5796 76.0909ZM63.8678 32.8C55.2151 32.8182 47.6668 36.2774 42.2557 43.1856C36.8407 50.0939 34.5811 65.3372 36.4418 73.9868C38.3025 82.6357 43.8919 89.9555 51.6412 93.8953L52.367 100.921H60.0199V85.3664H52.8046C52.4524 85.3664 52.1678 85.0714 52.1678 84.7109V75.4356C52.1678 75.0751 52.4524 74.7838 52.8046 74.7838H60.6568C61.009 74.7838 61.2936 75.0751 61.2936 75.4356V84.1065H67.3064V75.4356C67.3064 75.0751 67.591 74.7838 67.9432 74.7838H75.7953C76.1476 74.7838 76.4322 75.0751 76.4322 75.4356V84.7109C76.4322 85.0715 76.1476 85.3664 75.7953 85.3664H68.58V100.921H76.2329L76.9587 93.8953C84.7077 89.955 90.2974 82.6354 92.1582 73.9868C94.019 65.3379 91.7592 50.0947 86.3442 43.1856C80.9327 36.2774 72.5204 32.8186 63.8678 32.8Z"/>
+      </mask>
+      <path id="Vector" d="M60.9588 126.8L60.1004 127.313L60.3914 127.8H60.9588V126.8ZM67.6412 126.8V127.8H68.2086L68.4996 127.313L67.6412 126.8ZM52.367 100.921H51.367V117.215H52.367H53.367V100.921H52.367ZM52.367 117.215H51.367C51.367 118.879 51.9237 120.344 52.9711 121.395C54.019 122.447 55.4798 123.008 57.1402 123.008V122.008V121.008C55.9367 121.008 55.011 120.609 54.3882 119.984C53.765 119.358 53.367 118.427 53.367 117.215H52.367ZM57.1402 122.008V123.008H71.4598V122.008V121.008H57.1402V122.008ZM71.4598 122.008V123.008C73.1202 123.008 74.581 122.447 75.6288 121.395C76.6763 120.344 77.2329 118.879 77.2329 117.215H76.2329H75.2329C75.2329 118.427 74.8349 119.358 74.2118 119.984C73.589 120.609 72.6633 121.008 71.4598 121.008V122.008ZM76.2329 117.215H77.2329V100.921H76.2329H75.2329V117.215H76.2329ZM52.367 111.464V112.464H76.2329V111.464V110.464H52.367V111.464ZM58.0948 122.008L57.2364 122.521L60.1004 127.313L60.9588 126.8L61.8172 126.287L58.9533 121.495L58.0948 122.008ZM60.9588 126.8V127.8H67.6412V126.8V125.8H60.9588V126.8ZM67.6412 126.8L68.4996 127.313L71.3635 122.521L70.5051 122.008L69.6467 121.495L66.7828 126.287L67.6412 126.8ZM53.3699 84.0515L51.37 84.0336L51.352 86.0515H53.3699V84.0515ZM60.0195 84.0515V86.0515H62.0195V84.0515H60.0195ZM60.0195 76.0872H62.0195V74.0872H60.0195V76.0872ZM53.4411 76.0872V74.0872H51.4589L51.4412 76.0693L53.4411 76.0872ZM61.2932 100.921H59.2932V102.921H61.2932V100.921ZM67.3059 100.921V102.921H69.3059V100.921H67.3059ZM67.3059 85.366H69.3059V83.366H67.3059V85.366ZM61.2932 85.366V83.366H59.2932V85.366H61.2932ZM68.5796 76.0909L68.5785 74.0909L66.5796 74.092V76.0909H68.5796ZM68.5796 84.1062H66.5796V86.1062H68.5796V84.1062ZM75.1545 84.1062V86.1062H77.1536L77.1545 84.1071L75.1545 84.1062ZM75.1581 76.0873L77.1581 76.0882L77.159 74.0862L75.157 74.0873L75.1581 76.0873ZM63.8678 32.8L63.8721 30.8L63.8636 30.8L63.8678 32.8ZM42.2557 43.1856L43.8298 44.4195L43.8302 44.4189L42.2557 43.1856ZM36.4418 73.9868L34.4865 74.4074L34.4865 74.4074L36.4418 73.9868ZM51.6412 93.8953L53.6307 93.6898L53.5187 92.6062L52.5476 92.1125L51.6412 93.8953ZM52.367 100.921L50.3776 101.127L50.563 102.921H52.367V100.921ZM60.0199 100.921V102.921H62.0199V100.921H60.0199ZM60.0199 85.3664H62.0199V83.3664H60.0199V85.3664ZM61.2936 84.1065H59.2936V86.1065H61.2936V84.1065ZM67.3064 84.1065V86.1065H69.3064V84.1065H67.3064ZM68.58 85.3664V83.3664H66.58V85.3664H68.58ZM68.58 100.921H66.58V102.921H68.58V100.921ZM76.2329 100.921V102.921H78.037L78.2223 101.127L76.2329 100.921ZM76.9587 93.8953L76.0522 92.1125L75.0812 92.6063L74.9693 93.6898L76.9587 93.8953ZM92.1582 73.9868L94.1135 74.4075L94.1135 74.4074L92.1582 73.9868ZM86.3442 43.1856L84.7697 44.419L84.7701 44.4194L86.3442 43.1856ZM53.3699 84.0515V86.0515H60.0195V84.0515V82.0515H53.3699V84.0515ZM60.0195 84.0515H62.0195V76.0872H60.0195H58.0195V84.0515H60.0195ZM60.0195 76.0872V74.0872H53.4411V76.0872V78.0872H60.0195V76.0872ZM53.4411 76.0872L51.4412 76.0693L51.37 84.0336L53.3699 84.0515L55.3699 84.0694L55.441 76.105L53.4411 76.0872ZM61.2932 100.921V102.921H67.3059V100.921V98.9207H61.2932V100.921ZM67.3059 100.921H69.3059V85.366H67.3059H65.3059V100.921H67.3059ZM67.3059 85.366V83.366H61.2932V85.366V87.366H67.3059V85.366ZM61.2932 85.366H59.2932V100.921H61.2932H63.2932V85.366H61.2932ZM68.5796 76.0909H66.5796V84.1062H68.5796H70.5796V76.0909H68.5796ZM68.5796 84.1062V86.1062H75.1545V84.1062V82.1062H68.5796V84.1062ZM75.1545 84.1062L77.1545 84.1071L77.1581 76.0882L75.1581 76.0873L73.1581 76.0864L73.1545 84.1053L75.1545 84.1062ZM75.1581 76.0873L75.157 74.0873L68.5785 74.0909L68.5796 76.0909L68.5807 78.0909L75.1592 78.0873L75.1581 76.0873ZM63.8678 32.8L63.8636 30.8C54.6305 30.8194 46.4903 34.536 40.6812 41.9524L42.2557 43.1856L43.8302 44.4189C48.8433 38.0187 55.7998 34.817 63.872 34.8L63.8678 32.8ZM42.2557 43.1856L40.6817 41.9518C37.6781 45.7837 35.683 51.699 34.6504 57.5878C33.6128 63.5053 33.4853 69.7531 34.4865 74.4074L36.4418 73.9868L38.397 73.5662C37.5376 69.5709 37.6095 63.8723 38.5903 58.2787C39.5762 52.6563 41.4183 47.4959 43.8298 44.4195L42.2557 43.1856ZM36.4418 73.9868L34.4865 74.4074C36.4714 83.6333 42.4378 91.4599 50.7349 95.6781L51.6412 93.8953L52.5476 92.1125C45.3459 88.4511 40.1337 81.6381 38.397 73.5661L36.4418 73.9868ZM51.6412 93.8953L49.6518 94.1008L50.3776 101.127L52.367 100.921L54.3564 100.716L53.6307 93.6898L51.6412 93.8953ZM52.367 100.921V102.921H60.0199V100.921V98.9212H52.367V100.921ZM60.0199 100.921H62.0199V85.3664H60.0199H58.0199V100.921H60.0199ZM60.0199 85.3664V83.3664H52.8046V85.3664V87.3664H60.0199V85.3664ZM52.8046 85.3664V83.3664C53.6149 83.3664 54.1678 84.0257 54.1678 84.7109H52.1678H50.1678C50.1678 86.1172 51.2899 87.3664 52.8046 87.3664V85.3664ZM52.1678 84.7109H54.1678V75.4356H52.1678H50.1678V84.7109H52.1678ZM52.1678 75.4356H54.1678C54.1678 76.1355 53.6006 76.7838 52.8046 76.7838V74.7838V72.7838C51.3042 72.7838 50.1678 74.0147 50.1678 75.4356H52.1678ZM52.8046 74.7838V76.7838H60.6568V74.7838V72.7838H52.8046V74.7838ZM60.6568 74.7838V76.7838C59.8607 76.7838 59.2936 76.1355 59.2936 75.4356H61.2936H63.2936C63.2936 74.0147 62.1572 72.7838 60.6568 72.7838V74.7838ZM61.2936 75.4356H59.2936V84.1065H61.2936H63.2936V75.4356H61.2936ZM61.2936 84.1065V86.1065H67.3064V84.1065V82.1065H61.2936V84.1065ZM67.3064 84.1065H69.3064V75.4356H67.3064H65.3064V84.1065H67.3064ZM67.3064 75.4356H69.3064C69.3064 76.1355 68.7392 76.7838 67.9432 76.7838V74.7838V72.7838C66.4428 72.7838 65.3064 74.0147 65.3064 75.4356H67.3064ZM67.9432 74.7838V76.7838H75.7953V74.7838V72.7838H67.9432V74.7838ZM75.7953 74.7838V76.7838C74.9993 76.7838 74.4322 76.1355 74.4322 75.4356H76.4322H78.4322C78.4322 74.0147 77.2958 72.7838 75.7953 72.7838V74.7838ZM76.4322 75.4356H74.4322V84.7109H76.4322H78.4322V75.4356H76.4322ZM76.4322 84.7109H74.4322C74.4322 84.0257 74.9851 83.3664 75.7953 83.3664V85.3664V87.3664C77.3101 87.3664 78.4322 86.1172 78.4322 84.7109H76.4322ZM75.7953 85.3664V83.3664H68.58V85.3664V87.3664H75.7953V85.3664ZM68.58 85.3664H66.58V100.921H68.58H70.58V85.3664H68.58ZM68.58 100.921V102.921H76.2329V100.921V98.9212H68.58V100.921ZM76.2329 100.921L78.2223 101.127L78.9481 94.1008L76.9587 93.8953L74.9693 93.6898L74.2435 100.716L76.2329 100.921ZM76.9587 93.8953L77.8653 95.678C86.1616 91.4594 92.1285 83.6331 94.1135 74.4075L92.1582 73.9868L90.2029 73.5661C88.4663 81.6377 83.2537 88.4506 76.0522 92.1125L76.9587 93.8953ZM92.1582 73.9868L94.1135 74.4074C95.1148 69.7534 94.9872 63.5058 93.9496 57.5883C92.917 51.6995 90.9218 45.7841 87.9183 41.9519L86.3442 43.1856L84.7701 44.4194C87.1816 47.4963 89.0238 52.6569 90.0097 58.2792C90.9905 63.8728 91.0624 69.5713 90.2029 73.5661L92.1582 73.9868ZM86.3442 43.1856L87.9186 41.9523C82.071 34.4872 73.0372 30.8198 63.8721 30.8L63.8678 32.8L63.8635 34.8C72.0036 34.8175 79.7945 38.0676 84.7697 44.419L86.3442 43.1856Z" fill="white" mask="url(#stroke0_0_7)"/>
+      </g>
+      <defs>
+      <filter id="filter0_f_0_7" x="0" y="0" width="127.6" height="133.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="16.9" result="effect1_foregroundBlur_0_7"/>
+      </filter>
+      </defs>
+      </svg>
+      <p class="abs" style="left:933px;top:412px">=</p>
+      <p class="abs" style="left:1148px;top:412px;font-size:72px">60 watts</p>
+    </div>
+    <div data-layer="eq-div2" class="layer divider" style="left:320px;top:563px"></div>
+    <div data-layer="eq3" class="layer eq">
+      <p class="abs" style="left:456px;top:635px">1 megawatt</p>
+      <p class="abs" style="left:933px;top:635px">=</p>
+      <p class="abs" style="left:1148px;top:628px;font-size:72px">1,000,000 watts</p>
+    </div>
+    <div data-layer="eq-div3" class="layer divider" style="left:320px;top:787px"></div>
+    <p data-layer="eq4-mw" class="layer eq" style="left:456px;top:880px">1 megawatt</p>
+    <p data-layer="eq4-eq" class="layer eq" style="left:933px;top:869px">=</p>
+    <div data-layer="eq4-homes" class="layer eq" style="left:1141px;top:853px">
+      <p class="abs" style="left:3px;top:0;font-size:29.6px">can continuously power</p>
+      <p class="abs" style="left:0;top:36px">834 homes</p>
+    </div>
+    <p data-layer="eq-credit" class="layer credit-src" style="left:410px;top:1050px;width:1100px;text-align:center">Based on EIA average U.S. household use of ~10,500 kWh/year (1 MW × 8,760 hours ÷ 10,500 kWh ≈ 834 homes).</p>
+
+    <!-- ───────────── Beats 15a–15c · 77 sites → 12,009 MW → ~10 million homes (built like the watt rows) ───────────── -->
+    <div data-layer="mw1" class="layer eq">
+      <p class="abs" style="left:213px;top:267px;width:660px;text-align:right">77 sites</p>
+      <p class="abs" style="left:933px;top:256px">=</p>
+      <p class="abs" style="left:1144px;top:240px;font-size:29.6px">have the capacity to use</p>
+      <p class="abs" style="left:1141px;top:276px;font-size:72px">12,009 megawatts</p>
+    </div>
+    <div data-layer="mw-div1" class="layer divider" style="left:192px;top:415px"></div>
+    <div data-layer="mw2" class="layer eq">
+      <p class="abs" style="left:213px;top:517px;width:660px;text-align:right">1 megawatt</p>
+      <p class="abs" style="left:933px;top:506px">=</p>
+      <p class="abs" style="left:1144px;top:490px;font-size:29.6px">can continuously power</p>
+      <p class="abs" style="left:1141px;top:526px;font-size:72px">834 homes</p>
+    </div>
+    <div data-layer="mw-div2" class="layer divider" style="left:192px;top:665px"></div>
+    <div data-layer="mw3" class="layer eq">
+      <p class="abs" style="left:213px;top:767px;width:660px;text-align:right">12,009 megawatts</p>
+      <p class="abs" style="left:933px;top:756px">=</p>
+      <p class="abs" style="left:1144px;top:740px;font-size:29.6px">can continuously power</p>
+      <p class="abs" style="left:1141px;top:776px;font-size:72px;font-weight:700">~10 million homes</p>
+      <p class="abs" style="left:1144px;top:892px;font-size:22px;color:var(--credit)">12,009 MW × 834 homes per MW = 10,015,506 homes</p>
+    </div>
+    <p data-layer="mw-credit" class="layer credit-src" style="left:410px;top:1040px;width:1100px;text-align:center">Sources: Epoch AI (accessed Oct. 2026); EIA average U.S. household use of ~10,500 kWh/year (1 MW ≈ 834 homes).</p>
+
+    <!-- ───────────── Beats 15–17 ───────────── -->
+    <div data-layer="t-12009" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>The 77 Large AI data center sites in the US documented by Epoch have the capacity to use <b>12,009 Megawatts</b> total, that’s enough power to supply roughly <b>10 million homes</b>.</p>
+      <p class="credit-src" style="margin-top:10px">Sources: Epoch AI (accessed Oct. 2026); U.S. Energy Information Administration.</p>
+    </div>
+    <div data-layer="t-who" class="layer textslide vcenter" style="left:595px;width:730px">
+      <p>Large AI data centers require a lot of power, so which companies own and run these sites? How many sites do they own and how much power capacity do the companies control?</p>
+    </div>
+    <p data-layer="t-madison" class="layer" style="left:773px;top:105px;width:800px;white-space:nowrap;font-weight:600;font-size:32px;line-height:1.08;letter-spacing:-0.32px;color:#000">Satellite image of newly established Amazon<br>data centers in Madison County, Mississippi</p>
+
+    <p data-layer="credit-abilene" class="layer credit-img" style="left:1400px;top:1021px">Image: Vexcel, delivered by SkyFi, via Epoch AI — Stargate site, Abilene, Texas</p>
+    <p data-layer="credit-indiana" class="layer credit-img" style="left:1401px;top:1021px">Image: Vexcel, delivered by SkyFi, via Epoch AI — Amazon data center, Indiana</p>
+    <p data-layer="credit-madison" class="layer credit-img" style="left:1480px;top:1021px">Image: Google Earth, via Epoch AI — Madison County, Mississippi</p>
+
+    <!-- ───────────── Beats 19–23 · Owners ───────────── -->
+    <p data-layer="t-owners-most" class="layer body36" style="left:84px;top:147px;width:763px">Five companies — Google, Meta, Microsoft, Amazon, and SpaceXAI — own the hardware at the most sites in the US.</p>
+    <div data-layer="t-owners-84" class="layer body36" style="left:84px;top:147px;width:763px">
+      <p>The chips that these companies own and run account for 84% of the power capacity of large US AI data centers.</p>
+      <p data-layer="t-owners-84-more" class="layer static">That's about 10,000 of the 12,009 MW across the 77 large US AI data centers in Epoch's dataset. Another ~740 MW sits at sites whose owner hasn't been publicly confirmed, making this power story harder to trace.</p>
+    </div>
+    <div data-layer="t-not-operational" class="layer body36" style="left:84px;top:147px;width:763px">
+      <p>17 of the 77 sites were not yet operational when the data was collected and their power capacity was registered as 0.</p>
+      <p data-layer="t-not-operational-more" class="layer static">The squares show they exist, but their power isn't reflected in this chart yet. <span class="semibold">The numbers here are reflective of a buildout that's currently accelerating and whose full scope is still opaque.</span></p>
+    </div>
+
+    <!-- Reference card: "1 megawatt = 834 homes" (beats 23 and 25) -->
+    <div data-layer="refbox" class="layer" style="left:84px;top:897px"><!-- "Reference:" sits just above the equation (tightened; was a 57 px gap) -->
+      <p class="abs" style="left:0;top:36px;font-size:14.2px;white-space:nowrap">Reference:</p>
+      <p class="abs" style="left:0;top:74.9px;font-size:30.7px;white-space:nowrap">1 megawatt</p>
+      <p class="abs" style="left:155.5px;top:77.8px;font-size:30.7px">=</p>
+      <p class="abs" style="left:183.9px;top:60px;font-size:14.2px;white-space:nowrap">can continuously power</p>
+      <p class="abs" style="left:182.4px;top:77.3px;font-size:30.7px;white-space:nowrap">834 homes</p>
+      <p class="abs credit-src" style="left:0;top:120.8px;width:420px;font-size:12px">Based on EIA average household electricity use.</p>
+    </div>
+
+    <!-- ───────────── Beats 24–25 · Users ───────────── -->
+    <div data-layer="t-users" class="layer body36" style="left:84px;top:147px;width:763px">
+      <p>The companies that own the hardware in AI data centers often aren't the ones using it.</p>
+      <p data-layer="t-users-example" class="layer static">For example, Amazon owns the chips at the largest site in the dataset, New Carlisle, Indiana, but it was built for Anthropic. OpenAI owns little hardware of its own, yet it is listed as a user at 19 sites, using chip hardware owned by Microsoft, Oracle, and CoreWeave.</p>
+      <p data-layer="t-users-top" class="layer static">The top users of large AI data centers in the US are OpenAI, Meta, Google DeepMind, Anthropic, and Microsoft, with OpenAI at the most: 19 different sites.</p>
+    </div>
+    <!-- Beats 25–25b: the users text after the power bars arrive (replaces the two paragraphs above) -->
+    <div data-layer="t-users-anthropic" class="layer body36" style="left:84px;top:147px;width:763px">
+      <p>Anthropic doesn't own any hardware at sites in this dataset and only uses across 8 sites, yet it's linked to more facility power than any other user: roughly 3,000 MW.</p>
+      <p data-layer="t-users-split" class="layer static">This split between owners and users makes responsibility harder to trace. The electricity, and the emissions, are typically reported by the company that runs the hardware, not the one whose models it runs.</p>
+    </div>
+
+    <!-- ───────────── Beats 26–27 · Commercial electricity ───────────── -->
+    <div data-layer="t-elec" class="layer body36" style="left:84px;top:147px;width:763px">
+      <p>The rise of data centers is contributing to the steady increase of commercial electricity use.</p>
+      <p data-layer="t-elec-more" class="layer static">After years of staying relatively flat and a pandemic dip in 2020, business electricity use in the US has risen every year since 2021 and is now 13% higher than in 2010.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Invisible scroll spacers, one per beat (generated by js/main.js from beats.js) -->
+<div id="dz-steps" aria-label="Story"></div>
+</section>
+<!-- /GRACE:darcy -->
 <main>
 <section class="story" id="emissions" aria-labelledby="emH">
  <div class="sr">
@@ -296,17 +526,30 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 <template id="resources">
   <h2>Sources</h2>
   <ol>
-    <li><span>abdullahoguk. (n.d.). <i>Cloud texture</i> [Photograph]. Pexels.</span></li>
     <li><span>Adobe Stock. (n.d.). <i>Smokestack</i> [Photograph].</span></li>
+    <li><span>Epoch AI. (2026). <i>AI data centers</i> [Data set]. Retrieved October 2026, from</span> <a href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">https://epoch.ai/data/ai-data-centers</a></li>
+    <li><span>Epoch AI. (n.d.). <i>AI data centers documentation: Methodology</i>. Retrieved December 6, 2026, from</span> <a href="https://epoch.ai/data/data-centers-documentation/methodology" target="_blank" rel="noopener">https://epoch.ai/data/data-centers-documentation/methodology</a></li>
     <li><span>Epoch AI. (n.d.). <i>Frontier data centers</i> [Data set].</span> <a href="https://epoch.ai/data/data-centers" target="_blank" rel="noopener">https://epoch.ai/data/data-centers</a></li>
     <li><span>Global Energy Monitor. (2026, August). <i>Global Oil and Gas Plant Tracker</i> [Data set].</span> <a href="https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker" target="_blank" rel="noopener">https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker</a></li>
+    <li><span>Öğük, A. (2026, August 29). [Black-and-white photograph of cumulus clouds]. Pexels.</span> <a href="https://www.pexels.com/photo/39258975/" target="_blank" rel="noopener">https://www.pexels.com/photo/39258975/</a></li>
     <li><span>Seets, S. (2026, April 13). <i>Most new data centers in the U.S. are coming to rural areas</i>. Pew Research Center.</span> <a href="https://www.pewresearch.org/short-reads/2026/04/13/most-new-data-centers-in-the-us-are-coming-to-rural-areas/" target="_blank" rel="noopener">https://www.pewresearch.org/short-reads/2026/04/13/most-new-data-centers-in-the-us-are-coming-to-rural-areas/</a></li>
+    <li><span>U.S. Energy Information Administration. (2026). <i>Electric power monthly: Table 5.1. Sales of electricity to ultimate customers: Total by end-use sector</i> [Data set]. Retrieved October 2026, from</span> <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_1" target="_blank" rel="noopener">https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_1</a></li>
     <li><span>U.S. Energy Information Administration. (n.d.). <i>Electric Power Annual 2025</i>.</span> <a href="https://www.eia.gov/electricity/annual/" target="_blank" rel="noopener">https://www.eia.gov/electricity/annual/</a></li>
+    <li><span>U.S. Energy Information Administration. (n.d.). <i>Electricity use in homes</i>. Retrieved December 6, 2026, from</span> <a href="https://www.eia.gov/energyexplained/use-of-energy/electricity-use-in-homes.php" target="_blank" rel="noopener">https://www.eia.gov/energyexplained/use-of-energy/electricity-use-in-homes.php</a></li>
     <li><span>U.S. Energy Information Administration. (n.d.). <i>Monthly Energy Review</i>, Tables 7.2a and 11.6 (U.S. electricity generation and power sector CO₂).</span> <a href="https://www.eia.gov/totalenergy/data/monthly/" target="_blank" rel="noopener">https://www.eia.gov/totalenergy/data/monthly/</a></li>
     <li><span>U.S. Environmental Protection Agency. (n.d.). <i>Clean Air Markets Program Data (CAMPD)</i> [Data set].</span> <a href="https://campd.epa.gov/" target="_blank" rel="noopener">https://campd.epa.gov/</a></li>
+    <li><span>Wilson, T. F., Patel, P., &amp; Aljbour, J. (2024). <i>Powering intelligence: Analyzing artificial intelligence and data center energy consumption</i> [White paper]. Electric Power Research Institute.</span> <a href="https://www.epri.com/research/products/3002028905" target="_blank" rel="noopener">https://www.epri.com/research/products/3002028905</a></li>
   </ol>
 </template>
 <!-- /GRACE:section -->
+
+
+
+
+
+
+
+
 
 
 
@@ -700,7 +943,7 @@ addEventListener('wheel',e=>{
   if(fresh){freeRide=false;armed=!locked;acc=0}
   if(locked)armed=false;
   const z=zone();
-  if(z==='out'||(z==='hold'&&dir>0))return;                        // normal page scroll
+  if(z==='out'||(z==='hold'&&dir>0)){window.__fromOut=z==='out';return}if(window.__fromOut&&!fresh){e.preventDefault();return}window.__fromOut=false;                        // normal page scroll
   if(freeRide)return;                                               // this gesture already left the story
   if(z==='in'&&leaves(dir)&&armed){freeRide=true;return}           // a fresh gesture past either end scrolls the page
   e.preventDefault();
@@ -750,10 +993,18 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
 })();
 </script>
 <!-- GRACE:js -->
-<script src="js/grace/tiles.js?v=61"></script>
-<script src="js/grace/seq.js?v=61"></script>
-<script src="js/grace/grace.js?v=61"></script>
-<script src="js/grace/scrolly.js?v=61"></script>
+<script src="js/grace/tiles.js?v=66"></script>
+<script src="js/grace/seq.js?v=66"></script>
+<script src="js/grace/grace.js?v=66"></script>
+<script src="js/grace/scrolly.js?v=66"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script type="module" src="darcy/js/main.js?v=66"></script>
+<script>(()=>{const em=document.getElementById('emissions'),st=em.querySelector('.stage'),vp=document.querySelector('#darcy #viewport');
+const f=()=>{const t=em.getBoundingClientRect().top;st.classList.toggle('dz-wait',t>1);vp.classList.toggle('dz-off',t<-innerHeight*.9);};
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);new ResizeObserver(f).observe(document.getElementById('darcy'));f();})();</script>
 <!-- /GRACE:js -->
 </body>
 </html>

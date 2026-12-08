@@ -13,7 +13,7 @@
 #grace .g-stage.ph2 .veil{opacity:.5}
 #grace .g-stage.ph3 .veil{opacity:.75}
 #grace .g-stage.lit .veil{opacity:1;transition-duration:.6s}
-#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=61) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
+#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=66) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
 #grace .g-stage.lit .bleed{opacity:1}
 #grace .capbox{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;z-index:3;pointer-events:none}
 #grace .frame{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max(100vw,160vh);aspect-ratio:1920/1200;container-type:inline-size}
@@ -68,11 +68,12 @@
 #grace .g-step{height:100vh}
 #grace .g-step:first-child{height:340vh}
 #grace .g-step:last-child{height:200vh}
-#grace .cap.res{top:157px;width:1190px;pointer-events:none;opacity:0;transition:opacity .6s ease}
+#grace .cap.res{top:157px;width:1720px;pointer-events:none;opacity:0;transition:opacity .6s ease}
 #grace .cap.res.on{opacity:1}
 #grace .cap.res.on{pointer-events:auto}
 #grace .cap.res h2{font:400 50px/1.2 var(--serif);margin:0 0 44px}
-#grace .cap.res ol{list-style:none;margin:0;padding:0}
+#grace .cap.res ol{list-style:none;margin:0;padding:0;columns:2;column-gap:90px}
+#grace .cap.res li{break-inside:avoid}
 #grace .cap.res li{padding:13px 0;font:400 18px/1.5 var(--sans);color:var(--ink)}
 #grace .cap.res a{display:block;color:var(--mut);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 #grace .cap.res a:hover{color:var(--ink)}
@@ -92,9 +93,11 @@
 #grace .cap p b.y{font-weight:500;transition:color .6s cubic-bezier(.25,.1,.25,1)}
 #grace .cap.on p b.y{color:#F3E494;transition-delay:.5s}
 #grace .g-stage.lit.resv .frame>.base,#grace .g-stage.lit.resv .frame>.layer{opacity:0;transition:opacity .3s ease}
-#grace .bgc{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../assets/grace/bg-clouds.webp?v=61) center/cover no-repeat;opacity:0;transition:opacity .6s ease}
+#grace .bgc{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../assets/grace/bg-clouds.webp?v=66) center/cover no-repeat;opacity:0;transition:opacity .6s ease}
 #grace .g-stage.lit:not(.nobg) .bgc{opacity:1}
 #grace .frame>.base,#grace .xf{will-change:opacity}
+#grace .wide{position:absolute;left:-86.4985cqw;top:-18.6027cqw;width:221.791cqw;aspect-ratio:2000/1250;background:url(../assets/grace/last-photo-wide.jpg?v=66) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .45s ease}
+#grace .g-stage.lit.nobg:not(.resv) .wide{opacity:1;transition:opacity .9s ease .17s}
 /* join: my stage sits over the last scene of the part before (see-through until my grid has drawn), so the two cross over in place */
 #grace{background:none;margin-top:-800vh;z-index:2;pointer-events:none}
 /* the question of the part before: sits at the top left text position; gone once my lines start */

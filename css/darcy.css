@@ -1,0 +1,125 @@
+/* Darcy's part. Generated from her css/style.css by Grace's tools/merge_into_team.py; every rule is scoped to #darcy. */
+#darcy{
+  --bg: #1e1e1e;
+  --ink: #fffdf3;                       
+  --ink-dim: #8a8983;                   
+  --credit: #bdbdbd;
+  --credit-img: #d9d9d9;
+  --axis: #c7c7c7;
+  --note: #e6e6e6;
+  --grid-line: rgba(255, 255, 255, 0.16);
+  --divider: rgba(255, 255, 255, 0.35);
+  --power: rgba(243, 233, 130, 0.47);   
+  --power-solid: #c2c18b;
+  --accent: #d4cb93;                    
+  --line-grey: #9b9b9b;
+  --serif: "meursault-variable", "Newsreader", Georgia, serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+}
+#darcy,#darcy *{ box-sizing: border-box; }
+#darcy{ margin: 0; background: var(--bg); color: var(--ink); }
+#darcy{ font-family: var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+#darcy p{ margin: 0; }
+#darcy a{ color: inherit; }
+#darcy #viewport{ position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+#darcy #dz-stage{
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px; margin: -540px 0 0 -960px;
+  overflow: hidden; background: var(--bg);
+  transform-origin: 50% 50%;
+}
+#darcy #charts,#darcy #houses,#darcy #squares{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#darcy #squares{ pointer-events: none; }
+#darcy #charts{ overflow: visible; }
+#darcy .layer{ position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
+#darcy .layer.inline,#darcy .layer.static{ position: static; }
+#darcy .abs{ position: absolute; }
+#darcy .layer.vcenter{ top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+#darcy img.cover{ object-fit: cover; }
+#darcy .cover:not(img) img,#darcy div.layer > img.cover{ position: absolute; }
+#darcy .bg-dim img,#darcy img.bg-dim{ filter: brightness(0.24) contrast(0.85); }
+#darcy img.bg-dim.dark{ filter: brightness(0.15) contrast(0.8); }
+#darcy div.bg-dim{ overflow: visible; }
+#darcy .title-main{ margin: 0; white-space: nowrap; font-weight: 700; font-size: 146px; line-height: 1; letter-spacing: -5.8px; color: var(--ink); }
+#darcy .title-sub{ margin: 0; font-family: var(--sans); font-weight: 300; font-size: 44px; line-height: 1.18; letter-spacing: -0.8px; color: #d4d4d4; }
+#darcy .title-byline{ margin: 0; white-space: nowrap; font-family: var(--sans); font-weight: 300; font-size: 28px; letter-spacing: -0.6px; color: var(--ink); }
+#darcy .title{ font-weight: 500; font-size: 145.2px; line-height: 1.08; letter-spacing: -7.26px; margin: 0; white-space: nowrap; }
+#darcy .body32{ font-weight: 300; font-size: 32px; line-height: 1.08; }
+#darcy .textslide{ font-weight: 300; font-size: 40px; line-height: 1.08; letter-spacing: -0.4px; }
+#darcy .textslide > p + p:not(.credit-src){ margin-top: 1.08em; }
+#darcy .body36{ font-weight: 400; font-size: 36px; line-height: 1.08; }
+#darcy .semibold{ font-weight: 600; }
+#darcy .body32 > p + p,#darcy .body36 > p + p,#darcy .body36 > .layer.static{ margin-top: 1.08em; }
+#darcy .body36 .layer.static > p + p{ margin-top: 1.08em; }
+#darcy .eq,#darcy .eq p{ font-weight: 400; font-size: 64px; line-height: 1.08; white-space: nowrap; }
+#darcy .divider{ width: 1536px; height: 1px; background: var(--divider); }
+#darcy .credit-src{ font-size: 12px; line-height: 1.4; color: var(--credit); }
+#darcy .credit-img{
+  background: rgba(0, 0, 0, 0.6); padding: 6px 10px; border-radius: 2px;
+  font-size: 12px; color: var(--credit-img); white-space: nowrap;
+}
+#darcy #charts text{ font-family: var(--sans); fill: var(--axis); }
+#darcy #charts .c-title{ font-weight: 700; fill: var(--ink); }
+#darcy #charts .c-axis-title{ font-weight: 700; font-size: 13px; }
+#darcy #charts .c-tick{ font-weight: 700; font-size: 13.9px; }
+#darcy #charts .c-tick.right{ font-weight: 400; }
+#darcy #charts .c-label{ font-weight: 700; font-size: 14.6px; fill: var(--ink); }
+#darcy #charts .c-legend{ font-size: 11.2px; fill: var(--note); }
+#darcy #charts .c-note{ font-size: 12px; }
+#darcy #charts .c-source{ font-size: 10px; fill: var(--credit); }
+#darcy #charts .c-annot{ font-size: 14px; fill: var(--note); }
+#darcy #charts .grid{ stroke: var(--grid-line); stroke-width: 0.84; }
+#darcy #dz-steps{ position: relative; z-index: 1; pointer-events: none; }
+#darcy #dz-steps .step{ position: relative; }
+#darcy body.show-steps #dz-steps .step{ outline: 1px dashed rgba(255, 80, 80, 0.6); outline-offset: -1px; }
+#darcy body.show-steps #dz-steps .step::before{
+  content: attr(data-label); position: absolute; left: 8px; top: 8px;
+  font: 12px/1 var(--sans); color: #ff8080;
+}
+#darcy #sources{
+  position: relative; z-index: 2; background: var(--bg);
+  padding: 120px max(16px, 4vw) 160px; max-width: 1500px; margin: 0 auto;
+  font-family: var(--serif); font-size: 20px; line-height: 1.5;
+}
+#darcy #sources h2{ font-weight: 500; font-size: 64px; margin: 0 0 48px; }
+#darcy #sources ol{ list-style: none; padding: 0; margin: 0; }
+#darcy #sources li{ padding-left: 40px; text-indent: -40px; margin-bottom: 24px; overflow-wrap: anywhere; }
+#darcy #dev{
+  position: fixed; right: 12px; bottom: 12px; z-index: 10;
+  width: 300px; max-height: 70vh; display: flex; flex-direction: column;
+  background: rgba(18, 18, 18, 0.94); border: 1px solid #333; border-radius: 8px;
+  font: 12px/1.4 var(--sans); color: #ddd; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+#darcy #dev header{ display: flex; gap: 6px; align-items: center; padding: 8px; border-bottom: 1px solid #333; flex-wrap: wrap; }
+#darcy #dev header strong{ flex: 1 1 calc(100% - 44px); font-size: 13px; color: #fff; }
+#darcy #dev button,#darcy #dev select{
+  font: inherit; color: #eee; background: #2a2a2a; border: 1px solid #444;
+  border-radius: 4px; padding: 4px 8px; cursor: pointer;
+}
+#darcy #dev button:hover{ background: #383838; }
+#darcy #dev ol{ list-style: none; margin: 0; padding: 4px; overflow: auto; }
+#darcy #dev li{ padding: 4px 6px; border-radius: 4px; cursor: pointer; display: flex; gap: 8px; }
+#darcy #dev li:hover{ background: #2a2a2a; }
+#darcy #dev li.on{ background: #4a4520; color: #fff; }
+#darcy #dev li .n{ width: 20px; text-align: right; color: #888; flex: none; }
+#darcy #dev label{ display: flex; gap: 4px; align-items: center; }
+#darcy #dev .hint{ padding: 6px 8px; border-top: 1px solid #333; color: #888; }
+#darcy #dev[hidden]{ display: none; }
+#darcy #dev label.variant{ flex: 1 1 100%; justify-content: space-between; color: #bbb; }
+#darcy #dev.collapsed label.variant{ display: none; }
+#darcy #dev header strong{ display: flex; align-items: center; }
+#darcy #dev #dev-collapse{ padding: 2px 8px; }
+#darcy #dev.collapsed{ width: auto; max-width: 340px; opacity: .55; transition: opacity .2s; }
+#darcy #dev.collapsed:hover{ opacity: 1; }
+#darcy #dev.collapsed ol,#darcy #dev.collapsed .hint,#darcy #dev.collapsed select,#darcy #dev.collapsed label{ display: none; }
+#darcy #dev.collapsed header{ border-bottom: 0; padding: 5px 6px; flex-wrap: nowrap; }
+#darcy #dev.collapsed header strong{ flex: 0 1 auto; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce){
+}
+/* join with the next part: Jayna's first screen is this part's last chart, so her stage comes up unseen while the last beat is still on and fades in once pinned */
+#darcy{position:relative}
+#darcy #viewport.dz-off{visibility:hidden}
+/* her stage is centred on the window without the scrollbar, Jayna's artboard on the window with it: same centre here, so the shared chart does not jump sideways (half a scrollbar) at the join */
+#darcy #viewport{right:auto;width:100vw}
+#emissions .stage{transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
+#emissions .stage.dz-wait{opacity:0;pointer-events:none}

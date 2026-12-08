@@ -1,0 +1,907 @@
+[
+ {
+  "name": "Colossus 2",
+  "country": "United States",
+  "mw": 946.0,
+  "owner": "SpaceXAI",
+  "users": [
+   "Anthropic",
+   "Cursor",
+   "SpaceXAI"
+  ],
+  "address": "5420 Tulane Rd, Memphis, TN 38109"
+ },
+ {
+  "name": "Anthropic-Amazon New Carlisle",
+  "country": "United States",
+  "mw": 1037.0,
+  "owner": "Amazon",
+  "users": [
+   "Anthropic"
+  ],
+  "address": "55001 Larrison Blvd, New Carlisle, IN 46552"
+ },
+ {
+  "name": "Microsoft Fairwater Atlanta",
+  "country": "United States",
+  "mw": 636.0,
+  "owner": "Microsoft",
+  "users": [
+   "OpenAI",
+   "Microsoft"
+  ],
+  "address": "1435 Hwy 54 W, Fayetteville, GA 30214"
+ },
+ {
+  "name": "Google Pryor (North)",
+  "country": "United States",
+  "mw": 368.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "4581 Webb St, Pryor, OK 74361"
+ },
+ {
+  "name": "DayOne Nusajaya",
+  "country": "Malaysia",
+  "mw": 473.0,
+  "owner": null,
+  "users": [],
+  "address": ""
+ },
+ {
+  "name": "Meta Prometheus",
+  "country": "United States",
+  "mw": 471.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "1 Community Cir, New Albany, OH 43054"
+ },
+ {
+  "name": "OpenAI Stargate Abilene",
+  "country": "United States",
+  "mw": 421.0,
+  "owner": "Oracle",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "5502 Spinks Rd, Abilene, TX 79601"
+ },
+ {
+  "name": "DayOne Kempas",
+  "country": "Malaysia",
+  "mw": 421.691664,
+  "owner": null,
+  "users": [],
+  "address": "HP79+MP, 81300 Johor Bahru, Johor, Malaysia"
+ },
+ {
+  "name": "Microsoft Fairwater Wisconsin",
+  "country": "United States",
+  "mw": 369.0,
+  "owner": "Microsoft",
+  "users": [
+   "OpenAI",
+   "Microsoft"
+  ],
+  "address": "4800 90th St, Mount Pleasant, WI 53403"
+ },
+ {
+  "name": "Google Columbus",
+  "country": "United States",
+  "mw": 303.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "5076 S High St, Columbus, OH 43207"
+ },
+ {
+  "name": "Google New Albany",
+  "country": "United States",
+  "mw": 333.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "1101 Beech Rd SW, New Albany, OH 43054"
+ },
+ {
+  "name": "Google Mesa",
+  "country": "United States",
+  "mw": 183.0,
+  "owner": "Google",
+  "users": [],
+  "address": ""
+ },
+ {
+  "name": "Colossus 1",
+  "country": "United States",
+  "mw": 340.0,
+  "owner": "SpaceXAI",
+  "users": [
+   "Anthropic"
+  ],
+  "address": "3231 Riverport Rd, Memphis, TN 38109"
+ },
+ {
+  "name": "Google Council Bluffs (East)",
+  "country": "United States",
+  "mw": 237.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "10410 Bunge Ave, Council Bluffs, IA 51503"
+ },
+ {
+  "name": "CoreWeave Denton TX",
+  "country": "United States",
+  "mw": 262.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "8171 Jim Christal Rd, Denton, TX 76207"
+ },
+ {
+  "name": "QTS Richmond 1",
+  "country": "United States",
+  "mw": 238.0,
+  "owner": null,
+  "users": [],
+  "address": "6000 Technology Blvd, Sandston, VA 23150"
+ },
+ {
+  "name": "Bridge Data Centres MY06",
+  "country": "Malaysia",
+  "mw": 243.0,
+  "owner": "ByteDance",
+  "users": [
+   "ByteDance"
+  ],
+  "address": "Bridge Data Centres, Sedenak Tech Park, Johor, Malaysia"
+ },
+ {
+  "name": "Meta Rosemount",
+  "country": "United States",
+  "mw": 178.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "1772-2396 145th St, Rosemount, MN 55068, USA"
+ },
+ {
+  "name": "Amazon Madison Mega Site",
+  "country": "United States",
+  "mw": 284.0,
+  "owner": "Amazon",
+  "users": [
+   "Anthropic"
+  ],
+  "address": "Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County"
+ },
+ {
+  "name": "Google Bristow",
+  "country": "United States",
+  "mw": 238.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "13001 Rollins Ford Road, Bristow, VA 20136"
+ },
+ {
+  "name": "Microsoft Goodyear",
+  "country": "United States",
+  "mw": 202.0,
+  "owner": "Microsoft",
+  "users": [
+   "OpenAI",
+   "Microsoft"
+  ],
+  "address": "14250 W Broadway Rd, Goodyear, AZ 85338"
+ },
+ {
+  "name": "Meta Jeffersonville",
+  "country": "United States",
+  "mw": 178.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "500 8th St, Jeffersonville, IN 47130, USA"
+ },
+ {
+  "name": "Google Kansas City East",
+  "country": "United States",
+  "mw": 105.0,
+  "owner": "Google",
+  "users": [],
+  "address": ""
+ },
+ {
+  "name": "Meta Temple",
+  "country": "United States",
+  "mw": 178.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "2310 Eberhardt Rd, Temple, TX 76504"
+ },
+ {
+  "name": "AWS New Albany",
+  "country": "United States",
+  "mw": 213.0,
+  "owner": "Amazon",
+  "users": [],
+  "address": "13360 Miller Rd NW"
+ },
+ {
+  "name": "Google Omaha",
+  "country": "United States",
+  "mw": 237.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "11110 State St, Omaha, NE 68142"
+ },
+ {
+  "name": "Google Lincoln",
+  "country": "United States",
+  "mw": 141.0,
+  "owner": "Google",
+  "users": [],
+  "address": "5475 Cloud Ct, Lincoln, NE 68514"
+ },
+ {
+  "name": "QTS Richmond 2",
+  "country": "United States",
+  "mw": 180.0,
+  "owner": null,
+  "users": [],
+  "address": "6030–6070 Technology Blvd, Sandston, VA 23150"
+ },
+ {
+  "name": "Google The Dalles",
+  "country": "United States",
+  "mw": 154.0,
+  "owner": "Google",
+  "users": [],
+  "address": "3500 River Rd, The Dalles, OR"
+ },
+ {
+  "name": "QTS Richmond 3",
+  "country": "United States",
+  "mw": 144.0,
+  "owner": null,
+  "users": [],
+  "address": "3525–3543 Portugee Rd, Sandston, VA 23150"
+ },
+ {
+  "name": "Meta Montgomery",
+  "country": "United States",
+  "mw": 153.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "Co Rd 42, Montgomery, AL 36105, USA"
+ },
+ {
+  "name": "Meta Kuna",
+  "country": "United States",
+  "mw": 152.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "601 Kuna Mora Rd,  Kuna ID 83634"
+ },
+ {
+  "name": "Meta Cheyenne",
+  "country": "United States",
+  "mw": 152.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "Cheyenne, WY 82007, USA"
+ },
+ {
+  "name": "Amazon Ridgeland",
+  "country": "United States",
+  "mw": 228.0,
+  "owner": "Amazon",
+  "users": [
+   "Anthropic"
+  ],
+  "address": "1626 County Line Road Ridgeland, Mississippi"
+ },
+ {
+  "name": "Meta Huntsville",
+  "country": "United States",
+  "mw": 146.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "5400 Prosperity Dr NW, Toney, AL"
+ },
+ {
+  "name": "Coreweave Helios",
+  "country": "United States",
+  "mw": 132.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "984 County Road 112, Afton, TX 79220"
+ },
+ {
+  "name": "Microsoft Project Osmium",
+  "country": "United States",
+  "mw": 190.0,
+  "owner": "Microsoft",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "5855 SW Kerry St, Cumming, IA 50061"
+ },
+ {
+  "name": "Meta Eagle Mountain",
+  "country": "United States",
+  "mw": 133.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "1275 N Community Cir, Eagle Mountain, UT 84005"
+ },
+ {
+  "name": "Google Midlothian",
+  "country": "United States",
+  "mw": 103.0,
+  "owner": "Google",
+  "users": [],
+  "address": "3250 Railport Parkway, Midlothian, TX 76065"
+ },
+ {
+  "name": "Google Storey County",
+  "country": "United States",
+  "mw": 161.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": ""
+ },
+ {
+  "name": "Meta Los Lunas",
+  "country": "United States",
+  "mw": 118.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "4250 Messenger Lp, Los Lunas, NM 87031"
+ },
+ {
+  "name": "Google Lancaster",
+  "country": "United States",
+  "mw": 137.0,
+  "owner": "Google",
+  "users": [],
+  "address": "105 Whiley Rd, Lancaster, OH 43130"
+ },
+ {
+  "name": "Meta-QTS Hillsboro 2",
+  "country": "United States",
+  "mw": 180.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "4755 NE Huffman St, Hillsboro, OR 97124"
+ },
+ {
+  "name": "Google Waltham Cross",
+  "country": "United Kingdom",
+  "mw": 88.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "Land at Maxwell's Farm West, Great Cambridge Road, Cheshunt, EN8 8XH"
+ },
+ {
+  "name": "VNET Bayin Ulanqab",
+  "country": "China",
+  "mw": 221.0,
+  "owner": "VNET",
+  "users": [
+   "ByteDance"
+  ],
+  "address": "Bayin, Ulanqab, China"
+ },
+ {
+  "name": "Google Arcola",
+  "country": "United States",
+  "mw": 77.0,
+  "owner": "Google",
+  "users": [],
+  "address": "42575 Arcola Blvd, Sterling, VA 20166"
+ },
+ {
+  "name": "Google Red Oak",
+  "country": "United States",
+  "mw": 77.0,
+  "owner": "Google",
+  "users": [],
+  "address": "330 Austin Blvd, Red Oak, TX 75154"
+ },
+ {
+  "name": "Google Papillion",
+  "country": "United States",
+  "mw": 237.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA"
+ },
+ {
+  "name": "Meta Gallatin",
+  "country": "United States",
+  "mw": 87.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "1 Meta Lp, Gallatin, TN 37066"
+ },
+ {
+  "name": "CoreWeave Ellendale ND",
+  "country": "United States",
+  "mw": 68.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "9685 87th Ave SE, Ellendale, ND 58436"
+ },
+ {
+  "name": "Meta Sarpy",
+  "country": "United States",
+  "mw": 80.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "14436-14998 Fairview Rd, Springfield, NE 68059, USA"
+ },
+ {
+  "name": "Huawei Horinger",
+  "country": "China",
+  "mw": 184.3,
+  "owner": "Huawei",
+  "users": [],
+  "address": "Huawei, Horinger, China"
+ },
+ {
+  "name": "CoreWeave Chester VA",
+  "country": "United States",
+  "mw": 82.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "1401 Meadowville Technology Parkway, Chester, VA"
+ },
+ {
+  "name": "Oracle Batam",
+  "country": "Indonesia",
+  "mw": 72.0,
+  "owner": "Oracle",
+  "users": [
+   "Tencent"
+  ],
+  "address": ""
+ },
+ {
+  "name": "AWS Berwick",
+  "country": "United States",
+  "mw": 108.0,
+  "owner": "Amazon",
+  "users": [
+   "Anthropic"
+  ],
+  "address": "1125 Electron Ave, Berwick, PA 18603"
+ },
+ {
+  "name": "CoreWeave Marble NC",
+  "country": "United States",
+  "mw": 65.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "155 Palmer Ln, Marble, NC 28905"
+ },
+ {
+  "name": "Meta Aiken",
+  "country": "United States",
+  "mw": 69.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "7601 State Hwy 105, Trenton, SC 29847, USA"
+ },
+ {
+  "name": "Huawei Wuhu",
+  "country": "China",
+  "mw": 157.0,
+  "owner": "Huawei",
+  "users": [],
+  "address": "Wuhu, China"
+ },
+ {
+  "name": "Core42 Lake Mariner",
+  "country": "United States",
+  "mw": 58.0,
+  "owner": "Core42",
+  "users": [
+   "G42"
+  ],
+  "address": "7725 Lake Rd, Barker, NY 14012"
+ },
+ {
+  "name": "Microsoft SAT40",
+  "country": "United States",
+  "mw": 75.0,
+  "owner": "Microsoft",
+  "users": [],
+  "address": "15000 Lambda Drive, San Antonio, TX 78245"
+ },
+ {
+  "name": "STACK Infrastructure NVA02",
+  "country": "United States",
+  "mw": 85.0,
+  "owner": null,
+  "users": [],
+  "address": "9590 Hornbaker Rd, Manassas, VA 20109"
+ },
+ {
+  "name": "Anthropic Lake Mariner",
+  "country": "United States",
+  "mw": 42.0,
+  "owner": "AI XPV Platform",
+  "users": [
+   "Anthropic"
+  ],
+  "address": "7725 Lake Rd, Barker, NY 14012"
+ },
+ {
+  "name": "Microsoft-Nebius New Jersey",
+  "country": "United States",
+  "mw": 50.0,
+  "owner": "Nebius",
+  "users": [
+   "Microsoft"
+  ],
+  "address": "3963 S Lincoln Ave, Vineland, New Jersey"
+ },
+ {
+  "name": "CoreWeave Norway",
+  "country": "Norway",
+  "mw": 42.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "Stølevegen 39, 4715 Øvrebø, Norway"
+ },
+ {
+  "name": "Nebius Mantsala",
+  "country": "Finland",
+  "mw": 75.0,
+  "owner": "Nebius",
+  "users": [
+   "Microsoft"
+  ],
+  "address": ""
+ },
+ {
+  "name": "Southgate Melbourne",
+  "country": "Australia",
+  "mw": 41.0,
+  "owner": "Firmus",
+  "users": [],
+  "address": ""
+ },
+ {
+  "name": "Stream Phoenix",
+  "country": "United States",
+  "mw": 64.0,
+  "owner": null,
+  "users": [],
+  "address": "2950 S. Litchfield Road"
+ },
+ {
+  "name": "Microsoft SAT14",
+  "country": "United States",
+  "mw": 47.0,
+  "owner": "Microsoft",
+  "users": [],
+  "address": "3545 Wiseman Boulevard, San Antonio, TX 78251"
+ },
+ {
+  "name": "Vantage TX1",
+  "country": "United States",
+  "mw": 32.0,
+  "owner": null,
+  "users": [],
+  "address": "14720 Omicron Dr, San Antonio, TX 78245"
+ },
+ {
+  "name": "CoreWeave Dalton 1 & 2",
+  "country": "United States",
+  "mw": 28.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "2205 Industrial South Rd, Dalton, GA, 30721"
+ },
+ {
+  "name": "Alibaba Zhangbei",
+  "country": "China",
+  "mw": 169.0,
+  "owner": "Alibaba",
+  "users": [
+   "Alibaba"
+  ],
+  "address": "Alibaba Zhangbei Yun Calculation Data Center, Zhangbei County, Zhangjiakou, Hebei, China, 076471"
+ },
+ {
+  "name": "Start Campus Sines Data Campus",
+  "country": "Portugal",
+  "mw": 33.0,
+  "owner": "Nscale",
+  "users": [
+   "Microsoft"
+  ],
+  "address": "Start Campus - Sustainable Data Center Services, Sines, Portugal"
+ },
+ {
+  "name": "xAI QTS Atlanta",
+  "country": "United States",
+  "mw": 17.32971,
+  "owner": "SpaceXAI",
+  "users": [
+   "SpaceXAI"
+  ],
+  "address": "1025 Jefferson Street NW, Atlanta, GA 30318"
+ },
+ {
+  "name": "Nscale Keflavik",
+  "country": "Iceland",
+  "mw": 5.11,
+  "owner": "Nscale",
+  "users": [],
+  "address": "Valhallarbraut 868, 262 Reykjanesbær, Iceland"
+ },
+ {
+  "name": "Anthropic Barber Lake",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Cipher Mining",
+  "users": [
+   "Anthropic"
+  ],
+  "address": ""
+ },
+ {
+  "name": "CoreWeave Lancaster Greenfield site",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "216 Greenfield Rd, Lancaster, PA"
+ },
+ {
+  "name": "CoreWeave Muskogee OK",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "CoreWeave",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "1525 W 43rd St S, Muskogee, OK 74401, USA"
+ },
+ {
+  "name": "Crusoe Abilene Expansion",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Microsoft",
+  "users": [
+   "Microsoft"
+  ],
+  "address": "5502 Spinks Rd, Abilene, TX 79601"
+ },
+ {
+  "name": "EcoDataCenter 2",
+  "country": "Sweden",
+  "mw": 0.0,
+  "owner": "Mistral AI",
+  "users": [
+   "Mistral AI"
+  ],
+  "address": "Kvarnsvedsvägen 420, 784 66 Borlänge, Sweden"
+ },
+ {
+  "name": "Envision Galaxy Ulanqab",
+  "country": "China",
+  "mw": 0.0,
+  "owner": null,
+  "users": [],
+  "address": ""
+ },
+ {
+  "name": "Goodnight",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "10001 Lima Rd, Claude, TX 79019"
+ },
+ {
+  "name": "Google Cedar Rapids",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404"
+ },
+ {
+  "name": "Google Fort Wayne",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Google",
+  "users": [
+   "Google DeepMind"
+  ],
+  "address": "6015 Adams Center Road, Fort Wayne, IN 46806"
+ },
+ {
+  "name": "Meta Bowling Green",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "12356 Middleton Pike, Bowling Green, OH 43402"
+ },
+ {
+  "name": "Meta Hyperion",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "Holly Ridge, LA 71269"
+ },
+ {
+  "name": "Microsoft Narvik Norway",
+  "country": "Norway",
+  "mw": 0.0,
+  "owner": "Nscale",
+  "users": [
+   "Microsoft"
+  ],
+  "address": ""
+ },
+ {
+  "name": "OpenAI Stargate Lordstown",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Softbank",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "2300 Hallock Young Rd, Warren, OH 44481"
+ },
+ {
+  "name": "OpenAI Stargate Michigan",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Oracle",
+  "users": [
+   "OpenAI"
+  ],
+  "address": ""
+ },
+ {
+  "name": "OpenAI Stargate Milam",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Softbank",
+  "users": [
+   "OpenAI"
+  ],
+  "address": ""
+ },
+ {
+  "name": "OpenAI Stargate New Mexico",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Oracle",
+  "users": [
+   "OpenAI"
+  ],
+  "address": ""
+ },
+ {
+  "name": "OpenAI Stargate Shackelford",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Oracle",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "175 Private Road 1604, Abilene, TX 79601, Shackelford County"
+ },
+ {
+  "name": "OpenAI Stargate UAE",
+  "country": "United Arab Emirates",
+  "mw": 0.0,
+  "owner": "G42",
+  "users": [
+   "OpenAI"
+  ],
+  "address": "Nexus L&T Project Office, Al Bihouth, Al Dhafrah, Abu Dhabi, United Arab Emirates"
+ },
+ {
+  "name": "OpenAI Stargate Wisconsin",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Oracle",
+  "users": [
+   "OpenAI"
+  ],
+  "address": ""
+ },
+ {
+  "name": "QTS Cedar Rapids",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": null,
+  "users": [],
+  "address": "6200 76th Ave SW, Fairfax, IA 52228"
+ },
+ {
+  "name": "QTS Eagle Mountain",
+  "country": "United States",
+  "mw": 0.0,
+  "owner": "Meta",
+  "users": [
+   "Meta"
+  ],
+  "address": "652 E Hyperscale Way, Eagle Mountain, UT 84013"
+ }
+]
