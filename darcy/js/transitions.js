@@ -25,7 +25,7 @@ export const timing = {
   houses: { duration: 0.3, stagger: { from: "random", amount: 0.8 } },
 };
 
-import { beats } from "./beats.js?v=68";
+import { beats } from "./beats.js?v=69";
 
 // ── Text slides ─────────────────────────────────────────────────────────────
 // Text scrolls up: the outgoing paragraph rises up and out, the incoming one rises in from below.
@@ -74,14 +74,14 @@ export const transitions = {
   "2>3": (tl, ctx) => {
     ctx.defaults(tl, { squares: false, except: ["t-cloud"] }); // question fades out; cloud holds
     ctx.squares.to("cloud-pixels", tl, 0.1, {
-      duration: 4.6, ease: "none",
+      duration: 2.8, ease: "none",
       glitch: 4,   // flickers per square before it holds
       twitch: 5,   // px of jitter while flickering
       soft: true,  // flickers dip partway instead of blinking fully off
       stagger: { from: "small", jitter: 1, amount: 0.7 },
     });
     tl.fromTo(ctx.layer("t-cloud"), { autoAlpha: 0, y: 10 },
-      { autoAlpha: 1, y: 0, duration: 1.2, ease: "power2.out" }, 2.4);
+      { autoAlpha: 1, y: 0, duration: 1.2, ease: "power2.out" }, 1.3);
   },
 
   // 3 → 4 · The cloud pixels fade out smoothly (no flicker), each in its own random moment, the photo

@@ -14,7 +14,7 @@
 //   text     : (text slides) the beat's one text layer; transitions rise it in and out.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { cloudFraming, users, userSlug, userPowerShift } from "./data.js?v=68";
+import { cloudFraming, users, userSlug, userPowerShift } from "./data.js?v=69";
 
 // Users chart company labels (one layer each): in place for 24–24c (sites order), slid to power order for 25–25b
 const userLabels = (power) => Object.fromEntries(users.map((d) => [`users-label-${userSlug(d)}`, power ? { x: userPowerShift(d) } : {}]));
@@ -35,7 +35,7 @@ const photoCredits = {
 };
 const textBeat = (id, name, layer, figma, bg) => {
   const [bgName, bgProps] = Array.isArray(bg) ? bg : [bg, {}];
-  const credit = photoCredits[bgName];
+  const SRC = ["t-3000", "t-boom-3", "t-energy-3", "t-12009"]; const credit = SRC.includes(layer) ? "src-" + layer : photoCredits[bgName];
   return { id, name, figma, text: layer, layers: { ...(bgName ? { [bgName]: bgProps } : {}), ...(credit ? { [credit]: {} } : {}), [layer]: {} } };
 };
 const madison = ["bg-madison-a", { rotation: 180 }]; // this photo is used upside down, as in Figma

@@ -100,7 +100,7 @@ export function createEngine({ stage, beats, transitions, timing, squares, house
 
     if (opts.instant || from < 0 || reduced) { applyState(i); return; }
 
-    const tl = gsap.timeline({ onComplete: () => { active = null; applyState(i); } });
+    const tl = gsap.timeline({ onComplete: () => { active = null; applyState(i); } }); tl.timeScale(1.5);
     const key = `${beats[from].id}>${beats[i].id}`;
     const custom = i === from + 1 ? transitions[key] : null;
     if (custom) {
