@@ -127,9 +127,12 @@
 /* one credit style for all three parts: her image-credit pill, bottom right of the window (--cx/--cy = distance from stage edge to window edge, in stage px) */
 #darcy .layer.credit-img{left:auto!important;top:auto!important;width:auto!important;right:calc(40px - var(--cx,0px));bottom:calc(20px - var(--cy,0px));font-size:14px;line-height:normal;text-align:left}
 #emissions .stage:not(.mob) .source{left:auto!important;right:calc(40px - var(--cx,0px));bottom:calc(20px - var(--cy,0px));background:rgba(0,0,0,.6);padding:6px 10px;border-radius:2px;font:400 14px/normal 'meursault-variable','Newsreader',Georgia,serif;letter-spacing:0;color:#d9d9d9;white-space:nowrap}
-/* Grace, Dec 7: title in SemiBold, no letter spacing */
-#darcy .title-main{font-weight:600;letter-spacing:0}
-#darcy .textslide p,#emissions .t p,#grace .cap>p,#grace .ot p{text-wrap:pretty}
+/* Grace, Dec 7: title: Bold (Dec 8, back from SemiBold), no letter spacing, colour FFFDF3 */
+#darcy .title-main{font-weight:700;letter-spacing:0;color:#FFFDF3}
+#darcy .title-sub{color:#E3E3E3}
+#darcy .textslide p,#darcy .body36 p,#emissions .t p,#grace .cap>p,#grace .ot p{text-wrap:pretty}
+/* Dec 8: monthly generation chart sits 35px lower, centred in the screen height */
+#emissions #gM{transform:translate(0,35px)}
 #emissions .source a{text-decoration:none;pointer-events:none}
 #emissions .stage{transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
 #emissions .stage.dz-wait{opacity:0;pointer-events:none}

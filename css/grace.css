@@ -13,7 +13,7 @@
 #grace .g-stage.ph2 .veil{opacity:.5}
 #grace .g-stage.ph3 .veil{opacity:.75}
 #grace .g-stage.lit .veil{opacity:1;transition-duration:.6s}
-#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=74) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
+#grace .bleed{position:absolute;left:-34.0625cqw;top:-34.0625cqw;width:168.125cqw;height:130.625cqw;background:url(../assets/grace/grid-bleed.jpg?v=76) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s ease}
 #grace .g-stage.lit .bleed{opacity:1}
 #grace .capbox{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;z-index:3;pointer-events:none}
 #grace .frame{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max(100vw,160vh);aspect-ratio:1920/1200;container-type:inline-size}
@@ -59,8 +59,8 @@
 @keyframes sx{from{transform:scaleX(0)}}
 @keyframes sy{from{transform:scaleY(0)}}
 #grace .cap{position:absolute;left:100px;top:104px;width:992px;height:906px}
-#grace .cap p{font-weight:400;font-size:36px;line-height:1.08;margin:0;text-wrap:pretty;opacity:0;transform:translateY(23px);transition:opacity .6s ease,transform .6s ease}
-#grace .cap.on p{opacity:1;transform:none}
+#grace .cap p{font-weight:400;font-size:36px;line-height:1.08;margin:calc(var(--capy,104px) - 104px) 0 0;text-wrap:pretty;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform 0s .3s}
+#grace .cap.on p{opacity:1;transform:none;transition:opacity .8s ease .4s,transform .8s ease .4s}
 #grace .cap small{position:absolute;left:0;bottom:0;font:400 16px/1.4 var(--sans);color:var(--mut);width:340px;visibility:hidden}
 #grace .cap.on small{visibility:visible}
 #grace[data-step="0"] .cap small{visibility:hidden}
@@ -90,13 +90,12 @@
 #grace .sc-row i{font-style:normal;font-size:16px;color:var(--mut)}
 #grace .cap .scale p.sc-r{all:unset;display:block;border-left:1px solid rgba(255,255,255,.22);padding-left:22px;margin-top:40px;width:170px;font-size:15px;line-height:1.5;color:var(--mut)}
 #grace .cap p b{font-weight:600;}
-#grace .cap p b.y{font-weight:500;transition:color .6s cubic-bezier(.25,.1,.25,1)}
-#grace .cap.on p b.y{color:#F3E494;transition-delay:.5s}
+#grace .cap p b.y{font-weight:500;color:#F3E494}
 #grace .g-stage.lit.resv .frame>.base,#grace .g-stage.lit.resv .frame>.layer{opacity:0;transition:opacity .3s ease}
-#grace .bgc{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../assets/grace/bg-clouds.webp?v=74) center/cover no-repeat;opacity:0;transition:opacity .6s ease}
+#grace .bgc{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../assets/grace/bg-clouds.webp?v=76) center/cover no-repeat;opacity:0;transition:opacity .6s ease}
 #grace .g-stage.lit:not(.nobg) .bgc{opacity:1}
 #grace .frame>.base,#grace .xf{will-change:opacity}
-#grace .wide{position:absolute;left:-86.4985cqw;top:-18.6027cqw;width:221.791cqw;aspect-ratio:2000/1250;background:url(../assets/grace/last-photo-wide.jpg?v=74) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .45s ease}
+#grace .wide{position:absolute;left:-86.4985cqw;top:-18.6027cqw;width:221.791cqw;aspect-ratio:2000/1250;background:url(../assets/grace/last-photo-wide.jpg?v=76) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .45s ease}
 #grace .g-stage.lit.nobg .wide{opacity:1}
 #grace .cite{position:absolute;right:calc(40px - var(--cx,0px));bottom:calc(20px - var(--cy,0px));margin:0;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:2px;font:400 14px/normal "meursault-variable","Newsreader",Georgia,serif;letter-spacing:0;color:#d9d9d9;white-space:nowrap;opacity:0;transition:opacity .6s ease}
 #grace .cite.on{opacity:1}
@@ -104,7 +103,7 @@
 #grace .outro{position:absolute;inset:0;z-index:2;pointer-events:none}
 #grace .o-bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease}
 #grace .o-dim{background:#1e1e1e}
-#grace .o-tb{background-image:url(../assets/grace/out-turbine.jpg?v=74);background-position:50% 38.6%}
+#grace .o-tb{background-image:url(../assets/grace/out-turbine.jpg?v=76);background-position:50% 38.6%}
 #grace .g-stage[data-o="1"] .o-dim,#grace .g-stage[data-o="2"] .o-dim,#grace .g-stage[data-o="3"] .o-dim{opacity:.76}
 #grace .g-stage[data-o="4"] .o-dim,#grace .g-stage[data-o="5"] .o-dim,#grace .g-stage[data-o="5"] .o-tb{opacity:1}
 #grace .o-px{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translateY(var(--cy,0px))}
@@ -126,7 +125,7 @@
 /* join: my stage sits over the last scene of the part before (see-through until my grid has drawn), so the two cross over in place */
 #grace{background:none;margin-top:-800vh;z-index:2;pointer-events:none}
 /* the question of the part before: sits at the top left text position; gone once my lines start */
-.stage:not(.mob) #tL{left:100px;top:104px;width:auto;font-size:36px;line-height:1.08;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
+.stage:not(.mob) #tL{font-size:36px;line-height:1.08;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
 #tL.gone{opacity:0!important;transition-delay:0s!important}
 /* Type for the whole page (Grace, Dec 7): Meursault from my Adobe Fonts link (her CSS already lists it first), body text 36px / 108% / Regular (wght 400). */
 .t.nar{font-weight:400;font-size:36px;line-height:1.08}

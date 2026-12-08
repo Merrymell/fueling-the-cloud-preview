@@ -7,7 +7,7 @@
 //   users,  users-power,  users-bars,  users-scale-count,  users-scale-power
 //   line, line-path, line-hi
 // ─────────────────────────────────────────────────────────────────────────────
-import { owners, ownersBySites, ownersByPower, users, usersBySites, usersByPower, userSlug, commercialTWh, ownersCounts, ownersPaired, usersLayout as UL, lineLayout as LL } from "./data.js?v=74";
+import { owners, ownersBySites, ownersByPower, users, usersBySites, usersByPower, userSlug, commercialTWh, ownersCounts, ownersPaired, usersLayout as UL, lineLayout as LL } from "./data.js?v=76";
 
 const NS = "http://www.w3.org/2000/svg";
 function el(tag, attrs = {}, parent, text) {

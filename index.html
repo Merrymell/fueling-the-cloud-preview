@@ -200,9 +200,9 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 </style>
 <!-- GRACE:head -->
 <link rel="stylesheet" href="https://use.typekit.net/tqr2xwr.css">
-<link rel="stylesheet" href="css/grace.css?v=74">
+<link rel="stylesheet" href="css/grace.css?v=76">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Public+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/darcy.css?v=74">
+<link rel="stylesheet" href="css/darcy.css?v=76">
 <!-- /GRACE:head -->
 </head>
 <body>
@@ -396,7 +396,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
     </div>
     <div data-layer="t-not-operational" class="layer body36" style="left:84px;top:147px;width:763px">
       <p>17 of the 77 sites were not yet operational when the data was collected and their power capacity was registered as 0.</p>
-      <p data-layer="t-not-operational-more" class="layer static">The squares show they exist, but their power isn't reflected in this chart yet. <span class="semibold">The numbers here are reflective of a buildout that's currently accelerating and whose full scope is still opaque.</span></p>
+      <p data-layer="t-not-operational-more" class="layer static">The squares show they exist, but their power isn't reflected in this chart yet. The numbers here are reflective of a buildout that's currently accelerating and whose full scope is still opaque.</p>
     </div>
 
     <!-- Reference card: "1 megawatt = 834 homes" (beats 23 and 25) -->
@@ -504,6 +504,7 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
    <div class="k" id="k9"><p>1 kWh = a 100 watt light bulb on for 10 hours</p><p>1 TWh = a year of electricity for 95,000 homes</p><p>85 TWh = a year of electricity for 8 million homes</p></div>
    <div class="k" id="k14"><p>Each bar = one year of CO₂ from US power plants</p><p>1 million metric tons = 217,000 cars driving for about a year</p><p>The 2025 rise of 58 million tons = about 12.6 million cars on the road for a year</p></div>
 
+   <div class="source" id="srcE">Source: U.S. Energy Information Administration, Electric Power Monthly, Table 5.1 (retail sales to commercial customers), accessed Oct. 2026.</div>
    <div class="source" id="srcD">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
    <div class="source" id="srcS">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
    <div class="source" id="srcM">Source: <a href="https://www.eia.gov/totalenergy/data/monthly/" tabindex="-1">https://www.eia.gov/totalenergy/data/monthly/</a> US Energy Information Administration</div>
@@ -623,7 +624,7 @@ const gD=el('g',{id:'gD',class:'cg'});
  txt('since 2021',{x:1571,y:base(647+16.8,14),fill:'#E6E6E6','font-size':14},gD);
  txt('2020: pandemic dip',{x:1468.5,y:base(732.72,14),fill:'#E6E6E6','font-size':14},gD);
  const fo=el('foreignObject',{x:979,y:976,width:848,height:80},gD);
- fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml"><p class="dzf" style="margin-left:3px">Commercial sector: retail sales to businesses, offices, stores, schools, hospitals and data centers billed as commercial customers. Annual totals are the sum of monthly sales. Y-axis does not start at zero.</p><p class="dzf s" style="margin-top:19px">Source: U.S. Energy Information Administration, Electric Power Monthly, Table 5.1 (retail sales to commercial customers), accessed Oct. 2026. Since 2023, part of the change reflects improved reporting of data center and crypto-mining sales.</p></div>`;
+ fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml"><p class="dzf" style="margin-left:3px">Commercial sector: retail sales to businesses, offices, stores, schools, hospitals and data centers billed as commercial customers. Annual totals are the sum of monthly sales. Y-axis does not start at zero.</p><p class="dzf s" style="margin-top:19px">Since 2023, part of the change reflects improved reporting of data center and crypto-mining sales.</p></div>`;
 }
 
 /* share chart, frames 967:1518 to 967:1738 */
@@ -721,7 +722,7 @@ const H0=[-49.89,-84.19,291.94];       // crop behind Darcy's chart, frame 978:2
 
 /* ---------- what each scroll stop shows (Figma page Final Storyboard) ---------- */
 const ST={
- 0:{ph:'P3',cam:1},                                                                   // 978:2485 Darcy's chart. Steps 0 and 1 are one scroll-linked camera move
+ 0:{ph:'P3',cam:1,src:'E'},                                                                   // 978:2485 Darcy's chart. Steps 0 and 1 are one scroll-linked camera move
  1:{ph:'P3',cam:1},                                                                   // 967:2083
  2:{ph:'P3',po:.54,t:'tB',src:'D'},                                                   // 967:1512
  3:{ph:'P3',po:.54,t:'tW'},                                                           // round 6: "So why coal?"
@@ -840,7 +841,7 @@ function apply(n){
   });
   document.querySelectorAll('.k').forEach(e=>e.classList.toggle('on',e.id===s.k));
   $('k9').classList.toggle('w',!!s.kw);
-  ['D','S','M','C','L'].forEach(k=>$('src'+k).classList.toggle('on',s.src===k));
+  ['D','S','M','C','L','E'].forEach(k=>$('src'+k).classList.toggle('on',s.src===k));
   // charts. The share chart axes fade in a moment after the stage clears.
   const gSel=$('gS');
   if(s.ch==='S'&&S0.ch!=='S'){gSel.classList.add('snap');requestAnimationFrame(()=>requestAnimationFrame(()=>gSel.classList.remove('snap')))}  // the frame arrives finished, in one fade
@@ -956,15 +957,15 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
 })();
 </script>
 <!-- GRACE:js -->
-<script src="js/grace/tiles.js?v=74"></script>
-<script src="js/grace/seq.js?v=74"></script>
-<script src="js/grace/grace.js?v=74"></script>
-<script src="js/grace/scrolly.js?v=74"></script>
+<script src="js/grace/tiles.js?v=76"></script>
+<script src="js/grace/seq.js?v=76"></script>
+<script src="js/grace/grace.js?v=76"></script>
+<script src="js/grace/scrolly.js?v=76"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-<script type="module" src="darcy/js/main.js?v=74"></script>
+<script type="module" src="darcy/js/main.js?v=76"></script>
 <script>(()=>{const em=document.getElementById('emissions'),st=em.querySelector('.stage'),vp=document.querySelector('#darcy #viewport');
 const f=()=>{const t=em.getBoundingClientRect().top;st.classList.toggle('dz-wait',t>innerHeight*.011);vp.classList.toggle('dz-off',t<-innerHeight*.9);};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);new ResizeObserver(f).observe(document.getElementById('darcy'));f();})();</script>
@@ -980,7 +981,7 @@ const put=()=>{const vw=innerWidth,vh=innerHeight,s=Math.min(vw/1920,vh/1080),cx
 };
 put();addEventListener('resize',put);addEventListener('load',put);document.fonts&&document.fonts.ready.then(put);setTimeout(put,1500);})();</script>
 <script>(()=>{ // no widows: the last word of a paragraph never stands alone on its line (it is tied to the word before it with a no-break space)
-const fix=()=>document.querySelectorAll('#darcy .textslide p, #emissions .t p, #grace .cap > p, #grace .ot p, #grace .ot li').forEach(p=>{if(p.dataset.nw)return;p.dataset.nw=1;
+const fix=()=>document.querySelectorAll('#darcy .textslide p, #darcy .body36 p, #emissions .t p, #grace .cap > p, #grace .ot p, #grace .ot li').forEach(p=>{if(p.dataset.nw)return;p.dataset.nw=1;
   const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode())if(n.nodeValue.trim())last=n;if(!last)return;
   const t=last.nodeValue.replace(/\s+$/,''),i=t.lastIndexOf(' ');if(i>0)last.nodeValue=t.slice(0,i)+' '+t.slice(i+1);});
 fix();addEventListener('load',fix);setTimeout(fix,1500);})();</script>

@@ -6,7 +6,7 @@
    keep:true = do not swap the frame after the op (the next op, usually a fade, does it).
    window.END[i] = frame shown at rest on step i (default step-XX). */
 // Map cells measured on the frames (1920 px wide): cell (c,r) starts at x=-59.24+c*109.04, y=34.84+r*109.04. Values below are in cqw.
-const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=74'; // V: bump when images change so browsers do not show cached ones
+const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=76'; // V: bump when images change so browsers do not show cached ones
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const sec of document.querySelectorAll('.scrolly')){
   const story=(window.STORY||{})[sec.id]||[], pre=sec.dataset.src, dir=pre.slice(0,pre.lastIndexOf('/')+1);
@@ -36,6 +36,7 @@ for(const sec of document.querySelectorAll('.scrolly')){
     const l=Math.round((vw-W)/2), t=Math.round((vh-H)/2), f=Math.min(vw/1920,vh/1080);
     frame.style.cssText=`left:${l}px;top:${t}px;width:${W}px;height:${H}px;transform:none;--mx:${l>2?7:0}%;--my:${t>2?7:0}%`;
     capbox.style.setProperty('--cx',Math.max(0,(window.innerWidth-Math.round((vw-1920*f)/2))/f-1920)+'px');capbox.style.setProperty('--cy',Math.max(0,(vh/f-1080)/2)+'px'); // window edge, in stage px
+    capbox.style.setProperty('--capy',((t+143.88*W/1920-Math.round((vh-1080*f)/2))/f+20)+'px'); // text starts 20px under the frame's second grid line, whatever the window shape (frame and text scale differently in wide windows)
     capbox.style.transform=`translate3d(${Math.round((vw-1920*f)/2)}px,${Math.round((vh-1080*f)/2)}px,0) scale(${f})`; // own layer at a whole-pixel offset: the text is drawn the same way whether or not something animates under it
 };
   fit();addEventListener('resize',fit);
@@ -89,9 +90,10 @@ for(const sec of document.querySelectorAll('.scrolly')){
         s.left=X0+c*P-px(21)+'cqw';s.top=Y0+r*P-px(26)+'cqw';s.width=px(151)+'cqw';s.height=px(152)+'cqw';})));
       return 950+o.c.length*70;},
     // last frame: the solid map breaks up cell by cell, then the small squares switch on one by one, some flickering before they stay
-    pixels:o=>{const g=gen;OPS.cells({to:o.bg,c:o.c,g:o.g,spread:.8,pad:3}); // the white state boxes go out one by one (tiles of the frame without the map)
+    pixels:o=>{const g=gen, lead=o.now?200:1150; // o.now: no solid map before it (the squares start right away on the photo)
+      if(!o.now)OPS.cells({to:o.bg,c:o.c,g:o.g,spread:.8,pad:3}); // the white state boxes go out one by one (tiles of the frame without the map)
       // then the whole map-less frame, so no white hairline of a box edge can stay behind
-      setTimeout(()=>{if(g!==gen)return;const im=new Image();im.src=url(o.bg);im.className='xf';im.style.zIndex=3;layer.appendChild(im);},1250);
+      if(!o.now)setTimeout(()=>{if(g!==gen)return;const im=new Image();im.src=url(o.bg);im.className='xf';im.style.zIndex=3;layer.appendChild(im);},1250);
       const cv=document.createElement('canvas');cv.width=1920;cv.height=1200;cv.className='g-cv';layer.appendChild(cv);
       const A=new Image();A.src=url(o.to);
       A.decode().then(()=>{if(g!==gen)return;
@@ -99,14 +101,14 @@ for(const sec of document.querySelectorAll('.scrolly')){
         const t=document.createElement('canvas');t.width=1920;t.height=1200;const tc=t.getContext('2d',{willReadFrequently:true});tc.drawImage(A,0,0);
         const d=tc.getImageData(0,0,1920,1200).data, ev=[];
         for(let cy=0;cy<ny;cy++)for(let cx=0;cx<nx;cx++){const x=OX+cx*S, y=OY+cy*S, mx=Math.min(1919,Math.max(0,x+6)), my=Math.min(1199,Math.max(0,y+6));
-          if(d[(my*1920+mx)*4]>185){let t1=1150+(.3*cx/nx+.7*Math.random())*2500;ev.push([t1,x,y,1]);
+          if(d[(my*1920+mx)*4]>185){let t1=lead+(.3*cx/nx+.7*Math.random())*2500;ev.push([t1,x,y,1]);
             for(let k=0;k<2&&Math.random()<(k?.3:.45);k++){ev.push([t1+=40+Math.random()*90,x,y,0]);ev.push([t1+=60+Math.random()*200,x,y,1]);}}}
         ev.sort((a,b)=>a[0]-b[0]);let n=0;const t0=performance.now();
         const tick=()=>{if(g!==gen)return;const el=performance.now()-t0;
           for(;n<ev.length&&ev[n][0]<=el;n++){const [,x,y,on]=ev[n];on?ctx.drawImage(A,x,y,S,S,x,y,S,S):ctx.clearRect(x,y,S,S);}
           if(n<ev.length)requestAnimationFrame(tick);};
         requestAnimationFrame(tick);});
-      return 4700;},
+      return o.now?3750:4700;},
     // the same plants travel from where they stand to their stacked place (haze trimmed on the way); o.p = [[from,to],...], o.bg = frame without plants
     glide:o=>{const bg=new Image();bg.src=url(o.bg);bg.className='xf';bg.style.cssText='animation-duration:.3s;z-index:1';layer.appendChild(bg);
       // separate assets: the smoke stays where it is and only fades, the tower travels on its own
@@ -137,7 +139,9 @@ for(const sec of document.querySelectorAll('.scrolly')){
     const next=()=>{if(g!==gen||n>=ops.length)return;const o=ops[n++], ms=OPS[o.op](o)+(o.hold||0);
       timer=setTimeout(()=>o.keep?next():commit(o.to,next,o.clear),ms);};
     next();};
-  const fadeTo=(k,slow)=>{photoTo(k,slow?.9:.35);const im=new Image();im.src=url(k);im.className='xf'+(slow?' slow':'');layer.appendChild(im);
+  // the fading frame lies above everything a cut-short transition left behind (gliding clouds, tiles, squares), so nothing of an earlier scene
+  // can stay visible on top of a later one while the reader scrolls on quickly
+  const fadeTo=(k,slow)=>{photoTo(k,slow?.9:.35);const im=new Image();im.src=url(k);im.className='xf'+(slow?' slow':'');im.style.zIndex=20;layer.appendChild(im);
     timer=setTimeout(()=>commit(k,null,true),slow?950:400);};
   // emissions: the three clouds glide between frames 8 and 9
   const glide=(a,b,k)=>{const g=gen;
