@@ -18,5 +18,17 @@ window.STORY.grace=[
 {t:'One reason is how the EPA decides what to track. Its programs cover large fossil fuel units bigger than 25 megawatts that produce electricity for sale to the grid. Both recorded plants sell power to the grid as well as to data centers. A private plant that only feeds its own data center can fall outside those rules.',l:'Only 2 plants linked to data centers appear in EPA emissions records',c:'Sources: Global Energy Monitor, Global Oil and Gas Plant Tracker; U.S. EPA, Clean Air Markets Program Data (CAMPD).'},
 {t:'Data centers are driving dozens of gigawatts of new gas capacity. Yet the plants built specifically for them are *almost entirely missing from the record*.',slow:true,c:'Photo: Abdullah Öğük / Pexels'},
 {t:'The harm falls hardest on the people who live near these plants. For the ones built to power AI, there is often **no record of what they are breathing**.',slow:true,c:'Photo: Abdullah Öğük / Pexels'},
+// closing slides (o = which one): texts in STORY.outro below, drawn by the .outro layer in scrolly.js
+{o:1,slow:true,c:'Photo: Abdullah Öğük / Pexels'},
+{o:2,c:'Photo: Abdullah Öğük / Pexels'},
+{o:3,c:'Photo: Abdullah Öğük / Pexels'},
+{o:4,slow:true},
+{o:5,slow:true},
 {res:true,slow:true} // last step: resources list (markup in index.html <template id="resources">) on the plain grid
 ];
+
+// closing slides after the last photo scene: three lines over the dark cloud photo (small squares at the bottom come and go one by one),
+// then 'What can we do?' alone, then the same heading with the list over the wind turbine photo
+window.STORY.outro={a:['Every advancement in artificial intelligence requires physical resources.','As our digital world continues to expand, what does that mean for the world we physically inhabit?','*How much of our environment are we willing to trade for intelligence?*'],
+ h:'What can we do?',list:['Learn about the infrastructure behind AI.','Advocate for greater transparency.','Learn about the transition to renewable energy.','Be intentional about how we use AI.'],
+ px:[[265,605,12],[1797,627,14],[366,759,12],[1875,771,14],[943,781,12],[131,782,12],[419,792,12],[1231,792,12],[11,814,12],[611,814,10],[823,814,12],[1423,814,10],[1769,814,12],[1863,814,14],[1733,825,12],[1863,846,14],[767,857,14],[1579,857,14],[-1,878,12],[811,878,12],[779,900,14],[875,900,12],[1591,900,14],[1687,900,12],[191,911,12],[491,911,12],[911,911,12],[1003,911,12],[1303,911,12],[1723,911,12],[251,921,14],[1063,921,14],[779,932,14],[1591,932,14],[215,943,14],[1027,943,14],[683,954,12],[1495,954,12],[1819,954,14],[203,964,12],[23,975,10],[395,975,14],[835,975,10],[1207,975,14],[671,986,10],[1483,986,10],[659,997,12],[1471,997,12],[335,1008,10],[1147,1008,10],[875,1018,10],[1687,1018,10],[71,1029,12],[719,1029,12],[883,1029,12],[1531,1029,12],[275,1040,10],[491,1040,14],[1087,1040,10],[1303,1040,14],[395,1051,14],[887,1051,12],[1207,1051,14],[1699,1051,12],[1031,1061,12],[1843,1061,12],[1015,1072,18],[1831,1072,10]]}; // squares [x,y,size] in 1920x1080 px, measured on the design

@@ -6,19 +6,32 @@
    keep:true = do not swap the frame after the op (the next op, usually a fade, does it).
    window.END[i] = frame shown at rest on step i (default step-XX). */
 // Map cells measured on the frames (1920 px wide): cell (c,r) starts at x=-59.24+c*109.04, y=34.84+r*109.04. Values below are in cqw.
-const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=69'; // V: bump when images change so browsers do not show cached ones
+const P=109.04/19.2, X0=-59.24/19.2, Y0=34.84/19.2, px=v=>v/19.2, V='?v=74'; // V: bump when images change so browsers do not show cached ones
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const sec of document.querySelectorAll('.scrolly')){
   const story=(window.STORY||{})[sec.id]||[], pre=sec.dataset.src, dir=pre.slice(0,pre.lastIndexOf('/')+1);
   const SEQ=window.SEQ||{}, END=window.END||{}, C=window.CLOUDS||{};
-  const url=k=>dir+k+'.jpg'+V, asset=n=>dir+'../'+n+'.png'+V, frameOf=i=>END[i]||'step-'+String(i).padStart(2,'0');
+  const url=k=>dir+k+'.jpg'+V, asset=n=>dir+'../'+n+'.png'+V, frameOf=i=>(story[i]&&story[i].o)?(story[i].o<4?'bg15':'grid'):(story[i]&&story[i].res)?'grid':END[i]||'step-'+String(i).padStart(2,'0');
   const stage=sec.querySelector('.g-stage'), stepsEl=sec.querySelector('.g-steps');
   const frame=document.createElement('div');frame.className='frame';stage.appendChild(frame);
   // whole-pixel frame (width a multiple of 8 so the height is whole too): tiles and full frames then land on exactly the same pixels
   // dark cloud photo 'behind' the grid: see .bgc in the css
   const bgc=document.createElement('div');bgc.className='bgc';stage.appendChild(bgc);
+  // photo scenes (last two): the wide photo around the frame and the cloud backdrop change in the same moment, with the same duration and
+  // easing, as the frame itself fades, so the photo arrives as one picture (not a small and a large one at different strengths)
+  let photoOn=false;
+  const photoTo=(k,d)=>{const on=/step-1[56]|bg15/.test(k);if(on===photoOn)return;photoOn=on;
+    wide.style.transition=bgc.style.transition=`opacity ${d}s ease`;stage.classList.toggle('nobg',on);};
   const capbox=document.createElement('div');capbox.className='capbox';stage.appendChild(capbox);
-  const cite=document.createElement('p');cite.className='cite';capbox.appendChild(cite); // credit, bottom right of the window (story item 'c')
+  const cite=document.createElement('p');cite.className='cite';capbox.appendChild(cite);
+  // closing slides (story items with o): 1-3 keep the last photo scene's own photo (frame 'bg15' + .wide) under a dark dim, 4 is fully dark, 5 the turbine photo;
+  // dim and turbine photo are in .outro, texts and squares in the caption box; all switched by stage[data-o]
+  const O=(window.STORY||{}).outro;
+  if(O&&sec.id==='grace'){const outro=document.createElement('div');outro.className='outro';outro.innerHTML='<i class="o-bg o-dim"></i><i class="o-bg o-tb"></i>';stage.insertBefore(outro,capbox);
+    const esc=t=>{const p=document.createElement('p');p.textContent=t;return p.innerHTML.replace(/\*(.+?)\*/g,'<b>$1</b>');};
+    const pxs=document.createElement('div');pxs.className='o-px';pxs.innerHTML=O.px.map(([x,y,w])=>`<i style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;--d:${(Math.random()*1.5).toFixed(2)}s"></i>`).join('');capbox.appendChild(pxs);
+    const ta=document.createElement('div');ta.className='ot ot-a';ta.innerHTML=O.a.map(esc).map(t=>`<p>${t}</p>`).join('');capbox.appendChild(ta);
+    const tb=document.createElement('div');tb.className='ot ot-b';tb.innerHTML=`<h3>${esc(O.h)}</h3><ol>${O.list.map((t,i)=>`<li><span>0${i+1}</span>${esc(t)}</li>`).join('')}</ol>`;capbox.appendChild(tb);} // credit, bottom right of the window (story item 'c')
   const fit=()=>{const vw=document.documentElement.clientWidth, vh=window.innerHeight, W=Math.max(8,Math.floor(Math.min(vw,vh*1.6)/8)*8), H=W*.625;
     const l=Math.round((vw-W)/2), t=Math.round((vh-H)/2), f=Math.min(vw/1920,vh/1080);
     frame.style.cssText=`left:${l}px;top:${t}px;width:${W}px;height:${H}px;transform:none;--mx:${l>2?7:0}%;--my:${t>2?7:0}%`;
@@ -62,7 +75,7 @@ for(const sec of document.querySelectorAll('.scrolly')){
     t.style.cssText=`left:${l}px;top:${t0}px;width:${R(x+w)+1-l}px;height:${R(y+h)+1-t0}px;background-image:url(${url(k)});background-size:${W}px ${W*.625}px;background-position:${-l}px ${-t0}px;animation-delay:${d}s;${extra}`;
     layer.appendChild(t);return t;};
   const OPS={
-    fade:o=>{const im=new Image();im.src=url(o.to);im.className='xf';im.style.animationDuration=(o.d||.3)+'s';if(o.top)im.style.zIndex=8;layer.appendChild(im);return (o.d||.3)*1000;},
+    fade:o=>{photoTo(o.to,o.d||.3);const im=new Image();im.src=url(o.to);im.className='xf';im.style.animationDuration=(o.d||.3)+'s';if(o.top)im.style.zIndex=8;layer.appendChild(im);return (o.d||.3)*1000;},
     // clouds drift in softly at their places in the frame (positions from window.CLOUDS)
     clouds:o=>{C[o.k].forEach((c,i)=>{const im=new Image();im.src=asset('cloud-'+c.n);im.className='g-cl cin';
         im.style.cssText=`left:${c.x}cqw;top:${c.y}cqw;width:${c.w}cqw;animation-delay:${i*.18}s`;layer.appendChild(im);});return 1150+(C[o.k].length-1)*180;},
@@ -115,7 +128,7 @@ for(const sec of document.querySelectorAll('.scrolly')){
   };
   // The frame under the animation is only ever swapped after the new image is decoded, in the same paint as clearing the tiles: no flash.
   let cur=-1, timer=0, gen=0, shown=null;
-  const commit=(k,cb,all)=>{const g=gen, im=new Image();im.className='base';im.alt='';im.src=url(k);
+  const commit=(k,cb,all)=>{photoTo(k,0);const g=gen, im=new Image();im.className='base';im.alt='';im.src=url(k);
     (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(g!==gen)return;
       base.replaceWith(im);base=im;shown=k;layer.replaceChildren();if(all)under.replaceChildren();cb&&cb();});};
   const clean=()=>!layer.firstChild&&!under.firstChild;
@@ -124,7 +137,7 @@ for(const sec of document.querySelectorAll('.scrolly')){
     const next=()=>{if(g!==gen||n>=ops.length)return;const o=ops[n++], ms=OPS[o.op](o)+(o.hold||0);
       timer=setTimeout(()=>o.keep?next():commit(o.to,next,o.clear),ms);};
     next();};
-  const fadeTo=(k,slow)=>{const im=new Image();im.src=url(k);im.className='xf'+(slow?' slow':'');layer.appendChild(im);
+  const fadeTo=(k,slow)=>{photoTo(k,slow?.9:.35);const im=new Image();im.src=url(k);im.className='xf'+(slow?' slow':'');layer.appendChild(im);
     timer=setTimeout(()=>commit(k,null,true),slow?950:400);};
   // emissions: the three clouds glide between frames 8 and 9
   const glide=(a,b,k)=>{const g=gen;
@@ -147,9 +160,9 @@ for(const sec of document.querySelectorAll('.scrolly')){
   const show=i=>{
     if(i===cur)return;cur=i;
     caps.forEach(c=>c.classList.toggle('on',c===caps[i]));sec.dataset.step=i;
+    {const o=(story[i]||{}).o;if(o)stage.dataset.o=o;else delete stage.dataset.o;}
     {const c=(story[i]||{}).c;if(c)cite.textContent=c;cite.classList.toggle('on',!!c);}
     stage.classList.toggle('resv',!!(story[i]||{}).res); // resources: the whole picture (frame, tiles, canvases) just fades out fast, the plain grid behind stays
-    stage.classList.toggle('nobg',/step-1[56]|bg15/.test(frameOf(i))); // light scenes: no cloud backdrop
     clearTimeout(deb);if(drawn<0)draw(i);else deb=setTimeout(()=>draw(i),170);
   };
   const draw=i=>{

@@ -10,7 +10,7 @@
 //   H                 → hide the panel completely; H again brings it back
 //   variant selects   → switch between alternate versions of a stretch (e.g. Beat 7: photo / black)
 // ─────────────────────────────────────────────────────────────────────────────
-import { variants } from "./beats.js?v=69";
+import { variants } from "./beats.js?v=74";
 
 export function createDevPanel({ beats, engine, jump, step }) {
   const panel = document.createElement("aside");

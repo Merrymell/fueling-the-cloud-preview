@@ -200,9 +200,9 @@ body{font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased
 </style>
 <!-- GRACE:head -->
 <link rel="stylesheet" href="https://use.typekit.net/tqr2xwr.css">
-<link rel="stylesheet" href="css/grace.css?v=69">
+<link rel="stylesheet" href="css/grace.css?v=74">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Public+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/darcy.css?v=69">
+<link rel="stylesheet" href="css/darcy.css?v=74">
 <!-- /GRACE:head -->
 </head>
 <body>
@@ -784,11 +784,11 @@ function showText(e,on,delay=200){
 /* ---------- handoff in: one camera move from Darcy's chart (978:2485) to the smoke on 967:2083 ---------- */
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let camT=0,camGoal=0,camFrom=0,camStart=0,camDur=0,camOn=false,camRaf=0,intro=0;
-const CAM_MS=3000;                                                        // one step from Darcy's chart to the smoke
+const CAM_MS=1600;                                                        // one step from Darcy's chart to the smoke
 function camTo(g){if(g===camGoal)return;camFrom=camT;camGoal=g;camStart=performance.now();camDur=Math.abs(g-camT)*CAM_MS;camKick()}
 function camDraw(){
   const t=camT,e=ease(t),P=CROP.P3,L=(a,b)=>a+(b-a)*e;
-  photo.style.transform=`translate(${L(H0[0],P[0])*19.2}px,${L(H0[1],P[1])*10.8}px) scale(${L(H0[2],P[2])/100})`;
+  photo.style.transform=`translate(${P[0]*19.2}px,${P[1]*10.8}px) scale(${P[2]/100})`;
   photo.style.opacity=L(.24,.54)*intro;
   $('bk').style.opacity=1-e;
   $('gD').style.opacity=.5*(1-Math.min(1,t/.4));                        // chart fades over the first 40%
@@ -956,15 +956,15 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>setRM()));
 })();
 </script>
 <!-- GRACE:js -->
-<script src="js/grace/tiles.js?v=69"></script>
-<script src="js/grace/seq.js?v=69"></script>
-<script src="js/grace/grace.js?v=69"></script>
-<script src="js/grace/scrolly.js?v=69"></script>
+<script src="js/grace/tiles.js?v=74"></script>
+<script src="js/grace/seq.js?v=74"></script>
+<script src="js/grace/grace.js?v=74"></script>
+<script src="js/grace/scrolly.js?v=74"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-<script type="module" src="darcy/js/main.js?v=69"></script>
+<script type="module" src="darcy/js/main.js?v=74"></script>
 <script>(()=>{const em=document.getElementById('emissions'),st=em.querySelector('.stage'),vp=document.querySelector('#darcy #viewport');
 const f=()=>{const t=em.getBoundingClientRect().top;st.classList.toggle('dz-wait',t>innerHeight*.011);vp.classList.toggle('dz-off',t<-innerHeight*.9);};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);new ResizeObserver(f).observe(document.getElementById('darcy'));f();})();</script>
@@ -974,11 +974,16 @@ const put=()=>{const vw=innerWidth,vh=innerHeight,s=Math.min(vw/1920,vh/1080),cx
   R.style.setProperty('--cx',cx+'px');R.style.setProperty('--cy',cy+'px');R.style.setProperty('--cz',Math.min(1.35,Math.max(vw/(1920*s),vh/(1080*s))));
   // chart source (svg text): right-aligned at the same place, on the same dark pill
   D.querySelectorAll('#charts text').forEach(t=>{if(!/^Sources?:/.test(t.textContent)){if(t.classList.contains('c-source')){const n=[...t.parentNode.querySelectorAll('text.c-note')].pop();if(n){const nb=n.getBBox();t.setAttribute('x',n.getAttribute('x'));t.setAttribute('y',+n.getAttribute('y')+nb.height+2);}}return;}
-    t.setAttribute('text-anchor','end');t.setAttribute('x',1870+cx);t.setAttribute('y',1037+cy);t.style.cssText="font-family:'meursault-variable','Newsreader',Georgia,serif;font-size:14px;fill:#d9d9d9";
+    t.setAttribute('text-anchor','end');t.setAttribute('x',1870+cx);t.setAttribute('y',1050+cy);t.style.cssText="font-family:'meursault-variable','Newsreader',Georgia,serif;font-size:14px;fill:#d9d9d9";
     let r=t.previousElementSibling;if(!r||!r.classList.contains('dz-pill')){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','dz-pill');r.setAttribute('rx',2);r.setAttribute('fill','rgba(0,0,0,.6)');t.before(r);}
     const b=t.getBBox();r.setAttribute('x',b.x-10);r.setAttribute('y',b.y-6);r.setAttribute('width',b.width+20);r.setAttribute('height',b.height+12);});
 };
 put();addEventListener('resize',put);addEventListener('load',put);document.fonts&&document.fonts.ready.then(put);setTimeout(put,1500);})();</script>
+<script>(()=>{ // no widows: the last word of a paragraph never stands alone on its line (it is tied to the word before it with a no-break space)
+const fix=()=>document.querySelectorAll('#darcy .textslide p, #emissions .t p, #grace .cap > p, #grace .ot p, #grace .ot li').forEach(p=>{if(p.dataset.nw)return;p.dataset.nw=1;
+  const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode())if(n.nodeValue.trim())last=n;if(!last)return;
+  const t=last.nodeValue.replace(/\s+$/,''),i=t.lastIndexOf(' ');if(i>0)last.nodeValue=t.slice(0,i)+' '+t.slice(i+1);});
+fix();addEventListener('load',fix);setTimeout(fix,1500);})();</script>
 <!-- /GRACE:js -->
 </body>
 </html>

@@ -14,7 +14,7 @@
 //   text     : (text slides) the beat's one text layer; transitions rise it in and out.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { cloudFraming, users, userSlug, userPowerShift } from "./data.js?v=69";
+import { cloudFraming, users, userSlug, userPowerShift } from "./data.js?v=74";
 
 // Users chart company labels (one layer each): in place for 24–24c (sites order), slid to power order for 25–25b
 const userLabels = (power) => Object.fromEntries(users.map((d) => [`users-label-${userSlug(d)}`, power ? { x: userPowerShift(d) } : {}]));
